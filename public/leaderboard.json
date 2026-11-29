@@ -15,12 +15,12 @@
       "points": 395
     },
     {
-      "name": "Sandra B",
-      "points": 343
+      "name": "Mary C",
+      "points": 373
     },
     {
-      "name": "Mary C",
-      "points": 321
+      "name": "Sandra B",
+      "points": 343
     },
     {
       "name": "Michelle B",
@@ -53,8 +53,8 @@
       "prices": 1180
     },
     "ms": {
-      "goal": 300,
-      "prices": 290
+      "goal": 400,
+      "prices": 316
     }
   },
   "winners": {
