@@ -11,12 +11,12 @@
       "points": 722
     },
     {
-      "name": "Lucy D",
-      "points": 399
+      "name": "Sandra B",
+      "points": 475
     },
     {
-      "name": "Sandra B",
-      "points": 383
+      "name": "Lucy D",
+      "points": 399
     },
     {
       "name": "Mary C",
@@ -49,8 +49,8 @@
       "prices": 204
     },
     "waitrose": {
-      "goal": 1200,
-      "prices": 1191
+      "goal": 1300,
+      "prices": 1237
     },
     "ms": {
       "goal": 400,
