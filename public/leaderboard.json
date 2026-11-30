@@ -15,12 +15,12 @@
       "points": 399
     },
     {
-      "name": "Mary C",
-      "points": 373
+      "name": "Sandra B",
+      "points": 383
     },
     {
-      "name": "Sandra B",
-      "points": 343
+      "name": "Mary C",
+      "points": 373
     },
     {
       "name": "Michelle B",
@@ -46,7 +46,7 @@
   "stores": {
     "morrisons": {
       "goal": 300,
-      "prices": 200
+      "prices": 204
     },
     "waitrose": {
       "goal": 1200,
@@ -54,7 +54,7 @@
     },
     "ms": {
       "goal": 400,
-      "prices": 316
+      "prices": 332
     }
   },
   "winners": {
