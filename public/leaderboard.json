@@ -16,7 +16,7 @@
     },
     {
       "name": "Lucy D",
-      "points": 399
+      "points": 404
     },
     {
       "name": "Mary C",
@@ -24,7 +24,7 @@
     },
     {
       "name": "Michelle B",
-      "points": 229
+      "points": 363
     },
     {
       "name": "Tina S",
@@ -50,11 +50,11 @@
     },
     "waitrose": {
       "goal": 1300,
-      "prices": 1237
+      "prices": 1293
     },
     "ms": {
       "goal": 400,
-      "prices": 335
+      "prices": 346
     }
   },
   "winners": {
