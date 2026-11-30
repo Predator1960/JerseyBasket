@@ -61,7 +61,10 @@ d.text((70, 286), f"Updated {lb.get('updated', '')}", font=font("segoeui.ttf", 2
 if badge:
     parts = badge.split(" ", 1)
     g.card3d((640, 62, 1010, 300), *g.GOLD, r=36, lift=1.2, glow=(255, 200, 40))
-    d.text((825, 150), parts[0], font=font("georgiab.ttf", 120), fill=g.INK_GOLD, anchor="mm")
+    bsize = 120   # shrink long first words (e.g. "LAST") to fit the card with a margin
+    while bsize > 60 and d.textlength(parts[0], font=font("georgiab.ttf", bsize)) > 300:
+        bsize -= 4
+    d.text((825, 150), parts[0], font=font("georgiab.ttf", bsize), fill=g.INK_GOLD, anchor="mm")
     if len(parts) > 1:
         d.text((825, 252), parts[1], font=font("segoeuib.ttf", 46), fill=g.INK_GOLD, anchor="mm")
 
