@@ -4187,7 +4187,7 @@ const BASE_PRODUCTS = [
   {id:3145, name:"Fage Total 0% Fat Natural Fat Free Greek Recipe Strained Yoghurt 950g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:6.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:3146, name:"Co-op Big on BBQ 4 Pork Cumberland 454g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:4.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:3147, name:"Fage Total 0% Fat Free Greek Recipe Strained Yoghurt with Honey 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
-  {id:3148, name:"Gressingham Impressively Easy Duck Breast Portions 225g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £5.51 until 17/11/26
+  {id:3148, name:"Gressingham Impressively Easy Duck Breast Portions 225g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"30 Nov"}, // members £5.51 until 17/11/26 | Co-op branch: Don Street (Mary C receipt 30 Nov 13:35): Gr Duck Breast 225G 6.00 (member saving -0.50 to 5.50)
   {id:3149, name:"Nectarines Each", cat:"🥦 Fruit & Veg", icon:"🍏", prices:{coop:0.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:3150, name:"Artichoke Globe Each", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:0.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:3151, name:"Co-op Cheese & Tomato Tortelloni 300g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:2.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -16861,7 +16861,7 @@ const BASE_PRODUCTS = [
   {id:16241, name:"Table Fun 20 Paper Napkins 20each", cat:"🧹 Household", icon:"🧹", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16242, name:"Pepsi Max Cherry 18 x 330ml (6.2kg)", cat:"🥤 Drinks", icon:"🥤", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £6.30 until 01/12/26
   {id:16243, name:"Smirnoff Crush Mango & Peach 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
-  {id:16244, name:"Co-op 4 Puff Pastry Mince Pies 4each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16244, name:"Co-op 4 Puff Pastry Mince Pies 4each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"30 Nov"}, // Co-op branch: Don Street (Mary C receipt 30 Nov 13:35): Cp Mnce Pf Pstry Pie 1.58
   {id:16245, name:"Carex Aloe Vera Antibacterial Hand Wash 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 01/12/26
   {id:16246, name:"CK Trio of Greens (4) 340g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:5.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16247, name:"Gü Hot Puds Cinnamon Bun 162g (2 x 81g)", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -17107,7 +17107,7 @@ const BASE_PRODUCTS = [
   {id:16487, name:"Fox's Chocolatey Biscuit Selection 365g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:5.5,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // special offer £5.25 until 29/12/26
   {id:16488, name:"Fox's Chocolatey Cookies Assortment 365g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // special offer £3.68 until 29/12/26
   {id:16489, name:"Lindt Lindor Assorted Chocolate Truffles Box 337g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £9.45 until 01/12/26
-  {id:16490, name:"Reese's Peanut Butter Trees Milk Chocolate & Peanut Butter 34g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:0.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16490, name:"Reese's Peanut Butter Trees Milk Chocolate & Peanut Butter 34g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:0.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"30 Nov"}, // Co-op branch: Don Street (Mary C receipt 30 Nov 13:35): Reese's Tree 34G 2 @ 0.80
   {id:16491, name:"Quality Street 300g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.95}, upd:"11 Nov", upds:{coop:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // special offer £3.68 until 01/12/26
   {id:16492, name:"Maltesers Reindeer Gingerbread Chocolate Christmas Treat 29g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0.95,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
   {id:16493, name:"Maltesers Mini Reindeer Gingerbread Chocolate Christmas Treats Bag 59g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:1.95,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}, oos:["coop"]},
