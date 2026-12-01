@@ -30,6 +30,9 @@ if "--top" in args:
 badge = None   # --badge "2 DAYS LEFT": big gold countdown badge top right
 if "--badge" in args:
     i = args.index("--badge"); badge = args[i + 1]; del args[i:i + 2]
+final = "--final" in args   # --final: "Final results" header and thank-you footer (competition closed)
+if final:
+    args.remove("--final")
 note = None
 if "--note" in args:
     i = args.index("--note"); note = args[i + 1]; del args[i:i + 2]
@@ -56,8 +59,8 @@ font, emoji = g.font, g.emoji
 # Header
 d.text((70, 70), "JerseyBasket.je", font=font("georgiab.ttf", 44), fill="white", anchor="lm")
 g.pill((70, 116, 560, 164), "NOVEMBER PRICE HUNT \u00b7 LEADERBOARD", *g.GOLD, ink=g.INK_GOLD, size=21, lift=0.7, glow=(255, 200, 40))
-d.text((70, 232), "Who's winning?", font=font("georgiab.ttf", 64), fill="white", anchor="lm")
-d.text((70, 286), f"Updated {lb.get('updated', '')}", font=font("segoeui.ttf", 26), fill=(255, 214, 80), anchor="lm")
+d.text((70, 232), "Final results" if final else "Who's winning?", font=font("georgiab.ttf", 64), fill="white", anchor="lm")
+d.text((70, 286), "Closed midnight 30 Nov" if final else f"Updated {lb.get('updated', '')}", font=font("segoeui.ttf", 26), fill=(255, 214, 80), anchor="lm")
 if badge:
     parts = badge.split(" ", 1)
     g.card3d((640, 62, 1010, 300), *g.GOLD, r=36, lift=1.2, glow=(255, 200, 40))
@@ -123,11 +126,17 @@ d.text((175, y + 67), "1st: 7 tickets  \u00b7  2nd: 5  \u00b7  Prize draw: 3", f
 y += 126
 
 # Footer
-d.text((70, y), "Double points at Morrisons, Waitrose and M&S  \u00b7  +5 per referral", font=font("segoeuib.ttf", 24), fill="white", anchor="lm")
-d.text((70, y + 34), "Results Tue 1 Dec  \u00b7  Draw Thu 17 Dec", font=font("segoeui.ttf", 24), fill=(220, 235, 228), anchor="lm")
-d.text((70, y + 68), "In the app: tap the Price Hunt banner or “Spotted a price we're missing?”", font=font("segoeuib.ttf", 24), fill=(255, 226, 110), anchor="lm")
-d.text((70, y + 100), "Can't use the app? Email hello@jerseybasket.je · Long receipt? 2-3 photos", font=font("segoeuib.ttf", 24), fill=(255, 226, 110), anchor="lm")
-if note:
+if final:
+    d.text((70, y), "Thank you to everyone who sent in a receipt!", font=font("segoeuib.ttf", 26), fill="white", anchor="lm")
+    d.text((70, y + 36), "Over 200 receipts and 1,800+ checked prices in one month", font=font("segoeui.ttf", 24), fill=(220, 235, 228), anchor="lm")
+    d.text((70, y + 70), "Prize draw for 3 tickets: Tue 1 Dec  ·  Christmas Draw: Thu 17 Dec", font=font("segoeuib.ttf", 24), fill=(255, 226, 110), anchor="lm")
+    d.text((70, y + 102), "Keep checking prices free at jerseybasket.je", font=font("segoeuib.ttf", 24), fill=(255, 226, 110), anchor="lm")
+else:
+    d.text((70, y), "Double points at Morrisons, Waitrose and M&S  \u00b7  +5 per referral", font=font("segoeuib.ttf", 24), fill="white", anchor="lm")
+    d.text((70, y + 34), "Results Tue 1 Dec  \u00b7  Draw Thu 17 Dec", font=font("segoeui.ttf", 24), fill=(220, 235, 228), anchor="lm")
+    d.text((70, y + 68), "In the app: tap the Price Hunt banner or “Spotted a price we're missing?”", font=font("segoeuib.ttf", 24), fill=(255, 226, 110), anchor="lm")
+    d.text((70, y + 100), "Can't use the app? Email hello@jerseybasket.je · Long receipt? 2-3 photos", font=font("segoeuib.ttf", 24), fill=(255, 226, 110), anchor="lm")
+if note and not final:
     size = 22
     while size > 14 and d.textlength(note, font=font("segoeui.ttf", size)) > W - 140:
         size -= 1
