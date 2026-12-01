@@ -22782,7 +22782,7 @@ function CompetitionModal({ onClose, onEnter, data=null, phase="live", jumpToBoa
           {hasWinners && (
             <div style={{ background:GREEN,borderRadius:12,padding:"14px 16px",marginBottom:14,textAlign:"center" }}>
               <div style={{ fontSize:12,color:YEL,fontWeight:900,letterSpacing:".08em",textTransform:"uppercase" }}>🎉 November winners</div>
-              {[["🥇",winners.first,PRIZE.first],["🥈",winners.second,PRIZE.second],["🥉",winners.third,PRIZE.third]].filter(w=>w[1]).map((w,i)=>(
+              {[["🥇",winners.first,PRIZE.first],["🥈",winners.second,PRIZE.second],[COMP_DRAW?"🎟️":"🥉",winners.third,COMP_DRAW?"prize draw, 1 ticket each":PRIZE.third]].filter(w=>w[1]).map((w,i)=>(
                 <div key={i} style={{ fontSize:16,fontWeight:900,color:"#fff",marginTop:6 }}>{w[0]} {w[1]} <span style={{ fontSize:11.5,fontWeight:700,color:YEL }}>· {w[2]}</span></div>
               ))}
             </div>
