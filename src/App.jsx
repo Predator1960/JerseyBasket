@@ -21248,12 +21248,22 @@ function SaveMealPanel({ basket, meals, onSave, lightMode = false }) {
 
 function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView }) {
   const [openId, setOpenId] = useState(null);
+  const [q, setQ] = useState("");   // "add an ingredient" search in the open meal
+  const [newName, setNewName] = useState(null);   // null = closed, string = typing a new meal's name
+  const createMeal = () => {
+    const n = (newName||"").trim();
+    if (!n || meals.length>=MEALS_MAX) return;
+    const id = Date.now().toString(36);
+    setMeals(ms=>[...ms,{ id, name:n, items:{}, ticked:false }]);
+    setNewName(null); setOpenId(id); setQ("");
+  };
+  const addIng = (m, pid, sid) => setMeals(ms=>ms.map(x=>{ if(x.id!==m.id) return x; const k=`${pid}-${sid}`; return {...x,items:{...x.items,[k]:(x.items[k]||0)+1}}; }));
   const byId = useMemo(()=>new Map(products.map(p=>[p.id,p])), [products]);
   const lines = (m) => Object.entries(m.items).map(([k,q])=>mealLine(k,q,byId,disabledStores)).filter(Boolean);
   const ticked = meals.filter(m=>m.ticked);
   const tickedCost = ticked.reduce((s,m)=>s+lines(m).reduce((t,l)=>t+l.price*l.qty,0),0);
   const toggle = (id) => setMeals(ms=>ms.map(m=>m.id===id?{...m,ticked:!m.ticked}:m));
-  const del = (m) => { if (window.confirm(`Delete the meal "${m.name}"?`)) setMeals(ms=>ms.filter(x=>x.id!==m.id)); };
+  const del = (m) => { if (window.confirm(`Delete the whole meal "${m.name}"? This can't be undone.`)) { setMeals(ms=>ms.filter(x=>x.id!==m.id)); setOpenId(null); } };
   const removeIng = (m, key) => setMeals(ms=>ms.map(x=>{ if(x.id!==m.id) return x; const it={...x.items}; delete it[key]; return {...x,items:it}; }));
   const addTicked = () => {
     let n = 0;
@@ -21266,15 +21276,27 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const orange = lightMode?"#9a3412":"#fdba74";
   return (
     <div style={{ marginBottom:26 }}>
-      <h3 style={{ fontSize:16, fontWeight:700, margin:"0 0 3px", color:orange }}>🍽️ My meals <span style={{ fontSize:12, fontWeight:400, color:"#64748b" }}>{meals.length}</span></h3>
+      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, marginBottom:3 }}>
+        <h3 style={{ fontSize:16, fontWeight:700, margin:0, color:orange }}>🍽️ My meals <span style={{ fontSize:12, fontWeight:400, color:"#64748b" }}>{meals.length}</span></h3>
+        {newName===null && meals.length<MEALS_MAX && <button onClick={()=>setNewName("")} style={{ padding:"5px 12px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)", boxShadow:"0 2px 8px rgba(194,65,12,.4),inset 0 1px 0 rgba(255,255,255,.25)" }}>+ New meal</button>}
+      </div>
+      {newName!==null && (
+        <div style={{ display:"flex", gap:8, margin:"8px 0 10px" }}>
+          <input autoFocus value={newName} maxLength={40} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") createMeal(); if(e.key==="Escape") setNewName(null); }}
+            placeholder="Meal name, e.g. Chicken curry"
+            style={{ flex:1, minWidth:0, padding:"8px 10px", borderRadius:9, fontSize:14, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
+          <button onClick={createMeal} disabled={!newName.trim()} style={{ padding:"8px 14px", border:"none", borderRadius:9, color:"#fff", fontSize:12.5, fontWeight:700, cursor:newName.trim()?"pointer":"default", background:newName.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>Create</button>
+          <button onClick={()=>setNewName(null)} style={{ padding:"8px 6px", background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11.5 }}>Cancel</button>
+        </div>
+      )}
       {meals.length===0 ? (
         <div style={{ fontSize:11.5, color:sub, lineHeight:1.6, background:lightMode?"rgba(234,88,12,.05)":"rgba(251,146,60,.05)", border:"1px dashed rgba(251,146,60,.35)", borderRadius:13, padding:"12px 14px" }}>
           Save the ingredients for a meal once, then each week just tick the meals you're cooking and they all go in your basket.<br/>
-          <strong style={{ color:orange }}>How:</strong> put a meal's ingredients in your 🧺 Basket, then tap <strong>🍽️ Save this basket as a meal</strong> at the bottom.
+          <strong style={{ color:orange }}>How:</strong> tap <strong>+ New meal</strong>, name it and add its ingredients. Or put them in your 🧺 Basket and tap <strong>🍽️ Save this basket as a meal</strong> at the bottom.
         </div>
       ) : (
         <>
-          <p style={{ fontSize:11, color:sub, margin:"0 0 10px" }}>Tick the meals you're cooking this week, then add them all to your basket in one go.</p>
+          <p style={{ fontSize:11, color:sub, margin:"0 0 10px" }}>Tick the meals you're cooking this week, then add them all to your basket in one go. Tap a meal's name to open or close its ingredients.</p>
           <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
             {meals.map(m=>{
               const ls = lines(m);
@@ -21284,24 +21306,56 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                 <div key={m.id} style={{ background:m.ticked?(lightMode?"rgba(234,88,12,.1)":"rgba(251,146,60,.1)"):(lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.04)"), border:m.ticked?"1px solid rgba(251,146,60,.45)":(lightMode?"1px solid rgba(0,0,0,.08)":"1px solid rgba(255,255,255,.08)"), borderRadius:12 }}>
                   <div style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 12px" }}>
                     <button onClick={()=>toggle(m.id)} aria-label={m.ticked?`Untick ${m.name}`:`Tick ${m.name}`} style={{ width:26, height:26, flexShrink:0, borderRadius:7, cursor:"pointer", fontSize:15, fontWeight:800, lineHeight:1, display:"flex", alignItems:"center", justifyContent:"center", border:m.ticked?"none":"2px solid rgba(251,146,60,.6)", background:m.ticked?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"transparent", color:"#fff" }}>{m.ticked?"✓":""}</button>
-                    <button onClick={()=>setOpenId(isOpen?null:m.id)} style={{ flex:1, minWidth:0, background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}>
-                      <div style={{ fontSize:13, fontWeight:700, color:txt, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{m.name}</div>
-                      <div style={{ fontSize:10, color:sub }}>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)} <span style={{ display:"inline-block", transform:isOpen?"rotate(180deg)":"none" }}>▾</span></div>
+                    <button onClick={()=>{ setOpenId(isOpen?null:m.id); setQ(""); }} style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8, background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}>
+                      <div style={{ flex:1, minWidth:0 }}>
+                        <div style={{ fontSize:13, fontWeight:700, color:txt, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{m.name}</div>
+                        <div style={{ fontSize:10, color:sub }}>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)}</div>
+                      </div>
+                      <span style={{ flexShrink:0, fontSize:10.5, fontWeight:700, color:orange, border:"1px solid rgba(251,146,60,.45)", borderRadius:20, padding:"3px 9px", whiteSpace:"nowrap" }}>{isOpen?"Close ▴":"Open ▾"}</span>
                     </button>
-                    <button onClick={()=>del(m)} title="Delete meal" style={{ background:"rgba(239,68,68,.12)", border:"1px solid rgba(239,68,68,.25)", borderRadius:6, width:24, height:24, color:"#ef4444", cursor:"pointer", fontSize:11, fontWeight:700, flexShrink:0 }}>✕</button>
                   </div>
-                  {isOpen && (
-                    <div style={{ padding:"0 12px 10px 48px" }}>
-                      {ls.length===0 && <div style={{ fontSize:10.5, color:sub }}>No ingredients left in this meal.</div>}
+                  {isOpen && (()=>{
+                    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                    const results = words.length && q.trim().length>=2
+                      ? products.filter(p=>{ const n=p.name.toLowerCase(); return words.every(w=>n.includes(w)) && getBestPrice(p,disabledStores)>0; }).slice(0,8)
+                      : [];
+                    return (
+                    <div style={{ padding:"0 12px 12px 48px" }}>
+                      {ls.length===0 && <div style={{ fontSize:10.5, color:sub }}>No ingredients in this meal yet. Add some below.</div>}
                       {ls.map(l=>(
                         <div key={l.key} style={{ display:"flex", alignItems:"center", gap:8, fontSize:10.5, color:sub, padding:"3px 0" }}>
                           <span style={{ flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{l.qty>1?`${l.qty}× `:""}{l.p.name}</span>
                           <span style={{ flexShrink:0 }}>{STORES.find(s=>s.id===l.sid)?.short} £{(l.price*l.qty).toFixed(2)}</span>
-                          <button onClick={()=>removeIng(m,l.key)} title="Remove from this meal" style={{ background:"none", border:"none", color:"#ef4444", cursor:"pointer", fontSize:11, padding:"0 2px", flexShrink:0 }}>✕</button>
+                          <button onClick={()=>removeIng(m,l.key)} title="Remove this ingredient from the meal" style={{ background:"none", border:"none", color:"#ef4444", cursor:"pointer", fontSize:10, fontWeight:600, padding:"0 2px", flexShrink:0 }}>Remove</button>
                         </div>
                       ))}
+
+                      {/* add an ingredient to this meal */}
+                      <div style={{ marginTop:9 }}>
+                        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="➕ Add an ingredient, e.g. onions"
+                          style={{ width:"100%", boxSizing:"border-box", padding:"8px 10px", borderRadius:9, fontSize:13, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
+                        {q.trim().length>=2 && results.length===0 && <div style={{ fontSize:10.5, color:sub, marginTop:5 }}>Nothing found. Try a shorter word.</div>}
+                        {results.map(p=>{
+                          const sid = getBestStoreId(p,disabledStores);
+                          return (
+                            <button key={p.id} onClick={()=>{ addIng(m,p.id,sid); setQ(""); showToast(`➕ Added to "${m.name}"`); }}
+                              style={{ display:"flex", alignItems:"center", gap:8, width:"100%", marginTop:4, padding:"6px 8px", borderRadius:8, cursor:"pointer", textAlign:"left", fontSize:11, color:txt, background:lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.05)", border:lightMode?"1px solid rgba(0,0,0,.08)":"1px solid rgba(255,255,255,.08)" }}>
+                              <span style={{ flexShrink:0 }}>{p.icon}</span>
+                              <span style={{ flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{p.name}</span>
+                              <span style={{ flexShrink:0, color:sub }}>{STORES.find(s=>s.id===sid)?.short} £{(p.prices[sid]||0).toFixed(2)}</span>
+                              <span style={{ flexShrink:0, color:orange, fontWeight:700 }}>+ Add</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:11, gap:8 }}>
+                        <button onClick={()=>{ setOpenId(null); setQ(""); }} style={{ padding:"6px 14px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.45)" }}>Close list ▴</button>
+                        <button onClick={()=>del(m)} style={{ padding:"6px 10px", borderRadius:20, cursor:"pointer", fontSize:10.5, fontWeight:600, color:"#ef4444", background:"rgba(239,68,68,.08)", border:"1px solid rgba(239,68,68,.25)" }}>🗑 Delete this meal</button>
+                      </div>
                     </div>
-                  )}
+                    );
+                  })()}
                 </div>
               );
             })}
