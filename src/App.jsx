@@ -19559,6 +19559,17 @@ export default function JerseyGroceryApp() {
   // left to scroll into. Freeing that space while the search box is
   // focused fixes it at the source rather than fighting for scraps of it.
   const [searchFocused, setSearchFocused] = useState(false);
+  /* typing in a My meals box (data-meal-input): hide the footer + ad banner like the search box does,
+     so the phone keyboard doesn't squash the screen */
+  const [mealTyping, setMealTyping] = useState(false);
+  useEffect(()=>{
+    const isMeal = el => !!(el && el.closest && el.closest("[data-meal-input]"));
+    const onIn  = e => { if (isMeal(e.target)) setMealTyping(true); };
+    const onOut = e => { if (isMeal(e.target) && !isMeal(e.relatedTarget)) setMealTyping(false); };
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return ()=>{ document.removeEventListener("focusin", onIn); document.removeEventListener("focusout", onOut); };
+  },[]);
 
   const toggleStore = (storeId) => {
     setDisabledStores(prev => {
@@ -20905,7 +20916,7 @@ export default function JerseyGroceryApp() {
           otherwise keep its full height and starve the scrollable content pane
           of space once the keyboard shrinks --app-height, hiding the search box
           with no room left to scroll it into view (see note by searchInputRef). ── */}
-      {!searchFocused && !showAddModal && (
+      {!searchFocused && !mealTyping && !showAddModal && (
       <div style={{ flexShrink:0, zIndex:200, display:"flex", flexDirection:"column" }}>
         {/* footer */}
         <div style={{ background:lightMode?"rgba(210,218,226,.97)":"rgba(5,13,26,.97)",backdropFilter:"blur(16px)",borderTop:lightMode?"1px solid rgba(0,0,0,.12)":"1px solid rgba(255,255,255,.09)",padding:"6px 20px",display:"flex",justifyContent:"center",alignItems:"center",fontSize:10,color:lightMode?"#334155":"#475569",gap:12,flexWrap:"wrap",minHeight:28 }}>
@@ -21234,7 +21245,7 @@ function SaveMealPanel({ basket, meals, onSave, lightMode = false }) {
         <div>
           <div style={{ fontSize:13, fontWeight:700, color:lightMode?"#9a3412":"#fdba74", marginBottom:8 }}>🍽️ Name this meal ({count} ingredient{count!==1?"s":""})</div>
           <div style={{ display:"flex", gap:8 }}>
-            <input autoFocus value={name} maxLength={40} onChange={e=>setName(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") save(); }}
+            <input data-meal-input autoFocus value={name} maxLength={40} onChange={e=>setName(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") save(); }}
               placeholder="e.g. Spaghetti Bolognese"
               style={{ flex:1, minWidth:0, padding:"9px 11px", borderRadius:9, fontSize:14, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:lightMode?"#0f172a":"#f0f4f8", fontFamily:"inherit" }} />
             <button onClick={save} disabled={!name.trim()} style={{ padding:"9px 16px", background:name.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)", border:"none", borderRadius:9, color:"#fff", cursor:name.trim()?"pointer":"default", fontSize:13, fontWeight:700 }}>Save</button>
@@ -21282,7 +21293,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
       </div>
       {newName!==null && (
         <div style={{ display:"flex", gap:8, margin:"8px 0 10px" }}>
-          <input autoFocus value={newName} maxLength={40} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") createMeal(); if(e.key==="Escape") setNewName(null); }}
+          <input data-meal-input autoFocus value={newName} maxLength={40} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") createMeal(); if(e.key==="Escape") setNewName(null); }}
             placeholder="Meal name, e.g. Chicken curry"
             style={{ flex:1, minWidth:0, padding:"8px 10px", borderRadius:9, fontSize:14, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
           <button onClick={createMeal} disabled={!newName.trim()} style={{ padding:"8px 14px", border:"none", borderRadius:9, color:"#fff", fontSize:12.5, fontWeight:700, cursor:newName.trim()?"pointer":"default", background:newName.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>Create</button>
@@ -21332,7 +21343,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
 
                       {/* add an ingredient to this meal */}
                       <div style={{ marginTop:9 }}>
-                        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="➕ Add an ingredient, e.g. onions"
+                        <input data-meal-input value={q} onChange={e=>setQ(e.target.value)} placeholder="➕ Add an ingredient, e.g. onions"
                           style={{ width:"100%", boxSizing:"border-box", padding:"8px 10px", borderRadius:9, fontSize:13, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
                         {q.trim().length>=2 && results.length===0 && <div style={{ fontSize:10.5, color:sub, marginTop:5 }}>Nothing found. Try a shorter word.</div>}
                         {results.map(p=>{
