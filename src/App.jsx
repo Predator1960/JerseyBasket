@@ -19684,6 +19684,14 @@ export default function JerseyGroceryApp() {
   useEffect(()=>{ try{localStorage.setItem("jb_basket",JSON.stringify(basket));}catch{} },[basket]);
   useEffect(()=>{ try{localStorage.setItem("jb_favourites",JSON.stringify([...favourites]));}catch{} },[favourites]);
   useEffect(()=>{ try{localStorage.setItem("jb_fav_basket",JSON.stringify(favBasket));}catch{} },[favBasket]);
+  /* My meals (kept on this phone only) */
+  const [meals, setMeals] = useState(loadMeals);
+  useEffect(()=>{ try{localStorage.setItem(MEALS_KEY,JSON.stringify(meals));}catch{} },[meals]);
+  const saveBasketAsMeal = useCallback((name)=>{
+    setMeals(ms=>[...ms,{ id:Date.now().toString(36), name, items:{...basket}, ticked:false }].slice(0,MEALS_MAX));
+    showToast(`🍽️ "${name}" saved to My meals in ♥ Saved`);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[basket]);
 
   const toggleFavourite = useCallback((pid)=>{
     setFavourites(prev=>{
@@ -20444,6 +20452,9 @@ export default function JerseyGroceryApp() {
                 {/* send my list to a saved person */}
                 <SendListPanel basket={basket} products={allProducts} lightMode={lightMode} />
 
+                {/* save these ingredients as a meal (My meals, in Saved) */}
+                <SaveMealPanel basket={basket} meals={meals} onSave={saveBasketAsMeal} lightMode={lightMode} />
+
                 {/* invite a friend */}
                 <div style={{ marginTop:14,background:"linear-gradient(135deg,rgba(34,197,94,.14) 0%,rgba(13,148,136,.10) 100%)",border:"1px solid rgba(34,197,94,.28)",borderRadius:13,padding:"14px 16px",display:"flex",alignItems:"center",gap:12 }}>
                   <span style={{ fontSize:26,flexShrink:0 }}>📣</span>
@@ -20511,6 +20522,9 @@ export default function JerseyGroceryApp() {
                 {favCount>0&&<button onClick={()=>setFavourites(new Set())} style={{ background:lightMode?"rgba(244,63,94,.12)":"linear-gradient(180deg,rgba(244,63,94,.25) 0%,rgba(190,18,60,.2) 100%)",border:lightMode?"1px solid rgba(190,18,60,.35)":"1px solid rgba(244,63,94,.4)",color:lightMode?"#be123c":"#fda4af",borderRadius:22,boxShadow:"0 2px 6px rgba(244,63,94,.25),inset 0 1px 0 rgba(255,255,255,.1)",padding:"4px 10px",cursor:"pointer",fontSize:10.5,fontWeight:600 }}>Clear All ♡</button>}
               </div>
               <p style={{ color:lightMode?"#334155":"#475569",fontSize:11,marginBottom:18 }}>Items you've hearted. Add them to your favourites basket or your main basket.</p>
+
+              {/* My meals: tick this week's meals, add all their ingredients in one tap */}
+              <MealsPanel meals={meals} setMeals={setMeals} products={allProducts} addToBasket={addToBasket} disabledStores={disabledStores} lightMode={lightMode} showToast={showToast} setView={setView} />
 
               {favCount===0?(
                 <div style={{ textAlign:"center",padding:"50px 20px",background:lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.03)",borderRadius:18,border:"1px dashed rgba(244,63,94,.2)",marginTop:10 }}>
@@ -21170,6 +21184,136 @@ const EASY_C = { bg:"#ffffff", ink:"#111827", soft:"#374151", line:"#d1d5db", gr
 const easyBtn = (bg, color, extra={}) => ({ WebkitAppearance:"none", appearance:"none", background:bg, color, border:"none", borderRadius:14, padding:"14px 18px", fontSize:20, fontWeight:700, cursor:"pointer", minHeight:56, fontFamily:"inherit", ...extra });
 const easyStore = (id) => STORES.find(s=>s.id===id)?.short || id;
 const easyPrices = (p) => STORES.filter(s=>p.prices[s.id]>0).map(s=>({ id:s.id, price:p.prices[s.id] })).sort((a,b)=>a.price-b.price);
+
+/* ── My meals: save a basket of ingredients as a named meal, tick meals each week ──
+   A meal is { id, name, items:{ "productId-storeId": qty }, ticked }. Kept only on this
+   phone (localStorage "jb_meals"), never sent to us. "Add ticked meals to basket" puts
+   every ingredient in the main basket (same product = qty adds up) and clears the ticks. */
+const MEALS_KEY = "jb_meals";
+const MEALS_MAX = 40;
+const loadMeals = () => {
+  try {
+    const a = JSON.parse(localStorage.getItem(MEALS_KEY) || "[]");
+    return Array.isArray(a) ? a.filter(m => m && m.name && m.items && typeof m.items === "object").slice(0, MEALS_MAX) : [];
+  } catch { return []; }
+};
+// the store an ingredient goes in at: the one it was saved with, or the cheapest if that store no longer has a price
+const mealLine = (key, qty, byId, disabled) => {
+  const [pId, sId] = key.split("-");
+  const p = byId.get(parseInt(pId));
+  if (!p) return null;
+  const sid = p.prices[sId] > 0 && !disabled.has(sId) ? sId : getBestStoreId(p, disabled);
+  if (!sid) return null;
+  return { key, p, sid, qty, price: p.prices[sid] || 0 };
+};
+
+function SaveMealPanel({ basket, meals, onSave, lightMode = false }) {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const count = Object.keys(basket).length;
+  if (!count) return null;
+  const full = meals.length >= MEALS_MAX;
+  const save = () => {
+    const n = name.trim();
+    if (!n) return;
+    onSave(n);
+    setName(""); setOpen(false);
+  };
+  const box = { marginTop:14, background:lightMode?"rgba(234,88,12,.07)":"rgba(251,146,60,.07)", border:lightMode?"1px solid rgba(194,65,12,.3)":"1px solid rgba(251,146,60,.28)", borderRadius:13, padding:13 };
+  return (
+    <div style={box}>
+      {!open ? (
+        <button onClick={()=>setOpen(true)} disabled={full} style={{ width:"100%", background:"none", border:"none", cursor:full?"default":"pointer", textAlign:"left", padding:0 }}>
+          <div style={{ fontSize:13, fontWeight:700, color:lightMode?"#9a3412":"#fdba74" }}>🍽️ Save this basket as a meal</div>
+          <div style={{ fontSize:10.5, color:lightMode?"#7c2d12":"#fed7aa", marginTop:3, lineHeight:1.5 }}>
+            {full ? `You have ${MEALS_MAX} meals saved, the most allowed. Delete one in ♥ Saved to add another.`
+                  : "Saves these ingredients as a meal in ♥ Saved. Next week just tick the meal and they all go in your basket."}
+          </div>
+        </button>
+      ) : (
+        <div>
+          <div style={{ fontSize:13, fontWeight:700, color:lightMode?"#9a3412":"#fdba74", marginBottom:8 }}>🍽️ Name this meal ({count} ingredient{count!==1?"s":""})</div>
+          <div style={{ display:"flex", gap:8 }}>
+            <input autoFocus value={name} maxLength={40} onChange={e=>setName(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") save(); }}
+              placeholder="e.g. Spaghetti Bolognese"
+              style={{ flex:1, minWidth:0, padding:"9px 11px", borderRadius:9, fontSize:14, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:lightMode?"#0f172a":"#f0f4f8", fontFamily:"inherit" }} />
+            <button onClick={save} disabled={!name.trim()} style={{ padding:"9px 16px", background:name.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)", border:"none", borderRadius:9, color:"#fff", cursor:name.trim()?"pointer":"default", fontSize:13, fontWeight:700 }}>Save</button>
+          </div>
+          <button onClick={()=>{ setOpen(false); setName(""); }} style={{ marginTop:8, background:"none", border:"none", color:lightMode?"#64748b":"#94a3b8", cursor:"pointer", fontSize:11, padding:0 }}>Cancel</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView }) {
+  const [openId, setOpenId] = useState(null);
+  const byId = useMemo(()=>new Map(products.map(p=>[p.id,p])), [products]);
+  const lines = (m) => Object.entries(m.items).map(([k,q])=>mealLine(k,q,byId,disabledStores)).filter(Boolean);
+  const ticked = meals.filter(m=>m.ticked);
+  const tickedCost = ticked.reduce((s,m)=>s+lines(m).reduce((t,l)=>t+l.price*l.qty,0),0);
+  const toggle = (id) => setMeals(ms=>ms.map(m=>m.id===id?{...m,ticked:!m.ticked}:m));
+  const del = (m) => { if (window.confirm(`Delete the meal "${m.name}"?`)) setMeals(ms=>ms.filter(x=>x.id!==m.id)); };
+  const removeIng = (m, key) => setMeals(ms=>ms.map(x=>{ if(x.id!==m.id) return x; const it={...x.items}; delete it[key]; return {...x,items:it}; }));
+  const addTicked = () => {
+    let n = 0;
+    ticked.forEach(m=>lines(m).forEach(l=>{ for(let i=0;i<l.qty;i++){ addToBasket(l.p.id,l.sid); n++; } }));
+    setMeals(ms=>ms.map(m=>m.ticked?{...m,ticked:false}:m));
+    showToast(`🍽️ ${ticked.length} meal${ticked.length!==1?"s":""} added to your basket (${n} item${n!==1?"s":""})`);
+    setView("basket");
+  };
+  const txt = lightMode?"#0f172a":"#f0f4f8", sub = lightMode?"#475569":"#94a3b8";
+  const orange = lightMode?"#9a3412":"#fdba74";
+  return (
+    <div style={{ marginBottom:26 }}>
+      <h3 style={{ fontSize:16, fontWeight:700, margin:"0 0 3px", color:orange }}>🍽️ My meals <span style={{ fontSize:12, fontWeight:400, color:"#64748b" }}>{meals.length}</span></h3>
+      {meals.length===0 ? (
+        <div style={{ fontSize:11.5, color:sub, lineHeight:1.6, background:lightMode?"rgba(234,88,12,.05)":"rgba(251,146,60,.05)", border:"1px dashed rgba(251,146,60,.35)", borderRadius:13, padding:"12px 14px" }}>
+          Save the ingredients for a meal once, then each week just tick the meals you're cooking and they all go in your basket.<br/>
+          <strong style={{ color:orange }}>How:</strong> put a meal's ingredients in your 🧺 Basket, then tap <strong>🍽️ Save this basket as a meal</strong> at the bottom.
+        </div>
+      ) : (
+        <>
+          <p style={{ fontSize:11, color:sub, margin:"0 0 10px" }}>Tick the meals you're cooking this week, then add them all to your basket in one go.</p>
+          <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
+            {meals.map(m=>{
+              const ls = lines(m);
+              const cost = ls.reduce((t,l)=>t+l.price*l.qty,0);
+              const isOpen = openId===m.id;
+              return (
+                <div key={m.id} style={{ background:m.ticked?(lightMode?"rgba(234,88,12,.1)":"rgba(251,146,60,.1)"):(lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.04)"), border:m.ticked?"1px solid rgba(251,146,60,.45)":(lightMode?"1px solid rgba(0,0,0,.08)":"1px solid rgba(255,255,255,.08)"), borderRadius:12 }}>
+                  <div style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 12px" }}>
+                    <button onClick={()=>toggle(m.id)} aria-label={m.ticked?`Untick ${m.name}`:`Tick ${m.name}`} style={{ width:26, height:26, flexShrink:0, borderRadius:7, cursor:"pointer", fontSize:15, fontWeight:800, lineHeight:1, display:"flex", alignItems:"center", justifyContent:"center", border:m.ticked?"none":"2px solid rgba(251,146,60,.6)", background:m.ticked?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"transparent", color:"#fff" }}>{m.ticked?"✓":""}</button>
+                    <button onClick={()=>setOpenId(isOpen?null:m.id)} style={{ flex:1, minWidth:0, background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}>
+                      <div style={{ fontSize:13, fontWeight:700, color:txt, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{m.name}</div>
+                      <div style={{ fontSize:10, color:sub }}>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)} <span style={{ display:"inline-block", transform:isOpen?"rotate(180deg)":"none" }}>▾</span></div>
+                    </button>
+                    <button onClick={()=>del(m)} title="Delete meal" style={{ background:"rgba(239,68,68,.12)", border:"1px solid rgba(239,68,68,.25)", borderRadius:6, width:24, height:24, color:"#ef4444", cursor:"pointer", fontSize:11, fontWeight:700, flexShrink:0 }}>✕</button>
+                  </div>
+                  {isOpen && (
+                    <div style={{ padding:"0 12px 10px 48px" }}>
+                      {ls.length===0 && <div style={{ fontSize:10.5, color:sub }}>No ingredients left in this meal.</div>}
+                      {ls.map(l=>(
+                        <div key={l.key} style={{ display:"flex", alignItems:"center", gap:8, fontSize:10.5, color:sub, padding:"3px 0" }}>
+                          <span style={{ flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{l.qty>1?`${l.qty}× `:""}{l.p.name}</span>
+                          <span style={{ flexShrink:0 }}>{STORES.find(s=>s.id===l.sid)?.short} £{(l.price*l.qty).toFixed(2)}</span>
+                          <button onClick={()=>removeIng(m,l.key)} title="Remove from this meal" style={{ background:"none", border:"none", color:"#ef4444", cursor:"pointer", fontSize:11, padding:"0 2px", flexShrink:0 }}>✕</button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <button onClick={addTicked} disabled={!ticked.length} style={{ marginTop:10, width:"100%", padding:"11px", border:"none", borderRadius:12, fontSize:13, fontWeight:700, color:"#fff", cursor:ticked.length?"pointer":"default", background:ticked.length?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)", boxShadow:ticked.length?"0 3px 10px rgba(194,65,12,.45),inset 0 1px 0 rgba(255,255,255,.25)":"none" }}>
+            {ticked.length ? `🧺 Add ${ticked.length} ticked meal${ticked.length!==1?"s":""} to basket · about £${tickedCost.toFixed(2)}` : "Tick a meal to add it to your basket"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
 
 /* ── Send my list: one tap sends the shopping list to a saved person ──────────
    Save up to 3 people once (name, mobile, email). Each then gets their own
