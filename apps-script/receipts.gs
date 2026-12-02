@@ -49,7 +49,9 @@ function doPost(e) {
     // in the mobile box. Never reject the receipt; flag it in column K, colour the cell, mark the email.
     const mobileFlag = mobileProblem(data.mobile, !!data.competition);
 
-    if (SHEET_ID) {
+    // 2 Dec 2026: the November Price Hunt is over, so only competition entries go into the Sheet.
+    // Every other receipt still saves its photo to Drive and sends the email below.
+    if (SHEET_ID && data.competition) {
       // 19 Nov 2026: the app sends every photo of a receipt at the same moment; without a lock two
       // appendRow calls can land on the same row and one is overwritten (its email still goes out).
       const lock = LockService.getScriptLock();
