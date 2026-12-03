@@ -60,3 +60,11 @@ From the project root:
 - Out-of-stock flags are set/cleared (`oos:["coop"]`).
 - Receipt-sourced prices can differ from the online shop. Rule `p.id === 5741` (Coke Zero 8-pack) keeps its receipt price; delete or change it once resolved.
 - After the run: review the BIG MOVES list in the dry run; strip stale offer comments after 20/10/26, 27/10/26, 03/01/27 if not already removed.
+## Duplicate guard (added 3 Dec 2026)
+- 200 duplicate rows were merged on 3 Dec 2026 (reworded names from the Co-op feed, Snappy Shopper and receipts).
+  The app redirects old ids in saved baskets, favourites and meals (`MERGED_IDS` in src/App.jsx).
+- `aliases.json` maps Co-op website names to the row they were merged into, so the refresh updates that row
+  instead of adding the old name back. Add a line there whenever a Co-op-named row is merged by hand.
+- `export_csv.js` now also prints `near-dup groups N NEW n`. NEW should be 0. Any NEW line is a likely reworded
+  duplicate: merge it (copy marketing-tools/dedupe_3dec.js with a groups file) or, if it is genuinely a different
+  product (pack size, flavour), run `node coop-refresh/export_csv.js --accept-near-dups` to mark it as checked.
