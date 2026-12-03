@@ -19753,6 +19753,7 @@ export default function JerseyGroceryApp() {
       : "You already have these meals");
   };
   const declineMealImport = () => { setMealImport(null); clearMealsHash(); };
+  const openMyMeals = () => { setView("favourites"); try { window.scrollTo({ top:0, behavior:"smooth" }); } catch {} };
 
   const toggleFavourite = useCallback((pid)=>{
     setFavourites(prev=>{
@@ -20082,8 +20083,8 @@ export default function JerseyGroceryApp() {
               </div>
             </div>
 
-            {/* ── NOVEMBER PRICE HUNT BANNER (bright yellow so it can't be missed; shown while the competition is on the way, live, or in results week) ── */}
-            {compPh !== "off" && (
+            {/* ── NOVEMBER PRICE HUNT BANNER (bright yellow so it can't be missed; shown while the competition is on the way or live; results week now gives way to My meals) ── */}
+            {(compPh === "soon" || compPh === "live") && (
               <div className="compBanner" onClick={()=>setShowCompetition(true)} style={{ marginBottom:14,background:"linear-gradient(135deg,#FFE74C 0%,#FFD60A 50%,#FFC300 100%)",border:"2px solid #14532d",borderRadius:14,padding:"15px 16px",display:"flex",alignItems:"center",gap:12,cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:"0 4px 16px rgba(255,195,0,.5)",animation:"compPulse 2.2s ease-in-out infinite" }}>
                 <style>{`@keyframes compPulse{0%,100%{transform:scale(1);box-shadow:0 4px 16px rgba(255,195,0,.5)}50%{transform:scale(1.015);box-shadow:0 6px 24px rgba(255,195,0,.95)}}@keyframes compShine{0%{left:-60%}100%{left:120%}}@media (prefers-reduced-motion: reduce){.compBanner,.compBanner span{animation:none!important}}`}</style>
                 <span style={{ position:"absolute",top:0,left:"-60%",width:"40%",height:"100%",background:"linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%)",pointerEvents:"none",animation:"compShine 3s ease-in-out infinite" }}/>
@@ -20091,6 +20092,20 @@ export default function JerseyGroceryApp() {
                 <div style={{ flex:1,minWidth:0,position:"relative" }}>
                   <div style={{ fontSize:16,fontWeight:900,color:"#0b1f12",lineHeight:1.25 }}>{compPh === "soon" ? "Watch this space! New Christmas competition coming soon" : compPh === "live" ? `November Price Hunt: win ${PRIZE.name}` : "November Price Hunt is closed"}</div>
                   <div style={{ fontSize:12.5,fontWeight:700,color:"#14532d",marginTop:3,lineHeight:1.4 }}>{compPh === "soon" ? "Starts 1 November · tap to find out more" : compPh === "live" ? "Send a receipt · double points at Morrisons, Waitrose & M&S · tap for details" : `Winners announced ${COMP.announce} · tap to see the results`}</div>
+                </div>
+                <span style={{ color:"#14532d",fontSize:30,fontWeight:900,flexShrink:0,position:"relative" }}>›</span>
+              </div>
+            )}
+
+            {/* ── MY MEALS BANNER (3 Dec 2026): same bright yellow spot, shown when no competition is running ── */}
+            {compPh !== "soon" && compPh !== "live" && Date.now() < MEALS_PROMO_UNTIL && (
+              <div className="compBanner" role="button" tabIndex={0} onClick={openMyMeals} onKeyDown={e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openMyMeals(); } }} style={{ marginBottom:14,background:"linear-gradient(135deg,#FFE74C 0%,#FFD60A 50%,#FFC300 100%)",border:"2px solid #14532d",borderRadius:14,padding:"15px 16px",display:"flex",alignItems:"center",gap:12,cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:"0 4px 16px rgba(255,195,0,.5)",animation:"compPulse 2.2s ease-in-out infinite" }}>
+                <style>{`@keyframes compPulse{0%,100%{transform:scale(1);box-shadow:0 4px 16px rgba(255,195,0,.5)}50%{transform:scale(1.015);box-shadow:0 6px 24px rgba(255,195,0,.95)}}@keyframes compShine{0%{left:-60%}100%{left:120%}}@media (prefers-reduced-motion: reduce){.compBanner,.compBanner span{animation:none!important}}`}</style>
+                <span style={{ position:"absolute",top:0,left:"-60%",width:"40%",height:"100%",background:"linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%)",pointerEvents:"none",animation:"compShine 3s ease-in-out infinite" }}/>
+                <span style={{ fontSize:36,flexShrink:0,position:"relative" }}>🍽️</span>
+                <div style={{ flex:1,minWidth:0,position:"relative" }}>
+                  <div style={{ fontSize:16,fontWeight:900,color:"#0b1f12",lineHeight:1.25 }}>New: My meals</div>
+                  <div style={{ fontSize:12.5,fontWeight:700,color:"#14532d",marginTop:3,lineHeight:1.4 }}>{meals.length ? "Tick this week's dinners · 📤 share them with family or your computer" : "Save your dinners once, then shop them in one tap · tap to start"}</div>
                 </div>
                 <span style={{ color:"#14532d",fontSize:30,fontWeight:900,flexShrink:0,position:"relative" }}>›</span>
               </div>
@@ -21291,6 +21306,7 @@ const loadMeals = () => {
    browsers never send to a server), e.g. jerseybasket.je/#meals=... Nothing is stored by us.
    Packed as [[name, "pid-sid:qty,pid-sid:qty"], ...] -> JSON -> UTF-8 -> base64url. */
 const MEALS_HASH = "#meals=";
+const MEALS_PROMO_UNTIL = Date.UTC(2027, 0, 31);   // home-screen My meals banner comes down after January
 const encodeMeals = (ms) => {
   const packed = ms.map(m => [m.name, Object.entries(m.items).map(([k, q]) => k + ":" + q).join(",")]);
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
@@ -22055,7 +22071,7 @@ function WelcomeModal({ onDismiss, onEasy, lightMode=false }) {
     {
       emoji: "🛍️",
       title: "Welcome to JerseyBasket.je",
-      subtitle: `Join 3,250+ Jersey shoppers saving money every week`,
+      subtitle: `Join 3,350+ Jersey shoppers saving money every week`,
       body: `Compare prices across all ${BASE_PRODUCTS.length} products and growing — find the cheapest price on every item and build your shopping list before you leave the house.`,
       bodyJsx: true,
       bg: "linear-gradient(135deg,#052e16 0%,#14532d 50%,#16a34a 100%)",
