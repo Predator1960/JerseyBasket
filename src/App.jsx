@@ -19912,23 +19912,27 @@ export default function JerseyGroceryApp() {
 
             {/* ── MY MEALS BANNER (3 Dec 2026): same bright yellow spot, shown when no competition is running ── */}
             {compPh !== "soon" && compPh !== "live" && Date.now() < MEALS_PROMO_UNTIL && (
-              <div className="compBanner" role="button" tabIndex={0} onClick={openMyMeals} onKeyDown={e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openMyMeals(); } }} style={{ marginBottom:14,background:"linear-gradient(135deg,#FFE74C 0%,#FFD60A 50%,#FFC300 100%)",border:"2px solid #14532d",borderRadius:14,padding:"15px 16px",display:"flex",alignItems:"center",gap:12,cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:"0 4px 16px rgba(255,195,0,.5)",animation:"compPulse 2.2s ease-in-out infinite" }}>
-                <style>{`@keyframes compPulse{0%,100%{transform:scale(1);box-shadow:0 4px 16px rgba(255,195,0,.5)}50%{transform:scale(1.015);box-shadow:0 6px 24px rgba(255,195,0,.95)}}@keyframes compShine{0%{left:-60%}100%{left:120%}}@media (prefers-reduced-motion: reduce){.compBanner,.compBanner span{animation:none!important}}`}</style>
+              <div className="compBanner" role="button" tabIndex={0} onClick={openMyMeals} onKeyDown={e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openMyMeals(); } }} style={{ marginBottom:18,background:"linear-gradient(180deg,#FFF27A 0%,#FFD60A 45%,#F5A700 100%)",border:"1px solid rgba(255,255,255,.55)",borderRadius:16,padding:"16px 44px 16px 16px",display:"flex",alignItems:"center",justifyContent:"center",gap:12,cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:"0 5px 0 #B45309, 0 9px 22px rgba(245,167,0,.55), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -3px 6px rgba(180,83,9,.25)",animation:"mealPulse 2.4s ease-in-out infinite" }}>
+                <style>{`@keyframes mealPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes compShine{0%{left:-60%}100%{left:120%}}@media (prefers-reduced-motion: reduce){.compBanner,.compBanner span{animation:none!important}}`}</style>
+                {/* glossy top half, like the store buttons */}
+                <span style={{ position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 100%)",borderRadius:"16px 16px 0 0",pointerEvents:"none" }}/>
                 <span style={{ position:"absolute",top:0,left:"-60%",width:"40%",height:"100%",background:"linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%)",pointerEvents:"none",animation:"compShine 3s ease-in-out infinite" }}/>
-                <span style={{ fontSize:36,flexShrink:0,position:"relative" }}>🍽️</span>
-                <div style={{ flex:1,minWidth:0,position:"relative" }}>
-                  <div style={{ fontSize:16,fontWeight:900,color:"#0b1f12",lineHeight:1.25 }}>New: My meals</div>
-                  <div style={{ fontSize:12.5,fontWeight:700,color:"#14532d",marginTop:3,lineHeight:1.4 }}>{Date.now() < MEAL_PACK_OFFERS[0].until ? "Save your dinners, shop them in one tap · 🎄 ready-made Christmas trimmings list inside" : meals.length ? "Tick this week's dinners · 📤 share them with family or your computer" : "Save your dinners once, then shop them in one tap · tap to start"}</div>
+                <span style={{ position:"absolute",top:8,left:10,padding:"2px 8px",borderRadius:10,fontSize:9.5,fontWeight:900,letterSpacing:".08em",color:"#fff",background:"linear-gradient(180deg,#f87171 0%,#b91c1c 100%)",boxShadow:"0 2px 0 #7f1d1d, inset 0 1px 0 rgba(255,255,255,.4)",textShadow:"0 1px 1px rgba(0,0,0,.35)" }}>NEW</span>
+                <span style={{ fontSize:34,flexShrink:0,position:"relative",filter:"drop-shadow(0 2px 2px rgba(120,53,15,.45))" }}>🍽️</span>
+                <div style={{ minWidth:0,position:"relative",textAlign:"center" }}>
+                  <div style={{ fontSize:18,fontWeight:900,color:"#0b1f12",lineHeight:1.2,letterSpacing:".01em",textShadow:"0 1px 0 rgba(255,255,255,.7)" }}>New: My Meals</div>
+                  <div style={{ fontSize:12,fontWeight:700,color:"#3f2a00",marginTop:4,lineHeight:1.4,textShadow:"0 1px 0 rgba(255,255,255,.45)" }}>{Date.now() < MEAL_PACK_OFFERS[0].until ? "Save Your Dinners, Shop Them In One Tap · 🎄 Ready-Made Christmas Trimmings List Inside" : meals.length ? "Tick This Week's Dinners · 📤 Share Them With Family Or Your Computer" : "Save Your Dinners Once, Then Shop Them In One Tap · Tap To Start"}</div>
                 </div>
-                <span style={{ color:"#14532d",fontSize:30,fontWeight:900,flexShrink:0,position:"relative" }}>›</span>
+                <span style={{ position:"absolute",right:14,top:"50%",transform:"translateY(-50%)",color:"#78350f",fontSize:30,fontWeight:900,textShadow:"0 1px 0 rgba(255,255,255,.6)" }}>›</span>
               </div>
             )}
 
             {/* ── SUBMIT-A-RECEIPT TEASER BANNER (tap opens SubmitPriceModal) ── */}
             {TEASER_ACTIVE && <style>{`@keyframes shimmer{0%{left:-60%}100%{left:120%}}@keyframes bannerGrow{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}@keyframes cameraFlash{0%{opacity:0}10%{opacity:1}25%{opacity:0}100%{opacity:0}}`}</style>}
 		{TEASER_ACTIVE && (
-              <div onClick={()=>setShowSubmitPrice(true)} style={{ marginBottom:12,background:"linear-gradient(135deg,#FF8A00 0%,#FF6A00 50%,#FF5400 100%)",border:"1px solid rgba(255,140,0,.6)",borderRadius:12,padding:"12px 16px",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",gap:10,boxShadow:"0 4px 20px rgba(255,90,0,.5),inset 0 1px 0 rgba(255,255,255,.25)",position:"relative",overflow:"hidden" }}>
-                <span style={{ position:"absolute",top:0,left:0,right:0,height:"45%",background:"linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 100%)",pointerEvents:"none" }}/>
+              <div onClick={()=>setShowSubmitPrice(true)} style={{ marginBottom:18,background:"linear-gradient(180deg,#FFB347 0%,#FF7A00 50%,#E04E00 100%)",border:"1px solid rgba(255,255,255,.4)",borderRadius:16,padding:"13px 16px",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",gap:10,boxShadow:"0 5px 0 #9A3412, 0 9px 22px rgba(255,90,0,.45), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 6px rgba(154,52,18,.3)",position:"relative",overflow:"hidden" }}>
+                {/* glossy top half, like the store buttons */}
+                <span style={{ position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.06) 100%)",borderRadius:"16px 16px 0 0",pointerEvents:"none" }}/>
                 <span style={{ position:"absolute",top:0,left:"-60%",width:"40%",height:"100%",background:"linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 50%,rgba(255,255,255,0) 100%)",pointerEvents:"none",animation:"shimmer 3s infinite" }}/>
                 <div key={showWelcome ? "before" : "after"} style={{ display:"flex",alignItems:"center",gap:10,...(showWelcome ? {} : { animation:"bannerGrow 0.9s ease-in-out 3" }),transformOrigin:"center center" }}>
                   <span style={{ fontSize:26,position:"relative",display:"inline-block" }}>
@@ -19936,8 +19940,8 @@ export default function JerseyGroceryApp() {
                     {!showWelcome && <span style={{ position:"absolute",top:-6,left:-6,right:-6,bottom:-6,borderRadius:"50%",background:"radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%)",animation:"cameraFlash 0.9s ease-in-out 3",pointerEvents:"none" }}/>}
                   </span>
                   <div>
-                    <div style={{ fontSize:13,fontWeight:800,color:"#1a1200",letterSpacing:".01em" }}>✨ Spotted a price we're missing?</div>
-                    <div style={{ fontSize:11,color:"rgba(0,0,0,.75)",marginTop:2,fontWeight:500 }}>Snap your receipt — tap to help keep JerseyBasket accurate</div>
+                    <div style={{ fontSize:13.5,fontWeight:900,color:"#fff",letterSpacing:".01em",textShadow:"0 1px 2px rgba(0,0,0,.45)" }}>✨ Spotted a price we're missing?</div>
+                    <div style={{ fontSize:11,color:"rgba(255,255,255,.95)",marginTop:2,fontWeight:600,textShadow:"0 1px 2px rgba(0,0,0,.4)" }}>Snap your receipt — tap to help keep JerseyBasket accurate</div>
                   </div>
                 </div>
               </div>
