@@ -19708,6 +19708,51 @@ export default function JerseyGroceryApp() {
     showToast(`🍽️ "${name}" saved to My meals in ♥ Saved`);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[basket]);
+  /* Share my meals: phone share sheet where there is one (WhatsApp, email, AirDrop...), else copy the link */
+  const shareMeals = async (ms) => {
+    if (!ms.length) return;
+    const url = mealsLink(ms);
+    const what = ms.length===1 ? `my "${ms[0].name}" meal` : `my ${ms.length} meals`;
+    const text = `Here's ${what} from JerseyBasket. Open the link to add ${ms.length===1?"it":"them"} to My meals:`;
+    try { if (navigator.share) { await navigator.share({ title:"JerseyBasket meals", text, url }); return; } }
+    catch (e) { if (e && e.name==="AbortError") return; }
+    const ok = await copyText(`${text}\n${url}`);
+    showToast(ok ? "📋 Link copied. Paste it into WhatsApp, email or a text" : "Couldn't copy the link, please try again");
+  };
+  /* a meals link was opened: ask before adding anything */
+  const [mealImport, setMealImport] = useState(()=>{
+    try { const h = window.location.hash; return h.startsWith(MEALS_HASH) ? decodeMeals(h.slice(MEALS_HASH.length)) : null; } catch { return null; }
+  });
+  const clearMealsHash = () => { try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch {} };
+  useEffect(()=>{
+    if (mealImport) setShowWelcome(false);
+    else if (window.location.hash.startsWith(MEALS_HASH)) clearMealsHash();   // a broken link: just tidy the address
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[]);
+  useEffect(()=>{   // a meals link opened in a tab that already had the app open (only the #part changes, no reload)
+    const onHash = () => {
+      const h = window.location.hash;
+      if (!h.startsWith(MEALS_HASH)) return;
+      const got = decodeMeals(h.slice(MEALS_HASH.length));
+      if (got) { setMealImport(got); setShowWelcome(false); } else clearMealsHash();
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  },[]);
+  const acceptMealImport = () => {
+    const have = new Set(meals.map(m=>m.name.toLowerCase()));
+    const t = Date.now();
+    const add = mealImport.filter(m=>!have.has(m.name.toLowerCase())).map((m,i)=>({ id:(t+i).toString(36), name:m.name, items:m.items, ticked:false }));
+    const room = Math.max(0, MEALS_MAX - meals.length);
+    const added = add.slice(0, room);
+    if (added.length) setMeals(ms=>[...ms, ...added]);
+    const skipped = mealImport.length - added.length;
+    setMealImport(null); clearMealsHash(); if (easyMode) setEasy(false); setView("favourites");   // Easy view has no My meals
+    showToast(added.length
+      ? `🍽️ ${added.length} meal${added.length!==1?"s":""} added to My meals${skipped?` (${skipped} already there)`:""}`
+      : "You already have these meals");
+  };
+  const declineMealImport = () => { setMealImport(null); clearMealsHash(); };
 
   const toggleFavourite = useCallback((pid)=>{
     setFavourites(prev=>{
@@ -19895,7 +19940,7 @@ export default function JerseyGroceryApp() {
     </div>
   );
 
-  if (easyMode) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} onExit={()=>setEasy(false)} />;
+  if (easyMode && !mealImport) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} onExit={()=>setEasy(false)} />;
 
   // "Easy view" bar shown at the top of the Shop page and above Your Basket
   const easyBar = (margin) => (
@@ -20540,7 +20585,7 @@ export default function JerseyGroceryApp() {
               <p style={{ color:lightMode?"#334155":"#475569",fontSize:11,marginBottom:18 }}>Items you've hearted. Add them to your favourites basket or your main basket.</p>
 
               {/* My meals: tick this week's meals, add all their ingredients in one tap */}
-              <MealsPanel meals={meals} setMeals={setMeals} products={allProducts} addToBasket={addToBasket} disabledStores={disabledStores} lightMode={lightMode} showToast={showToast} setView={setView} />
+              <MealsPanel meals={meals} setMeals={setMeals} products={allProducts} addToBasket={addToBasket} disabledStores={disabledStores} lightMode={lightMode} showToast={showToast} setView={setView} onShare={shareMeals} />
 
               {favCount===0?(
                 <div style={{ textAlign:"center",padding:"50px 20px",background:lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.03)",borderRadius:18,border:"1px dashed rgba(244,63,94,.2)",marginTop:10 }}>
@@ -20915,6 +20960,35 @@ export default function JerseyGroceryApp() {
 
       </div>{/* end scrollable app content */}
 
+      {/* ── a shared meals link was opened: ask before adding anything ── */}
+      {mealImport && (
+        <div style={{ position:"fixed", inset:0, zIndex:1000, background:"rgba(2,6,23,.72)", display:"flex", alignItems:"center", justifyContent:"center", padding:16 }}>
+          <div role="dialog" aria-label="Add shared meals" style={{ width:"100%", maxWidth:420, maxHeight:"85vh", overflowY:"auto", borderRadius:18, padding:"20px 18px", background:lightMode?"#fff":"#0f1b2d", border:"1px solid rgba(251,146,60,.45)", boxShadow:"0 20px 50px rgba(0,0,0,.5)" }}>
+            <div style={{ fontSize:30, textAlign:"center" }}>🍽️</div>
+            <h2 style={{ fontSize:18, fontWeight:700, textAlign:"center", margin:"6px 0 4px", color:lightMode?"#0f172a":"#f0f4f8" }}>
+              Add {mealImport.length===1?"this meal":`these ${mealImport.length} meals`} to My meals?
+            </h2>
+            <p style={{ fontSize:11.5, textAlign:"center", color:lightMode?"#475569":"#94a3b8", margin:"0 0 12px" }}>Someone shared {mealImport.length===1?"a meal":"meals"} with you, or you sent them from another device.</p>
+            <div style={{ display:"flex", flexDirection:"column", gap:6, marginBottom:16 }}>
+              {mealImport.map((m,i)=>{
+                const n = Object.keys(m.items).length;
+                const mine = meals.some(x=>x.name.toLowerCase()===m.name.toLowerCase());
+                return (
+                  <div key={i} style={{ display:"flex", justifyContent:"space-between", gap:8, fontSize:13, padding:"8px 11px", borderRadius:10, background:lightMode?"rgba(234,88,12,.07)":"rgba(251,146,60,.08)", color:lightMode?"#0f172a":"#f0f4f8" }}>
+                    <span style={{ fontWeight:700, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{m.name}</span>
+                    <span style={{ flexShrink:0, fontSize:11, color:lightMode?"#64748b":"#94a3b8" }}>{mine?"already saved":`${n} ingredient${n!==1?"s":""}`}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ display:"flex", gap:9 }}>
+              <button onClick={declineMealImport} style={{ flex:1, padding:"11px", borderRadius:12, cursor:"pointer", fontSize:13, fontWeight:700, background:"none", color:lightMode?"#475569":"#94a3b8", border:lightMode?"1px solid rgba(0,0,0,.15)":"1px solid rgba(255,255,255,.18)" }}>No thanks</button>
+              <button onClick={acceptMealImport} style={{ flex:2, padding:"11px", borderRadius:12, cursor:"pointer", fontSize:13, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)", boxShadow:"0 3px 10px rgba(194,65,12,.45),inset 0 1px 0 rgba(255,255,255,.25)" }}>Yes, add {mealImport.length===1?"it":"them"}</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ── FOOTER + BANNER — normal flex child, always flush against the true bottom
           of the 100dvh column (see note above on why this isn't position:fixed).
           Hidden while the search box is focused: being flexShrink:0, it would
@@ -21213,6 +21287,36 @@ const loadMeals = () => {
     return Array.isArray(a) ? a.filter(m => m && m.name && m.items && typeof m.items === "object").slice(0, MEALS_MAX) : [];
   } catch { return []; }
 };
+/* Share my meals: the meals travel inside the link itself, after a "#" (the part of an address
+   browsers never send to a server), e.g. jerseybasket.je/#meals=... Nothing is stored by us.
+   Packed as [[name, "pid-sid:qty,pid-sid:qty"], ...] -> JSON -> UTF-8 -> base64url. */
+const MEALS_HASH = "#meals=";
+const encodeMeals = (ms) => {
+  const packed = ms.map(m => [m.name, Object.entries(m.items).map(([k, q]) => k + ":" + q).join(",")]);
+  const bytes = new TextEncoder().encode(JSON.stringify(packed));
+  let bin = ""; bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+const decodeMeals = (s) => {
+  try {
+    const b64 = s.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+    const packed = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    if (!Array.isArray(packed)) return null;
+    const out = packed.slice(0, MEALS_MAX).map(([name, items]) => {
+      const n = String(name || "").trim().slice(0, 40);
+      const it = {};
+      String(items || "").split(",").forEach(pair => {
+        const [k, q] = pair.split(":");
+        if (/^\d{1,6}-[a-z]{2,12}$/.test(k || "")) it[k] = Math.min(20, Math.max(1, parseInt(q, 10) || 1));
+      });
+      return n ? { name: n, items: it } : null;
+    }).filter(Boolean);
+    return out.length ? out : null;
+  } catch { return null; }
+};
+const mealsLink = (ms) => `${window.location.origin}/${MEALS_HASH}${encodeMeals(ms)}`;
+
 // the store an ingredient goes in at: the one it was saved with, or the cheapest if that store no longer has a price
 const mealLine = (key, qty, byId, disabled) => {
   const [pId, sId] = key.split("-");
@@ -21262,7 +21366,7 @@ function SaveMealPanel({ basket, meals, onSave, lightMode = false }) {
   );
 }
 
-function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView }) {
+function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView, onShare }) {
   const [openId, setOpenId] = useState(null);
   const [q, setQ] = useState("");   // "add an ingredient" search in the open meal
   const [newName, setNewName] = useState(null);   // null = closed, string = typing a new meal's name
@@ -21294,7 +21398,10 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
     <div style={{ marginBottom:26 }}>
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, marginBottom:3 }}>
         <h3 style={{ fontSize:16, fontWeight:700, margin:0, color:orange }}>🍽️ My meals <span style={{ fontSize:12, fontWeight:400, color:"#64748b" }}>{meals.length}</span></h3>
-        {newName===null && meals.length<MEALS_MAX && <button onClick={()=>setNewName("")} style={{ padding:"5px 12px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)", boxShadow:"0 2px 8px rgba(194,65,12,.4),inset 0 1px 0 rgba(255,255,255,.25)" }}>+ New meal</button>}
+        <div style={{ display:"flex", gap:7, flexShrink:0 }}>
+          {meals.length>0 && <button onClick={()=>onShare(meals)} title="Send your meals to another phone or computer, or to family" style={{ padding:"5px 11px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.5)" }}>📤 Share</button>}
+          {newName===null && meals.length<MEALS_MAX && <button onClick={()=>setNewName("")} style={{ padding:"5px 12px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)", boxShadow:"0 2px 8px rgba(194,65,12,.4),inset 0 1px 0 rgba(255,255,255,.25)" }}>+ New meal</button>}
+        </div>
       </div>
       {newName!==null && (
         <div style={{ display:"flex", gap:8, margin:"8px 0 10px" }}>
@@ -21312,7 +21419,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
         </div>
       ) : (
         <>
-          <p style={{ fontSize:11, color:sub, margin:"0 0 10px" }}>Tick the meals you're cooking this week, then add them all to your basket in one go. Tap a meal's name to open or close its ingredients.</p>
+          <p style={{ fontSize:11, color:sub, margin:"0 0 10px" }}>Tick the meals you're cooking this week, then add them all to your basket in one go. Tap a meal's name to open or close its ingredients. 📤 Share sends your meals to your other phone or computer, or to family.</p>
           <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
             {meals.map(m=>{
               const ls = lines(m);
@@ -21366,7 +21473,10 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                       </div>
 
                       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:11, gap:8 }}>
-                        <button onClick={()=>{ setOpenId(null); setQ(""); }} style={{ padding:"6px 14px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.45)" }}>Close list ▴</button>
+                        <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+                          <button onClick={()=>{ setOpenId(null); setQ(""); }} style={{ padding:"6px 14px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.45)" }}>Close list ▴</button>
+                          {ls.length>0 && <button onClick={()=>onShare([m])} style={{ padding:"6px 11px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.45)" }}>📤 Share</button>}
+                        </div>
                         <button onClick={()=>del(m)} style={{ padding:"6px 10px", borderRadius:20, cursor:"pointer", fontSize:10.5, fontWeight:600, color:"#ef4444", background:"rgba(239,68,68,.08)", border:"1px solid rgba(239,68,68,.25)" }}>🗑 Delete this meal</button>
                       </div>
                     </div>
