@@ -19930,7 +19930,7 @@ export default function JerseyGroceryApp() {
             {/* ── SUBMIT-A-RECEIPT TEASER BANNER (tap opens SubmitPriceModal) ── */}
             {TEASER_ACTIVE && <style>{`@keyframes shimmer{0%{left:-60%}100%{left:120%}}@keyframes bannerGrow{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}@keyframes cameraFlash{0%{opacity:0}10%{opacity:1}25%{opacity:0}100%{opacity:0}}`}</style>}
 		{TEASER_ACTIVE && (
-              <div onClick={()=>setShowSubmitPrice(true)} style={{ marginBottom:18,background:"linear-gradient(180deg,#FFB347 0%,#FF7A00 50%,#E04E00 100%)",border:"1px solid rgba(255,255,255,.4)",borderRadius:16,padding:"13px 16px",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",gap:10,boxShadow:"0 5px 0 #9A3412, 0 9px 22px rgba(255,90,0,.45), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 6px rgba(154,52,18,.3)",position:"relative",overflow:"hidden" }}>
+              <div onClick={()=>setShowSubmitPrice(true)} style={{ marginBottom:18,background:"linear-gradient(180deg,#4ade80 0%,#22c55e 50%,#15803d 100%)",border:"1px solid rgba(255,255,255,.4)",borderRadius:16,padding:"13px 16px",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",gap:10,boxShadow:"0 5px 0 #14532d, 0 9px 22px rgba(34,197,94,.45), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -3px 6px rgba(20,83,45,.35)",position:"relative",overflow:"hidden" }}>
                 {/* glossy top half, like the store buttons */}
                 <span style={{ position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.06) 100%)",borderRadius:"16px 16px 0 0",pointerEvents:"none" }}/>
                 <span style={{ position:"absolute",top:0,left:"-60%",width:"40%",height:"100%",background:"linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 50%,rgba(255,255,255,0) 100%)",pointerEvents:"none",animation:"shimmer 3s infinite" }}/>
@@ -19941,7 +19941,7 @@ export default function JerseyGroceryApp() {
                   </span>
                   <div>
                     <div style={{ fontSize:13.5,fontWeight:900,color:"#fff",letterSpacing:".01em",textShadow:"0 1px 2px rgba(0,0,0,.45)" }}>✨ Spotted a price we're missing?</div>
-                    <div style={{ fontSize:11,color:"rgba(255,255,255,.95)",marginTop:2,fontWeight:600,textShadow:"0 1px 2px rgba(0,0,0,.4)" }}>Snap your receipt — tap to help keep JerseyBasket accurate</div>
+                    <div style={{ fontSize:11,color:"#FFE94D",marginTop:2,fontWeight:700,textShadow:"0 1px 2px rgba(0,0,0,.55)" }}>Snap your receipt — tap to help keep JerseyBasket accurate</div>
                   </div>
                 </div>
               </div>
