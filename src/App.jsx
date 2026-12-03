@@ -20114,7 +20114,7 @@ export default function JerseyGroceryApp() {
                 <span style={{ fontSize:36,flexShrink:0,position:"relative" }}>🍽️</span>
                 <div style={{ flex:1,minWidth:0,position:"relative" }}>
                   <div style={{ fontSize:16,fontWeight:900,color:"#0b1f12",lineHeight:1.25 }}>New: My meals</div>
-                  <div style={{ fontSize:12.5,fontWeight:700,color:"#14532d",marginTop:3,lineHeight:1.4 }}>{meals.length ? "Tick this week's dinners · 📤 share them with family or your computer" : "Save your dinners once, then shop them in one tap · tap to start"}</div>
+                  <div style={{ fontSize:12.5,fontWeight:700,color:"#14532d",marginTop:3,lineHeight:1.4 }}>{Date.now() < MEAL_PACK_OFFERS[0].until ? "Save your dinners, shop them in one tap · 🎄 ready-made Christmas trimmings list inside" : meals.length ? "Tick this week's dinners · 📤 share them with family or your computer" : "Save your dinners once, then shop them in one tap · tap to start"}</div>
                 </div>
                 <span style={{ color:"#14532d",fontSize:30,fontWeight:900,flexShrink:0,position:"relative" }}>›</span>
               </div>
@@ -20440,7 +20440,7 @@ export default function JerseyGroceryApp() {
                                   <div style={{ fontSize:12.5,fontWeight:700,color:lightMode?"#0f172a":"#f0f4f8" }}>{n} store{n>1?"s":""}{isBest?" 🏆":""}</div>
                                   <div style={{ fontSize:9.5,color:lightMode?"#64748b":"#94a3b8",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>
                                     {data.byStore.map(b=>b.store.short).join(" + ")}
-                                    {data.uncovered.length>0 && <span style={{ color:"#f87171",fontWeight:700 }}> · ⚠️ {data.uncovered.length} not available here</span>}
+                                    {data.uncovered.length>0 && <span style={{ color:"#f87171",fontWeight:700 }}> · ⚠️ {data.uncovered.length===1 ? `not here: ${data.uncovered[0].product.name}` : `${data.uncovered.length} not available here`}</span>}
                                   </div>
                                 </div>
                               </div>
@@ -20456,7 +20456,10 @@ export default function JerseyGroceryApp() {
                               <div style={{ padding:"0 13px 12px",borderTop:lightMode?"1px solid rgba(0,0,0,.06)":"1px solid rgba(255,255,255,.06)" }}>
                                 {data.uncovered.length>0 && (
                                   <div style={{ fontSize:9.5,color:"#f87171",marginTop:9 }}>
-                                    ⚠️ {data.uncovered.length} item{data.uncovered.length>1?"s aren't":" isn't"} sold at any of these store{n>1?"s":""} — not included in this total.
+                                    ⚠️ {data.uncovered.length} item{data.uncovered.length>1?"s aren't":" isn't"} sold at {n>1?"any of these stores":"this store"} — not included in this total:
+                                    {data.uncovered.map(it=>(
+                                      <div key={it.key} style={{ fontWeight:700,padding:"2px 0 0 20px",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{it.qty>1?`${it.qty}× `:""}{it.product.name}</div>
+                                    ))}
                                   </div>
                                 )}
                                 {data.byStore.map(b=>(
@@ -21331,6 +21334,8 @@ const MEAL_PACKS = {
     "16986-coop": 2,      // Christmas pudding 400g
   } }],
 };
+// Packs offered inside My meals (not only via the link), until the date shown
+const MEAL_PACK_OFFERS = [{ key: "xmas", label: "🎄 Christmas trimmings for 6", until: Date.UTC(2026, 11, 26) }];
 const mealsFromHash = (h) => {
   if (!h) return null;
   if (h.startsWith(MEALS_HASH)) return decodeMeals(h.slice(MEALS_HASH.length));
@@ -21441,6 +21446,17 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   };
   const txt = lightMode?"#0f172a":"#f0f4f8", sub = lightMode?"#475569":"#94a3b8";
   const orange = lightMode?"#9a3412":"#fdba74";
+  const have = new Set(meals.map(m=>m.name.toLowerCase()));
+  const offers = MEAL_PACK_OFFERS.filter(o=>Date.now()<o.until && MEAL_PACKS[o.key].some(m=>!have.has(m.name.toLowerCase())));
+  const addPack = (key) => {
+    const add = MEAL_PACKS[key].filter(m=>!have.has(m.name.toLowerCase())).slice(0, Math.max(0, MEALS_MAX-meals.length));
+    if (!add.length) return;
+    const t = Date.now();
+    const made = add.map((m,i)=>({ id:(t+i).toString(36), name:m.name, items:{...m.items}, ticked:false }));
+    setMeals(ms=>[...ms, ...made]);
+    setOpenId(made[0].id); setQ("");
+    showToast(`🍽️ ${made[0].name} added to My meals`);
+  };
   return (
     <div style={{ marginBottom:26 }}>
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, marginBottom:3 }}>
@@ -21457,6 +21473,14 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
             style={{ flex:1, minWidth:0, padding:"8px 10px", borderRadius:9, fontSize:14, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
           <button onClick={createMeal} disabled={!newName.trim()} style={{ padding:"8px 14px", border:"none", borderRadius:9, color:"#fff", fontSize:12.5, fontWeight:700, cursor:newName.trim()?"pointer":"default", background:newName.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>Create</button>
           <button onClick={()=>setNewName(null)} style={{ padding:"8px 6px", background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11.5 }}>Cancel</button>
+        </div>
+      )}
+      {offers.length>0 && meals.length<MEALS_MAX && (
+        <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:7, margin:"6px 0 10px" }}>
+          <span style={{ fontSize:11, color:sub }}>Ready-made:</span>
+          {offers.map(o=>(
+            <button key={o.key} onClick={()=>addPack(o.key)} style={{ padding:"5px 12px", borderRadius:20, cursor:"pointer", fontSize:11.5, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#ef4444 0%,#991b1b 100%)", boxShadow:"0 2px 8px rgba(153,27,27,.4),inset 0 1px 0 rgba(255,255,255,.25)" }}>+ {o.label}</button>
+          ))}
         </div>
       )}
       {meals.length===0 ? (
