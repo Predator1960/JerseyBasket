@@ -19721,19 +19721,19 @@ export default function JerseyGroceryApp() {
   };
   /* a meals link was opened: ask before adding anything */
   const [mealImport, setMealImport] = useState(()=>{
-    try { const h = window.location.hash; return h.startsWith(MEALS_HASH) ? decodeMeals(h.slice(MEALS_HASH.length)) : null; } catch { return null; }
+    try { return mealsFromHash(window.location.hash); } catch { return null; }
   });
   const clearMealsHash = () => { try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch {} };
   useEffect(()=>{
     if (mealImport) setShowWelcome(false);
-    else if (window.location.hash.startsWith(MEALS_HASH)) clearMealsHash();   // a broken link: just tidy the address
+    else if (isMealsHash(window.location.hash)) clearMealsHash();   // a broken link: just tidy the address
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
   useEffect(()=>{   // a meals link opened in a tab that already had the app open (only the #part changes, no reload)
     const onHash = () => {
       const h = window.location.hash;
-      if (!h.startsWith(MEALS_HASH)) return;
-      const got = decodeMeals(h.slice(MEALS_HASH.length));
+      if (!isMealsHash(h)) return;
+      const got = mealsFromHash(h);
       if (got) { setMealImport(got); setShowWelcome(false); } else clearMealsHash();
     };
     window.addEventListener("hashchange", onHash);
@@ -20983,7 +20983,7 @@ export default function JerseyGroceryApp() {
             <h2 style={{ fontSize:18, fontWeight:700, textAlign:"center", margin:"6px 0 4px", color:lightMode?"#0f172a":"#f0f4f8" }}>
               Add {mealImport.length===1?"this meal":`these ${mealImport.length} meals`} to My meals?
             </h2>
-            <p style={{ fontSize:11.5, textAlign:"center", color:lightMode?"#475569":"#94a3b8", margin:"0 0 12px" }}>Someone shared {mealImport.length===1?"a meal":"meals"} with you, or you sent them from another device.</p>
+            <p style={{ fontSize:11.5, textAlign:"center", color:lightMode?"#475569":"#94a3b8", margin:"0 0 12px" }}>From a JerseyBasket link. Once added, you can change the ingredients or delete {mealImport.length===1?"it":"them"} any time.</p>
             <div style={{ display:"flex", flexDirection:"column", gap:6, marginBottom:16 }}>
               {mealImport.map((m,i)=>{
                 const n = Object.keys(m.items).length;
@@ -21307,6 +21307,28 @@ const loadMeals = () => {
    Packed as [[name, "pid-sid:qty,pid-sid:qty"], ...] -> JSON -> UTF-8 -> base64url. */
 const MEALS_HASH = "#meals=";
 const MEALS_PROMO_UNTIL = Date.UTC(2027, 0, 31);   // home-screen My meals banner comes down after January
+/* Ready-made meal packs with a short link for posts and posters: jerseybasket.je/#xmas
+   Each line is the item's cheapest store on 3 Dec 2026; the app re-picks if a store is switched off. */
+const MEAL_PACKS = {
+  xmas: [{ name: "🎄 Christmas trimmings for 6", items: {
+    "124-coop": 1,        // white potatoes 2.5kg
+    "105-coop": 1,        // carrots 1kg
+    "106-coop": 2,        // parsnips 500g
+    "12951-iceland": 2,   // Keelings Brussels sprouts 400g
+    "15982-waitrose": 2,  // 12 pigs in blankets
+    "3991-coop": 1,       // sage & onion stuffing mix 170g
+    "400-waitrose": 1,    // gravy granules 200g
+    "4132-coop": 1,       // cranberry sauce 200g
+    "16986-coop": 2,      // Christmas pudding 400g
+  } }],
+};
+const mealsFromHash = (h) => {
+  if (!h) return null;
+  if (h.startsWith(MEALS_HASH)) return decodeMeals(h.slice(MEALS_HASH.length));
+  const pack = MEAL_PACKS[h.slice(1).toLowerCase()];
+  return pack ? pack.map(m => ({ name: m.name, items: { ...m.items } })) : null;
+};
+const isMealsHash = (h) => !!h && (h.startsWith(MEALS_HASH) || !!MEAL_PACKS[h.slice(1).toLowerCase()]);
 const encodeMeals = (ms) => {
   const packed = ms.map(m => [m.name, Object.entries(m.items).map(([k, q]) => k + ":" + q).join(",")]);
   const bytes = new TextEncoder().encode(JSON.stringify(packed));
