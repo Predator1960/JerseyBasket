@@ -32,6 +32,17 @@ function feedKeys(f) {
 }
 const catIndex = new Map();
 P.forEach(p => catKeys(p.name).forEach(k => { const a = catIndex.get(k) || []; if (!a.includes(p)) a.push(p); catIndex.set(k, a); }));
+// Co-op website names that belong to an existing row with a different name (duplicates merged by hand).
+// Without these the refresh would add the Co-op name back as a new Co-op-only row.
+const ALIAS = {
+  'Heinz Oxtail Tinned Soup 400g': 2069,   // 3 Dec 2026: was dup row 5105
+  'Heinz Beef Tinned Ravioli 400g': 2043,   // was 5069
+  'Heinz Potato & Leek Tinned Soup 400g': 2064,   // was 5102
+  'Heinz Chicken Noodle Tinned Soup 400g': 2072,   // was 5110
+  'Heinz Lentil Tinned Soup 400g': 13284,   // was 5106
+  'Heinz Cathedral City Cheesy Tinned Baked Beans 390g': 11124,   // was 5161
+};
+for (const [nm, id] of Object.entries(ALIAS)) { const p = P.find(x => x.id === id); if (p) catKeys(nm).forEach(k => { const a = catIndex.get(k) || []; if (!a.includes(p)) a.push(p); catIndex.set(k, a); }); }
 
 const SKIP = /^(Tobacco & Lottery)/;
 const MAP = [
