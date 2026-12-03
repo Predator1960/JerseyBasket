@@ -1778,6 +1778,15 @@ const BASE_PRODUCTS = [
   {id:18979, name:"Young's Jumbo Scampi (as printed YOUNG'S JUMBO SCAMPI, size not confirmed)", cat:"🧊 Frozen", icon:"🍤", prices:{coop:0,morrisons:0,ms:0,waitrose:5.2,iceland:0,alliance:0}, upd:"2 Dec"}, // Waitrose branch: St Helier 334 (receipt 2 Dec 15:49): YOUNG'S JUMBO SCAMPI 5.20
   {id:18980, name:"Maynards Bassetts Sports Mix (as printed MAYBAS SPORTSMIX at 1.00, size not confirmed)", cat:"🍫 Confectionery", icon:"🍬", prices:{coop:0,morrisons:0,ms:0,waitrose:1,iceland:0,alliance:0}, upd:"2 Dec"}, // Waitrose branch: St Helier 334 (receipt 2 Dec 15:49): MAYBAS SPORTSMIX 1.00
   {id:18981, name:"Panda Liquorice Bars (as printed PANDA LIQUORICE BARS, pack size not confirmed)", cat:"🍫 Confectionery", icon:"🍬", prices:{coop:0,morrisons:0,ms:0,waitrose:1.84,iceland:0,alliance:0}, upd:"2 Dec"}, // Waitrose branch: St Helier 334 (receipt 2 Dec 15:49): PANDA LIQUORICE BARS 1.84
+  {id:18982, name:"Iceland Turkey Breast Joint 800g", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:15.7,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 15.70
+  {id:18983, name:"Iceland Luxury Perfect Turkey Crown 2.2kg", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:36.25,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 36.25
+  {id:18984, name:"Iceland Luxury Turkey Breast Wrapped in Bacon 2.32kg", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:44.7,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 44.70
+  {id:18985, name:"Bootiful! by Bernard Matthews Medium Whole Turkey", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:29,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 29.00
+  {id:18986, name:"Iceland Luxury Perfect Turkey in Bacon 1kg", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:21.75,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 21.75
+  {id:18987, name:"Iceland Luxury Perfect Turkey Joint 1kg", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:20.55,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 20.55
+  {id:18988, name:"Iceland Turkey Breast & Bacon 1.6kg", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:26.6,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 26.60
+  {id:18989, name:"Iceland Turkey Breast Joint 1.6kg", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:26.6,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 26.60
+  {id:18990, name:"Iceland Turkey Joint & Bacon 800g", cat:"🧊 Frozen", icon:"🦃", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:15.7,alliance:0}, upd:"3 Dec"}, // Iceland Jersey via Snappy Shopper 3 Dec: 15.70
   {id:456,name:"Tortilla Wraps Large (8pk)",          cat:"🍞 Bread & Bakery",icon:"🌯",prices:sp(1.80,[0,0,0,-0.35,0])},
   {id:555, name:"White Toastie Loaf", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:1.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.25}, upd:"6 Nov", upds:{coop:"6 Nov"}}, // Co-op Millennium Park shopper receipt 6 Nov (Jason L): Cp Wht Tstie Loaf 1.25 // members £0.99 as Coop Loaves 800G (seen 6 Nov, expiry date unknown)
   {id:556, name:"Cheese Baps (4pk)", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:1.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.89}, upd:"26 Nov", upds:{alliance:"20 Aug",coop:"26 Nov"}}, // Co-op Millennium Park receipt 24 Oct matches | Co-op Millennium Park Laura receipt 6 Nov: Cp Cheese Baps 4S 1.89 | Co-op Millennium Park Laura receipt 7 Nov: Cp Cheese Baps 4S 1.89 | Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): Cp Cheese Baps 4S 1.89 | Co-op branch: Millennium Park (Laura receipt 26 Nov 17:02): Cp Cheese Baps 4S 1.89
@@ -17104,7 +17113,7 @@ const BASE_PRODUCTS = [
   {id:16412, name:"CRF Petit Beurre Pocket 300g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.79,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16413, name:"CRF Biscuits Tartlets Raspberr each", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16414, name:"CK Large Beef Wellington (6) 1850g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:105,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16415, name:"CK Festive Turkey Pie (6) 1650g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:33.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16415, name:"CK Festive Turkey Pie (6) 1650g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:33.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"3 Dec"}, // Co-op website 3 Dec (turkey search): 33.60 (unchanged)
   {id:16416, name:"CK Roast Potatoes (4) 800g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16417, name:"Duck Fresh Discs Toilet Cleaner Starter Kit in Lime Scent 36ml", cat:"🧹 Household", icon:"🧹", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16418, name:"CRF Biscuits Wafers Coated Wit 150g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -17120,7 +17129,7 @@ const BASE_PRODUCTS = [
   {id:16428, name:"Costa Coffee Signature Blend Ground Coffee 200g", cat:"🥤 Drinks", icon:"☕", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16429, name:"Costa Signature Blend Whole Beans Coffee 200g", cat:"🥤 Drinks", icon:"☕", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:16430, name:"CK Chocolate Yule Log ( 8-10) 1000g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:23.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16431, name:"CK Celeb Crown Turkey & Duck ( 3600g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:105,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16431, name:"CK Celeb Crown Turkey & Duck ( 3600g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:105,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"3 Dec"}, // Co-op website 3 Dec (turkey search): 105.00 (unchanged)
   {id:16432, name:"Tostada Bisc Cuetara 800g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16433, name:"CackleBean Mixed Colour Eggs 6pk", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:3.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16434, name:"Rosquilhas C/Canela Cuetara 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
@@ -17134,7 +17143,7 @@ const BASE_PRODUCTS = [
   {id:16442, name:"Kellogg's Rice Krispies 660g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £4.57 until 01/12/26
   {id:16443, name:"Waferland Avela (Hazelnut) 125g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16444, name:"Stella Artois Belgium Premium Lager Beer 18 x 284ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:19,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £15.50 until 01/12/26
-  {id:16445, name:"CK Stuffed Crown of Turkey (8) 2600g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:73.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16445, name:"CK Stuffed Crown of Turkey (8) 2600g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:73.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"3 Dec"}, // Co-op website 3 Dec (turkey search): 73.50 (unchanged)
   {id:16446, name:"Triunfo Torrada Biscuits 200g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16447, name:"CK Christmas Cake 1650g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:23.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16448, name:"CK Traditional Gravy (4) 400g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:4.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -17146,7 +17155,7 @@ const BASE_PRODUCTS = [
   {id:16454, name:"CK Roast Parsnips (4) 340g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16455, name:"CK Roast Parsnips (2) 170g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16456, name:"SOLEIL Styling Comb BLACK ea", cat:"🧹 Household", icon:"🏠", prices:{coop:24.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16457, name:"CK Stuffed Thigh of Turkey (6) 1020g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:24.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16457, name:"CK Stuffed Thigh of Turkey (6) 1020g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:24.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"3 Dec"}, // Co-op website 3 Dec (turkey search): 24.15 (unchanged)
   {id:16458, name:"Co-op Italian Style Breadsticks 125g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16459, name:"CK Brussel Sprouts (2) 190g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16460, name:"CK Brussel Sprouts (4) 380g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
