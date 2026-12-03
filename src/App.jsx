@@ -21320,16 +21320,16 @@ const loadMeals = () => {
 const MEALS_HASH = "#meals=";
 const MEALS_PROMO_UNTIL = Date.UTC(2027, 0, 31);   // home-screen My meals banner comes down after January
 /* Ready-made meal packs with a short link for posts and posters: jerseybasket.je/#xmas
-   Each line is the item's cheapest store on 3 Dec 2026; the app re-picks if a store is switched off. */
+   Cheapest store per item on 3 Dec 2026, except sprouts and pigs in blankets are Co-op so one shop (Co-op) covers the whole list; the app re-picks if a store is switched off. */
 const MEAL_PACKS = {
   xmas: [{ name: "🎄 Christmas trimmings for 6", items: {
     "124-coop": 1,        // white potatoes 2.5kg
     "105-coop": 1,        // carrots 1kg
     "106-coop": 2,        // parsnips 500g
-    "12951-iceland": 2,   // Keelings Brussels sprouts 400g
-    "15982-waitrose": 2,  // 12 pigs in blankets
+    "12135-coop": 2,      // Co-op Brussels sprouts 450g
+    "9715-coop": 2,       // Co-op 12 pigs in blankets 240g
     "3991-coop": 1,       // sage & onion stuffing mix 170g
-    "400-waitrose": 1,    // gravy granules 200g
+    "400-coop": 1,        // gravy granules 200g (Waitrose is 3p cheaper; Co-op keeps it one shop)
     "4132-coop": 1,       // cranberry sauce 200g
     "16986-coop": 2,      // Christmas pudding 400g
   } }],
