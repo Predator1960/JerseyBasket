@@ -21153,7 +21153,87 @@ const MEAL_PACKS = {
     "4132-coop": 1,       // cranberry sauce 200g
     "16986-coop": 2,      // Christmas pudding 400g
   } }],
+  /* Everyday meals for 4 (added 4 Dec 2026): cheapest store per item that day; the basket's Split & Save still compares
+     every store. Ingredient lists only, no cooking steps. A dish asked for 5+ times via "Ask for a meal" gets added here. */
+  spagbol: [{ name: "🍝 Spaghetti bolognese for 4", items: {
+    "52-morrisons": 1,   // Minced Beef (500g)
+    "181-morrisons": 1,  // Spaghetti (500g)
+    "184-alliance": 2,   // Chopped Tomatoes (400g)
+    "107-coop": 1,       // Onions (3pk)
+    "110-morrisons": 1,  // Garlic (bulb)
+    "5137-coop": 1,      // Co-op Double Concentrated Italian Tomato Puree 200g
+    "219-alliance": 1,   // Stock Cubes Beef (12pk)
+  } }],
+  chilli: [{ name: "🌶️ Chilli con carne for 4", items: {
+    "52-morrisons": 1,   // Minced Beef (500g)
+    "107-coop": 1,       // Onions (3pk)
+    "110-morrisons": 1,  // Garlic (bulb)
+    "184-alliance": 2,   // Chopped Tomatoes (400g)
+    "188-coop": 1,       // Tinned Kidney Beans (400g)
+    "103-waitrose": 1,   // Mixed Peppers (3pk)
+    "10019-coop": 1,     // Co-op A Pinch of Chilli Powder 45g
+    "197-alliance": 1,   // Long Grain Rice (1kg)
+  } }],
+  roast: [{ name: "🍗 Roast chicken dinner for 4", items: {
+    "51-iceland": 1,     // Whole Chicken (~1.4kg)
+    "124-coop": 1,       // White Potatoes (2.5kg)
+    "105-coop": 1,       // Carrots (1kg)
+    "97-coop": 1,        // Broccoli (head)
+    "400-waitrose": 1,   // Gravy Granules (200g)
+  } }],
+  curry: [{ name: "🍛 Chicken curry for 4", items: {
+    "48-waitrose": 2,    // Chicken Breast (500g)
+    "107-coop": 1,       // Onions (3pk)
+    "5002-coop": 1,      // Co-op Indian Menu Tikka Masala Curry Sauce 450g
+    "196-waitrose": 1,   // Basmati Rice (1kg)
+    "39-coop": 1,        // Naan Bread (4pk)
+  } }],
+  cottagepie: [{ name: "🥧 Cottage pie for 4", items: {
+    "52-morrisons": 1,   // Minced Beef (500g)
+    "107-coop": 1,       // Onions (3pk)
+    "105-coop": 1,       // Carrots (1kg)
+    "219-alliance": 1,   // Stock Cubes Beef (12pk)
+    "124-coop": 1,       // White Potatoes (2.5kg)
+    "16-ms": 1,          // Butter Salted (250g)
+    "423-coop": 1,       // Jersey Dairy Fresh Milk 1% (500ml)
+    "128-coop": 1,       // Frozen Peas (1kg)
+  } }],
+  sausagemash: [{ name: "🌭 Sausage and mash for 4", items: {
+    "63-waitrose": 1,    // Sausages Pork (8pk)
+    "124-coop": 1,       // White Potatoes (2.5kg)
+    "16-ms": 1,          // Butter Salted (250g)
+    "423-coop": 1,       // Jersey Dairy Fresh Milk 1% (500ml)
+    "400-waitrose": 1,   // Gravy Granules (200g)
+    "128-coop": 1,       // Frozen Peas (1kg)
+  } }],
+  stirfry: [{ name: "🥢 Chicken stir fry for 4", items: {
+    "48-waitrose": 1,    // Chicken Breast (500g)
+    "3098-coop": 1,      // Co-op Stir Fry Mixed Vegetable 320g
+    "2850-coop": 2,      // Co-op Stir Fry Egg Noodles 275g
+    "10346-coop": 2,     // Co-op Chinese Menu Sweet Chilli & Garlic Stir Fry Sauce 120g
+  } }],
+  fishfingers: [{ name: "🐟 Fish fingers, chips and peas for 4", items: {
+    "136-morrisons": 1,  // Frozen Fish Fingers (10pk)
+    "512-morrisons": 1,  // Oven Chips (1kg)
+    "128-coop": 1,       // Frozen Peas (1kg)
+  } }],
+  lasagne: [{ name: "🧀 Lasagne for 4", items: {
+    "52-morrisons": 1,   // Minced Beef (500g)
+    "107-coop": 1,       // Onions (3pk)
+    "110-morrisons": 1,  // Garlic (bulb)
+    "184-alliance": 2,   // Chopped Tomatoes (400g)
+    "4920-coop": 1,      // Co-op Italian Menu Lasagne Sheets 500g
+    "4921-coop": 1,      // Co-op Italian Menu White Sauce 460g
+    "509-coop": 1,       // Cathedral City Grated Cheddar
+  } }],
+  jackets: [{ name: "🥔 Jacket potatoes, beans and cheese for 4", items: {
+    "9695-coop": 1,      // Co-op British 4 Baking Potatoes
+    "190-morrisons": 2,  // Tinned Baked Beans (415g)
+    "509-coop": 1,       // Cathedral City Grated Cheddar
+  } }],
 };
+// Everyday packs shown under "Ready-made" in My meals (each also has its own link, e.g. jerseybasket.je/#spagbol)
+const EVERYDAY_PACKS = ["spagbol","chilli","roast","curry","cottagepie","sausagemash","stirfry","fishfingers","lasagne","jackets"];
 // Packs offered inside My meals (not only via the link), until the date shown
 const MEAL_PACK_OFFERS = [{ key: "xmas", label: "🎄 Christmas trimmings for 6", until: Date.UTC(2026, 11, 26) }];
 const mealsFromHash = (h) => {
@@ -21242,6 +21322,27 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const [openId, setOpenId] = useState(null);
   const [q, setQ] = useState("");   // "add an ingredient" search in the open meal
   const [newName, setNewName] = useState(null);   // null = closed, string = typing a new meal's name
+  const [showEveryday, setShowEveryday] = useState(false);
+  const [ask, setAsk] = useState(null);           // "Ask for a meal": null = closed, string = typing
+  const [askState, setAskState] = useState("");   // "", "sending", "sent", "error"
+  const sendAsk = async () => {
+    const dish = (ask||"").trim();
+    if (!dish) return;
+    setAskState("sending");
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+        body: JSON.stringify({
+          _subject: "Recipe request - JerseyBasket.je",
+          dish,
+          message: `A shopper asked for a ready-made meal in My meals:\n\n${dish}\n\nWhen 5 people ask for the same meal, it gets added to the Everyday meals.`,
+        })
+      });
+      setAskState(res.ok ? "sent" : "error");
+      if (res.ok) setAsk(null);
+    } catch { setAskState("error"); }
+  };
   const createMeal = () => {
     const n = (newName||"").trim();
     if (!n || meals.length>=MEALS_MAX) return;
@@ -21268,6 +21369,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const orange = lightMode?"#9a3412":"#fdba74";
   const have = new Set(meals.map(m=>m.name.toLowerCase()));
   const offers = MEAL_PACK_OFFERS.filter(o=>Date.now()<o.until && MEAL_PACKS[o.key].some(m=>!have.has(m.name.toLowerCase())));
+  const everyday = EVERYDAY_PACKS.filter(k=>MEAL_PACKS[k].some(m=>!have.has(m.name.toLowerCase())));
   const addPack = (key) => {
     const add = MEAL_PACKS[key].filter(m=>!have.has(m.name.toLowerCase())).slice(0, Math.max(0, MEALS_MAX-meals.length));
     if (!add.length) return;
@@ -21295,14 +21397,43 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
           <button onClick={()=>setNewName(null)} style={{ padding:"8px 6px", background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11.5 }}>Cancel</button>
         </div>
       )}
-      {offers.length>0 && meals.length<MEALS_MAX && (
-        <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:7, margin:"6px 0 10px" }}>
+      {meals.length<MEALS_MAX && (offers.length>0 || everyday.length>0) && (
+        <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:7, margin:"6px 0 8px" }}>
           <span style={{ fontSize:11, color:sub }}>Ready-made:</span>
           {offers.map(o=>(
             <button key={o.key} onClick={()=>addPack(o.key)} style={{ padding:"5px 12px", borderRadius:20, cursor:"pointer", fontSize:11.5, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#ef4444 0%,#991b1b 100%)", boxShadow:"0 2px 8px rgba(153,27,27,.4),inset 0 1px 0 rgba(255,255,255,.25)" }}>+ {o.label}</button>
           ))}
+          {everyday.length>0 && <button onClick={()=>setShowEveryday(v=>!v)} aria-expanded={showEveryday} style={{ padding:"5px 12px", borderRadius:20, cursor:"pointer", fontSize:11.5, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#4ade80 0%,#15803d 100%)", boxShadow:"0 2px 8px rgba(21,128,61,.4),inset 0 1px 0 rgba(255,255,255,.25)" }}>🍲 Everyday meals ({everyday.length}) {showEveryday?"▴":"▾"}</button>}
         </div>
       )}
+      {showEveryday && everyday.length>0 && meals.length<MEALS_MAX && (
+        <div style={{ display:"flex", flexWrap:"wrap", gap:6, margin:"0 0 10px", padding:"10px", borderRadius:12, background:lightMode?"rgba(22,163,74,.06)":"rgba(74,222,128,.06)", border:"1px solid rgba(74,222,128,.3)" }}>
+          {everyday.map(k=>(
+            <button key={k} onClick={()=>addPack(k)} style={{ padding:"5px 11px", borderRadius:20, cursor:"pointer", fontSize:11.5, fontWeight:700, color:lightMode?"#15803d":"#86efac", background:"none", border:"1px solid rgba(74,222,128,.5)" }}>+ {MEAL_PACKS[k][0].name}</button>
+          ))}
+          <div style={{ width:"100%", fontSize:10.5, color:sub, marginTop:2 }}>Tap one to save it in My meals, then change the ingredients however you like. Prices are the cheapest store for each item.</div>
+        </div>
+      )}
+      <div style={{ margin:"0 0 10px" }}>
+        {ask===null && askState!=="sent" && (
+          <button onClick={()=>{ setAsk(""); setAskState(""); }} style={{ padding:"4px 0", background:"none", border:"none", cursor:"pointer", fontSize:11.5, fontWeight:700, color:orange }}>🙋 Can't see your meal? Ask for it</button>
+        )}
+        {ask!==null && (
+          <div>
+            <div style={{ display:"flex", gap:8 }}>
+              <input data-meal-input autoFocus value={ask} maxLength={60} onChange={e=>setAsk(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") sendAsk(); if(e.key==="Escape") setAsk(null); }}
+                placeholder="Which meal? e.g. Chicken fajitas for 4"
+                style={{ flex:1, minWidth:0, padding:"8px 10px", borderRadius:9, fontSize:14, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
+              <button onClick={sendAsk} disabled={!ask.trim() || askState==="sending"} style={{ padding:"8px 14px", border:"none", borderRadius:9, color:"#fff", fontSize:12.5, fontWeight:700, cursor:ask.trim()?"pointer":"default", background:ask.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>{askState==="sending"?"Sending…":"Send"}</button>
+              <button onClick={()=>setAsk(null)} style={{ padding:"8px 6px", background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11.5 }}>Cancel</button>
+            </div>
+            <div style={{ fontSize:10.5, color:askState==="error"?"#ef4444":sub, marginTop:5 }}>{askState==="error" ? "Sorry, that didn't send. Please try again, or email hello@jerseybasket.je" : "When 5 people ask for the same meal, we add it for everyone. No name or email needed."}</div>
+          </div>
+        )}
+        {askState==="sent" && (
+          <div style={{ fontSize:11.5, color:lightMode?"#15803d":"#86efac", fontWeight:600 }}>✅ Thanks! When 5 people ask for the same meal, we add it for everyone. <button onClick={()=>{ setAsk(""); setAskState(""); }} style={{ background:"none", border:"none", color:orange, cursor:"pointer", fontSize:11.5, fontWeight:700, padding:0 }}>Ask for another</button></div>
+        )}
+      </div>
       {meals.length===0 ? (
         <div style={{ fontSize:11.5, color:sub, lineHeight:1.6, background:lightMode?"rgba(234,88,12,.05)":"rgba(251,146,60,.05)", border:"1px dashed rgba(251,146,60,.35)", borderRadius:13, padding:"12px 14px" }}>
           Save the ingredients for a meal once, then each week just tick the meals you're cooking and they all go in your basket.<br/>
