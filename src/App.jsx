@@ -18747,6 +18747,10 @@ const normalizeSearch = (s="") => s.toLowerCase().replace(/[^a-z0-9]+/g," ").tri
 const getBestPrice   = (p, disabled=new Set()) => { const vals=Object.entries(p.prices).filter(([k,v])=>!disabled.has(k)&&v>0).map(([,v])=>v); return vals.length?Math.min(...vals):0; };
 const getWorstPrice  = (p, disabled=new Set()) => { const vals=Object.entries(p.prices).filter(([k,v])=>!disabled.has(k)&&v>0).map(([,v])=>v); return vals.length?Math.max(...vals):0; };
 const getBestStoreId = (p, disabled=new Set()) => { const b=getBestPrice(p,disabled); return Object.entries(p.prices).find(([k,v])=>!disabled.has(k)&&v===b&&v>0)?.[0]; };
+// 4 Dec 2026: savings maths uses only dated (confirmed) prices, never "Estimated price" guesses.
+// A price is confirmed when it has a date (upds per store, or upd for the whole row); custom rows are the shopper's own.
+const isConfirmedPrice = (p, sid) => p.prices[sid] > 0 && (p.custom || !!(p.upds ? p.upds[sid] : p.upd));
+const confirmedOnly = (p) => { const pr = {}; let any = false; for (const [k, v] of Object.entries(p.prices)) { if (isConfirmedPrice(p, k)) { pr[k] = v; any = true; } else pr[k] = 0; } return any ? { ...p, prices: pr } : null; };
 const getSortedPrices= (p, disabled=new Set()) => Object.entries(p.prices).filter(([k,v])=>!disabled.has(k)&&v>0).sort(([,a],[,b])=>a-b);
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -19645,8 +19649,10 @@ export default function JerseyGroceryApp() {
   const basketCount    = Object.values(basket).reduce((a,b)=>a+b,0);
   const favCount       = favourites.size;
   const favBasketCount = Object.values(favBasket).reduce((a,b)=>a+b,0);
-  const optimalTotal   = basketItems.reduce((s,i)=>s+getBestPrice(i.product,disabledStores)*i.qty,0);
-  const potentialSave  = basketTotal-optimalTotal;
+  // Savings items: products with confirmed prices only (guessed store prices zeroed); estOnlyItems have no confirmed price at all
+  const savingsItems   = useMemo(()=>basketItems.map(i=>{ const cp=confirmedOnly(i.product); return cp ? { ...i, product:cp } : null; }).filter(Boolean),[basketItems]);
+  const estOnlyItems   = useMemo(()=>basketItems.filter(i=>!confirmedOnly(i.product)),[basketItems]);
+  const potentialSave  = savingsItems.reduce((s,i)=>{ if(!isConfirmedPrice(i.product,i.store?.id)) return s; const best=getBestPrice(i.product,disabledStores); return s+(best>0?Math.max(0,i.price-best)*i.qty:0); },0);
 
   /* plain-text list of the main basket grouped by the store each item is set to, with prices */
   const copyBasketList = async () => {
@@ -19674,19 +19680,19 @@ export default function JerseyGroceryApp() {
   // first, so "cheapest" always means "actually buyable there in full."
   const storeBasketTotals = useMemo(()=>STORES.map(store=>{
     let total=0, covered=0;
-    basketItems.forEach(item=>{
+    savingsItems.forEach(item=>{
       const price = item.product.prices[store.id];
       if (price>0) { total += price*item.qty; covered++; }
     });
-    return { store, total, covered, missing: basketItems.length-covered, fullyCovers: covered===basketItems.length };
-  }).sort((a,b)=> a.fullyCovers!==b.fullyCovers ? (a.fullyCovers?-1:1) : a.total-b.total),[basketItems]);
+    return { store, total, covered, missing: savingsItems.length-covered, fullyCovers: savingsItems.length>0 && covered===savingsItems.length };
+  }).sort((a,b)=> a.fullyCovers!==b.fullyCovers ? (a.fullyCovers?-1:1) : a.total-b.total),[savingsItems]);
   const fullCoverageTotals = storeBasketTotals.filter(s=>s.fullyCovers);
 
   // ── Split & Save — cheapest 1/2/3-store way to buy this exact basket ──────
   const enabledStoreList = useMemo(()=>STORES.filter(s=>!disabledStores.has(s.id)),[disabledStores]);
-  const split1 = useMemo(()=>bestSplitForN(basketItems, enabledStoreList, 1),[basketItems, enabledStoreList]);
-  const split2 = useMemo(()=>bestSplitForN(basketItems, enabledStoreList, 2),[basketItems, enabledStoreList]);
-  const split3 = useMemo(()=>bestSplitForN(basketItems, enabledStoreList, 3),[basketItems, enabledStoreList]);
+  const split1 = useMemo(()=>bestSplitForN(savingsItems, enabledStoreList, 1),[savingsItems, enabledStoreList]);
+  const split2 = useMemo(()=>bestSplitForN(savingsItems, enabledStoreList, 2),[savingsItems, enabledStoreList]);
+  const split3 = useMemo(()=>bestSplitForN(savingsItems, enabledStoreList, 3),[savingsItems, enabledStoreList]);
   // Only claim a saving vs the 1-store baseline when that baseline actually
   // covers every item — comparing against a partial (cheaper-looking but
   // incomplete) total would misrepresent the saving.
@@ -20209,6 +20215,8 @@ export default function JerseyGroceryApp() {
                     {fullCoverageTotals.length>0 ? (
                       <>Buying everything from <strong>{fullCoverageTotals[0].store.name}</strong> costs <strong style={{ color:"#22c55e" }}>£{fullCoverageTotals[0].total.toFixed(2)}</strong>
                       {fullCoverageTotals.length>1 && <> — saving <strong style={{ color:lightMode?"#92400e":"#fbbf24" }}>£{(fullCoverageTotals[fullCoverageTotals.length-1].total-fullCoverageTotals[0].total).toFixed(2)}</strong> vs the most expensive single-store option</>}.</>
+                    ) : savingsItems.length===0 ? (
+                      <>The items in this basket only have estimated prices so far, so we can't compare stores for them yet. Snap a receipt to help us confirm them!</>
                     ) : (
                       <>No single store stocks everything in this basket — see <strong>Split &amp; Save</strong> below for the cheapest way to buy it all.</>
                     )}
@@ -20224,7 +20232,7 @@ export default function JerseyGroceryApp() {
                       <div key={store.id} style={{ flex:"0 0 auto",opacity:fullyCovers?1:0.6,background:isCheapest?"rgba(34,197,94,.11)":lightMode?"rgba(0,0,0,.04)":"rgba(255,255,255,.04)", border:isCheapest?"1px solid rgba(34,197,94,.28)":lightMode?"1px solid rgba(0,0,0,.08)":"1px solid rgba(255,255,255,.07)", borderRadius:11,padding:"8px 12px",minWidth:95,textAlign:"center" }}>
                         {isCheapest&&<div style={{ fontSize:7.5,color:"#22c55e",fontWeight:700,marginBottom:2 }}>CHEAPEST</div>}
                         {isPriciest&&<div style={{ fontSize:7.5,color:"#f87171",fontWeight:700,marginBottom:2 }}>PRICIEST</div>}
-                        {!fullyCovers&&<div style={{ fontSize:7.5,color:lightMode?"#14532d":"#f87171",fontWeight:700,marginBottom:2 }}>⚠️ ONLY {covered}/{basketItems.length}</div>}
+                        {!fullyCovers&&<div style={{ fontSize:7.5,color:lightMode?"#14532d":"#f87171",fontWeight:700,marginBottom:2 }}>⚠️ ONLY {covered}/{savingsItems.length}</div>}
                         <div style={{ fontSize:15 }}>{store.emoji}</div>
                         <div style={{ fontSize:9.5,fontWeight:600,color:isCheapest?"#22c55e":lightMode?"#475569":"#94a3b8",marginTop:2 }}>{store.short}</div>
                         <div style={{ fontSize:15,fontWeight:700,color:isCheapest?"#22c55e":isPriciest?"#f87171":lightMode?"#0f172a":"#f0f4f8",marginTop:3 }}>£{total.toFixed(2)}</div>
@@ -20241,6 +20249,11 @@ export default function JerseyGroceryApp() {
                     <div style={{ fontSize:10.5,color:lightMode?"#475569":"#94a3b8",marginBottom:9,lineHeight:1.5 }}>
                       How real shoppers actually save — splitting a basket across a couple of stores instead of buying everything in one.
                     </div>
+                    {estOnlyItems.length>0 && (
+                      <div style={{ fontSize:10,color:lightMode?"#92400e":"#fcd34d",marginTop:-4,marginBottom:9,lineHeight:1.5 }}>
+                        ⓘ {estOnlyItems.length} item{estOnlyItems.length>1?"s have":" has"} only estimated prices, so {estOnlyItems.length>1?"they're":"it's"} left out of these totals and savings: {estOnlyItems.slice(0,3).map(i=>i.product.name).join(", ")}{estOnlyItems.length>3?` and ${estOnlyItems.length-3} more`:""}.
+                      </div>
+                    )}
                     <div style={{ display:"flex",flexDirection:"column",gap:7 }}>
                       {[
                         { n:1, data:split1, save:null },
@@ -21137,10 +21150,20 @@ const MERGED_IDS = {"1242":13472,"1614":13275,"1720":11156,"1721":11158,"1722":1
 // 4 Dec 2026: generic rows emptied of guessed prices (now hidden); saved meals/baskets move to the real product the packs now use
 const RETIRED_IDS = {"124":"10871-coop","128":"3829-coop","39":"5017-coop","48":"9058-iceland"};
 const remapId = (id) => MERGED_IDS[id] || (RETIRED_IDS[id] ? parseInt(RETIRED_IDS[id]) : id);
+// A saved basket line whose store no longer has a price (e.g. a guessed price removed) moves to that product's cheapest real store
+let _baseById = null;
+const fixStore = (k) => {
+  const [p, sid] = k.split("-");
+  if (!_baseById) _baseById = new Map(BASE_PRODUCTS.map(x => [x.id, x]));
+  const prod = _baseById.get(parseInt(p));
+  if (!prod || prod.prices[sid] > 0) return k;
+  const best = getBestStoreId(prod);
+  return best ? `${p}-${best}` : k;
+};
 const remapItems = (obj) => {
   const out = {};
   for (const [k, q] of Object.entries(obj || {})) {
-    const [p, sid] = k.split("-"); const nk = RETIRED_IDS[p] || (MERGED_IDS[p] ? `${MERGED_IDS[p]}-${sid}` : k);
+    const [p, sid] = k.split("-"); const nk = fixStore(RETIRED_IDS[p] || (MERGED_IDS[p] ? `${MERGED_IDS[p]}-${sid}` : k));
     out[nk] = (out[nk] || 0) + q;
   }
   return out;
