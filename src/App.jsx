@@ -21276,6 +21276,9 @@ const MEAL_PACKS = {
 // Everyday packs shown under "Ready-made" in My meals (each also has its own link, e.g. jerseybasket.je/#spagbol)
 const EVERYDAY_PACKS = ["spagbol","chilli","roast","curry","cottagepie","sausagemash","stirfry","fishfingers","lasagne","jackets"];
 // Packs offered inside My meals (not only via the link), until the date shown
+// Words in a shopper's own meal name that match a ready-made pack, so an empty meal can be filled in one tap (4 Dec 2026)
+const PACK_WORDS = { spagbol:["bolognese","spag bol","spagbol","spaghetti"], chilli:["chilli","chili"], roast:["roast chicken","chicken roast","roast dinner","sunday roast"], curry:["curry"], cottagepie:["cottage pie"], sausagemash:["sausage","bangers"], stirfry:["stir fry","stir-fry","stirfry"], fishfingers:["fish finger"], lasagne:["lasagne","lasagna"], jackets:["jacket"], xmas:["christmas","xmas"] };
+const packForName = (name) => { const n = (name||"").toLowerCase(); return Object.keys(PACK_WORDS).find(k => PACK_WORDS[k].some(w => n.includes(w))) || null; };
 const MEAL_PACK_OFFERS = [{ key: "xmas", label: "🎄 Christmas trimmings for 6", until: Date.UTC(2026, 11, 26) }];
 const mealsFromHash = (h) => {
   if (!h) return null;
@@ -21370,10 +21373,10 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const move = (id, dir) => setMeals(ms=>{ const i=ms.findIndex(m=>m.id===id), j=i+dir; if(i<0||j<0||j>=ms.length) return ms; const a=[...ms]; [a[i],a[j]]=[a[j],a[i]]; return a; });
   const [ask, setAsk] = useState(null);           // "Ask for a meal": null = closed, string = typing
   const [askState, setAskState] = useState("");   // "", "sending", "sent", "error"
-  const sendAsk = async () => {
-    const dish = (ask||"").trim();
+  const sendAsk = async (forMeal) => {
+    const dish = (forMeal && forMeal.name ? forMeal.name : (ask||"")).trim();
     if (!dish) return;
-    setAskState("sending");
+    if (forMeal && forMeal.name) setMeals(ms=>ms.map(x=>x.id===forMeal.id?{...x,asked:"sending"}:x)); else setAskState("sending");
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method:"POST",
@@ -21381,13 +21384,16 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
         body: JSON.stringify({
           _subject: "Recipe request - JerseyBasket.je",
           dish,
-          message: `A shopper asked for a ready-made meal in My meals:\n\n${dish}\n\nWhen 5 people ask for the same meal, it gets added to the Everyday meals.`,
+          message: `A shopper asked for a ready-made meal in My meals${forMeal && forMeal.name ? " (tapped Ask for the ingredients on their own empty meal)" : ""}:\n\n${dish}\n\nWhen 5 people ask for the same meal, it gets added to the Everyday meals.`,
         })
       });
+      if (forMeal && forMeal.name) { setMeals(ms=>ms.map(x=>x.id===forMeal.id?{...x,asked:res.ok?"sent":"error"}:x)); return; }
       setAskState(res.ok ? "sent" : "error");
       if (res.ok) setAsk(null);
-    } catch { setAskState("error"); }
+    } catch { if (forMeal && forMeal.name) setMeals(ms=>ms.map(x=>x.id===forMeal.id?{...x,asked:"error"}:x)); else setAskState("error"); }
   };
+  // Fill an empty meal with a ready-made pack's ingredients (keeps the shopper's own meal name)
+  const fillFromPack = (m, key) => { const pk = MEAL_PACKS[key] && MEAL_PACKS[key][0]; if (!pk) return; setMeals(ms=>ms.map(x=>x.id===m.id?{...x,items:{...pk.items}}:x)); showToast(`✨ Ingredients added to "${m.name}"`); };
   const createMeal = () => {
     const n = (newName||"").trim();
     if (!n || meals.length>=MEALS_MAX) return;
@@ -21473,7 +21479,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
               <input data-meal-input autoFocus value={ask} maxLength={60} onChange={e=>setAsk(e.target.value)} onKeyDown={e=>{ if(e.key==="Enter") sendAsk(); if(e.key==="Escape") setAsk(null); }}
                 placeholder="Which meal? e.g. Chicken fajitas for 4"
                 style={{ flex:1, minWidth:0, padding:"8px 10px", borderRadius:9, fontSize:14, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
-              <button onClick={sendAsk} disabled={!ask.trim() || askState==="sending"} style={{ padding:"8px 14px", border:"none", borderRadius:9, color:"#fff", fontSize:12.5, fontWeight:700, cursor:ask.trim()?"pointer":"default", background:ask.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>{askState==="sending"?"Sending…":"Send"}</button>
+              <button onClick={()=>sendAsk()} disabled={!ask.trim() || askState==="sending"} style={{ padding:"8px 14px", border:"none", borderRadius:9, color:"#fff", fontSize:12.5, fontWeight:700, cursor:ask.trim()?"pointer":"default", background:ask.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>{askState==="sending"?"Sending…":"Send"}</button>
               <button onClick={()=>setAsk(null)} style={{ padding:"8px 6px", background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11.5 }}>Cancel</button>
             </div>
             <div style={{ fontSize:10.5, color:askState==="error"?"#ef4444":sub, marginTop:5 }}>{askState==="error" ? "Sorry, that didn't send. Please try again, or email hello@jerseybasket.je" : "When 5 people ask for the same meal, we add it for everyone. No name or email needed."}</div>
@@ -21512,7 +21518,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                     <button onClick={()=>{ setOpenId(isOpen?null:m.id); setQ(""); }} style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8, background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}>
                       <div style={{ flex:1, minWidth:0 }}>
                         <div style={{ fontSize:13, fontWeight:700, color:txt, minWidth:0 }}><Tooltip text={m.name}>{m.name}</Tooltip></div>
-                        <div style={{ fontSize:10, color:sub }}>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)}</div>
+                        <div style={{ fontSize:10, color:ls.length?sub:orange }}>{ls.length ? <>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)}</> : (packForName(m.name) ? "No ingredients yet · tap Open to fill it in one tap" : m.asked==="sent" ? "No ingredients yet · asked for" : "No ingredients yet · tap Open to add or ask for them")}</div>
                       </div>
                       <span style={{ flexShrink:0, fontSize:10.5, fontWeight:700, color:orange, border:"1px solid rgba(251,146,60,.45)", borderRadius:20, padding:"3px 9px", whiteSpace:"nowrap" }}>{isOpen?"Close ▴":"Open ▾"}</span>
                     </button>
@@ -21532,7 +21538,27 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                       : [];
                     return (
                     <div style={{ padding:"0 12px 12px 48px" }}>
-                      {ls.length===0 && <div style={{ fontSize:10.5, color:sub }}>No ingredients in this meal yet. Add some below.</div>}
+                      {ls.length===0 && (()=>{
+                        const pk = packForName(m.name);
+                        const btn = { padding:"7px 12px", borderRadius:20, cursor:"pointer", fontSize:11.5, fontWeight:700, color:"#fff", border:"none", background:"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)", boxShadow:"0 2px 8px rgba(194,65,12,.35),inset 0 1px 0 rgba(255,255,255,.25)" };
+                        return (
+                          <div style={{ fontSize:10.5, color:sub, lineHeight:1.5 }}>
+                            No ingredients in this meal yet. Add your own below{pk ? ", or use ours:" : ", or ask us for them:"}
+                            <div style={{ marginTop:7 }}>
+                              {pk ? (
+                                <button onClick={()=>fillFromPack(m,pk)} style={btn}>✨ Fill with our {MEAL_PACKS[pk][0].name.replace(/^[^A-Za-z0-9]+/,"")} ingredients</button>
+                              ) : m.asked==="sent" ? (
+                                <span style={{ color:lightMode?"#15803d":"#86efac", fontWeight:600 }}>✅ Asked. When 5 people ask for the same meal, we add its ingredients for everyone.</span>
+                              ) : (
+                                <>
+                                  <button onClick={()=>sendAsk(m)} disabled={m.asked==="sending"} style={{ ...btn, opacity:m.asked==="sending"?.6:1 }}>{m.asked==="sending" ? "Sending…" : "🙋 Ask us for the ingredients"}</button>
+                                  {m.asked==="error" && <div style={{ color:"#ef4444", marginTop:5 }}>Sorry, that didn't send. Please try again, or email hello@jerseybasket.je</div>}
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })()}
                       {ls.map(l=>(
                         <div key={l.key} style={{ display:"flex", alignItems:"center", gap:8, fontSize:10.5, color:sub, padding:"3px 0" }}>
                           <span style={{ flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{l.qty>1?`${l.qty}× `:""}{l.p.name}</span>
