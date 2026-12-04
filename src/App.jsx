@@ -21323,6 +21323,10 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const [q, setQ] = useState("");   // "add an ingredient" search in the open meal
   const [newName, setNewName] = useState(null);   // null = closed, string = typing a new meal's name
   const [showEveryday, setShowEveryday] = useState(false);
+  // List order: "mine" (the order the shopper set with ▲▼), "az" or "cheap". Remembered on this phone only.
+  const [sortBy, setSortByRaw] = useState(()=>{ try { return localStorage.getItem("jb_meals_sort") || "mine"; } catch { return "mine"; } });
+  const setSortBy = (v) => { setSortByRaw(v); try { localStorage.setItem("jb_meals_sort", v); } catch {} };
+  const move = (id, dir) => setMeals(ms=>{ const i=ms.findIndex(m=>m.id===id), j=i+dir; if(i<0||j<0||j>=ms.length) return ms; const a=[...ms]; [a[i],a[j]]=[a[j],a[i]]; return a; });
   const [ask, setAsk] = useState(null);           // "Ask for a meal": null = closed, string = typing
   const [askState, setAskState] = useState("");   // "", "sending", "sent", "error"
   const sendAsk = async () => {
@@ -21354,6 +21358,10 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const byId = useMemo(()=>new Map(products.map(p=>[p.id,p])), [products]);
   const lines = (m) => Object.entries(m.items).map(([k,q])=>mealLine(k,q,byId,disabledStores)).filter(Boolean);
   const ticked = meals.filter(m=>m.ticked);
+  const mealCost = (m) => lines(m).reduce((t,l)=>t+l.price*l.qty,0);
+  const plainName = (n) => n.replace(/^[^A-Za-z0-9]+/,"").toLowerCase();
+  const shown = sortBy==="az" ? [...meals].sort((a,b)=>plainName(a.name).localeCompare(plainName(b.name)))
+    : sortBy==="cheap" ? [...meals].sort((a,b)=>mealCost(a)-mealCost(b)) : meals;
   const tickedCost = ticked.reduce((s,m)=>s+lines(m).reduce((t,l)=>t+l.price*l.qty,0),0);
   const toggle = (id) => setMeals(ms=>ms.map(m=>m.id===id?{...m,ticked:!m.ticked}:m));
   const del = (m) => { if (window.confirm(`Delete the whole meal "${m.name}"? This can't be undone.`)) { setMeals(ms=>ms.filter(x=>x.id!==m.id)); setOpenId(null); } };
@@ -21442,8 +21450,17 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
       ) : (
         <>
           <p style={{ fontSize:11, color:sub, margin:"0 0 10px" }}>Tick the meals you're cooking this week, then add them all to your basket in one go. Tap a meal's name to open or close its ingredients. 📤 Share sends your meals to your other phone or computer, or to family.</p>
+          {meals.length>1 && (
+            <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:6, margin:"0 0 9px" }}>
+              <span style={{ fontSize:11, color:sub }}>Order:</span>
+              {[["mine","My order"],["az","A–Z"],["cheap","Cheapest first"]].map(([k,label])=>(
+                <button key={k} onClick={()=>setSortBy(k)} aria-pressed={sortBy===k} style={{ padding:"4px 11px", borderRadius:20, cursor:"pointer", fontSize:11, fontWeight:700, color:sortBy===k?"#fff":orange, background:sortBy===k?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"none", border:sortBy===k?"1px solid transparent":"1px solid rgba(251,146,60,.45)" }}>{label}</button>
+              ))}
+              {sortBy==="mine" && <span style={{ fontSize:10, color:sub }}>Use ▲▼ to move a meal</span>}
+            </div>
+          )}
           <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
-            {meals.map(m=>{
+            {shown.map((m,idx)=>{
               const ls = lines(m);
               const cost = ls.reduce((t,l)=>t+l.price*l.qty,0);
               const isOpen = openId===m.id;
@@ -21458,6 +21475,14 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                       </div>
                       <span style={{ flexShrink:0, fontSize:10.5, fontWeight:700, color:orange, border:"1px solid rgba(251,146,60,.45)", borderRadius:20, padding:"3px 9px", whiteSpace:"nowrap" }}>{isOpen?"Close ▴":"Open ▾"}</span>
                     </button>
+                    {sortBy==="mine" && meals.length>1 && (
+                      <div style={{ display:"flex", flexDirection:"column", gap:2, flexShrink:0 }}>
+                        {[[-1,"▲","up"],[1,"▼","down"]].map(([d,ch,w])=>{
+                          const off = d<0 ? idx===0 : idx===meals.length-1;
+                          return <button key={w} onClick={()=>move(m.id,d)} disabled={off} aria-label={`Move ${m.name} ${w}`} title={`Move ${w}`} style={{ width:26, height:18, padding:0, borderRadius:5, fontSize:9, lineHeight:1, cursor:off?"default":"pointer", color:off?(lightMode?"#cbd5e1":"#475569"):orange, background:"none", border:`1px solid ${off?"rgba(148,163,184,.25)":"rgba(251,146,60,.45)"}` }}>{ch}</button>;
+                        })}
+                      </div>
+                    )}
                   </div>
                   {isOpen && (()=>{
                     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
