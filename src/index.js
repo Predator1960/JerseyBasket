@@ -15,7 +15,7 @@ root.render(isDisplay ? <DisplayMode /> : <App />);
 // (|dx| > |dy|) call preventDefault() to stop the native pan/bounce dead.
 // Skipped entirely for touches that start inside an element carrying
 // data-allow-hswipe="true" (category/store scroll strips, the ad banner's
-// swipe-between-slides, basket swipe-to-delete) so those keep working. ──
+// swipe-between-slides) so those keep working. ──
 (() => {
   let startX = 0, startY = 0, blocking = false, decided = false;
   document.addEventListener('touchstart', (e) => {

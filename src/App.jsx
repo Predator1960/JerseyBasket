@@ -24145,78 +24145,23 @@ function AdBanner({ onEnquiry, externalPause }) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   BASKET ITEM — swipe to delete on mobile, ✕ button on desktop, tick off
+   BASKET ITEM — ✕ button removes it, tick off. (Swipe-to-delete was dropped on 4 Dec 2026:
+   the ✕ does the job, and the swipe rows stopped a long basket from scrolling on phones.)
 ═══════════════════════════════════════════════════════════════════════════ */
 function BasketItem({ item, overPay, onRemove, onAdd, onDelete, ticked=false, onToggleTicked, lightMode=false }) {
-  const [swipeX,     setSwipeX]     = useState(0);
-  const [swiping,    setSwiping]    = useState(false);
-  const [deleted,    setDeleted]    = useState(false);
-  const startX = useRef(0);
-  const startY = useRef(0);
-  const dir = useRef(null);   // "h" = sideways swipe (delete), "v" = scrolling the list, null = not decided yet
-  const SWIPE_THRESHOLD = 80;
-
-  const handleTouchStart = (e) => {
-    startX.current = e.touches[0].clientX;
-    startY.current = e.touches[0].clientY;
-    dir.current = null;
-    setSwiping(true);
-  };
-
-  // Up/down drags scroll the basket (touch-action pan-y lets the phone do that); only a mostly-sideways
-  // drag moves the row. Before 4 Dec 2026 rows were pan-x, so a long basket full of rows could not scroll.
-  const handleTouchMove = (e) => {
-    const dx = e.touches[0].clientX - startX.current;
-    const dy = e.touches[0].clientY - startY.current;
-    if (dir.current === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) dir.current = Math.abs(dx) > Math.abs(dy) ? "h" : "v";
-    if (dir.current !== "h") return;
-    // Only allow left swipe (negative dx)
-    setSwipeX(dx < 0 ? Math.max(dx, -120) : 0);
-  };
-
-  const handleTouchEnd = () => {
-    setSwiping(false);
-    if (dir.current !== "h") { setSwipeX(0); return; }
-    if (swipeX < -SWIPE_THRESHOLD) {
-      // Trigger delete animation
-      setDeleted(true);
-      setTimeout(onDelete, 300);
-    } else {
-      setSwipeX(0);
-    }
-  };
-
-  if (deleted) return null;
-
+  const [deleted, setDeleted] = useState(false);
   return (
-    <div style={{ position:"relative", overflow:"hidden", borderRadius:12 }}>
-      {/* Red delete background revealed on swipe */}
-      <div style={{
-        position:"absolute", right:0, top:0, bottom:0, width:120,
-        background:"linear-gradient(135deg,#dc2626,#b91c1c)",
-        display:"flex", alignItems:"center", justifyContent:"center",
-        borderRadius:12, gap:6,
-      }}>
-        <span style={{ fontSize:22 }}>🗑️</span>
-      </div>
-
+    <div style={{ position:"relative", borderRadius:12 }}>
       {/* Main item row */}
       <div
-        data-allow-hswipe="true"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onTouchCancel={()=>{ setSwiping(false); setSwipeX(0); }}
         style={{
           display:"flex", alignItems:"center", justifyContent:"space-between",
           background: ticked ? (lightMode?"#dcfce7":"#0d2818") : (lightMode?"#f8fafc":"#0f172a"),
-          borderRadius:12, padding:"9px 13px", touchAction:"pan-y",
+          borderRadius:12, padding:"9px 13px",
           border: ticked ? "1px solid rgba(34,197,94,.2)" : lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.07)",
-          transform:`translateX(${swipeX}px)`,
-          transition: swiping ? "none" : "transform .3s ease, background .2s, border .2s, opacity .3s",
+          transition:"background .2s, border .2s, opacity .3s",
           opacity: deleted ? 0 : 1,
           position:"relative", zIndex:1,
-          userSelect:"none",
         }}
       >
         {/* Tick off button */}
@@ -24273,12 +24218,6 @@ function BasketItem({ item, overPay, onRemove, onAdd, onDelete, ticked=false, on
         </div>
       </div>
 
-      {/* Swipe hint — only shows briefly on first render on mobile */}
-      {swipeX < -10 && (
-        <div style={{ position:"absolute", bottom:4, right:10, fontSize:9, color:"rgba(255,255,255,.3)" }}>
-          Keep swiping to remove
-        </div>
-      )}
     </div>
   );
 }
