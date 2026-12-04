@@ -24152,21 +24152,31 @@ function BasketItem({ item, overPay, onRemove, onAdd, onDelete, ticked=false, on
   const [swiping,    setSwiping]    = useState(false);
   const [deleted,    setDeleted]    = useState(false);
   const startX = useRef(0);
+  const startY = useRef(0);
+  const dir = useRef(null);   // "h" = sideways swipe (delete), "v" = scrolling the list, null = not decided yet
   const SWIPE_THRESHOLD = 80;
 
   const handleTouchStart = (e) => {
     startX.current = e.touches[0].clientX;
+    startY.current = e.touches[0].clientY;
+    dir.current = null;
     setSwiping(true);
   };
 
+  // Up/down drags scroll the basket (touch-action pan-y lets the phone do that); only a mostly-sideways
+  // drag moves the row. Before 4 Dec 2026 rows were pan-x, so a long basket full of rows could not scroll.
   const handleTouchMove = (e) => {
     const dx = e.touches[0].clientX - startX.current;
+    const dy = e.touches[0].clientY - startY.current;
+    if (dir.current === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) dir.current = Math.abs(dx) > Math.abs(dy) ? "h" : "v";
+    if (dir.current !== "h") return;
     // Only allow left swipe (negative dx)
-    if (dx < 0) setSwipeX(Math.max(dx, -120));
+    setSwipeX(dx < 0 ? Math.max(dx, -120) : 0);
   };
 
   const handleTouchEnd = () => {
     setSwiping(false);
+    if (dir.current !== "h") { setSwipeX(0); return; }
     if (swipeX < -SWIPE_THRESHOLD) {
       // Trigger delete animation
       setDeleted(true);
@@ -24196,10 +24206,11 @@ function BasketItem({ item, overPay, onRemove, onAdd, onDelete, ticked=false, on
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={()=>{ setSwiping(false); setSwipeX(0); }}
         style={{
           display:"flex", alignItems:"center", justifyContent:"space-between",
           background: ticked ? (lightMode?"#dcfce7":"#0d2818") : (lightMode?"#f8fafc":"#0f172a"),
-          borderRadius:12, padding:"9px 13px", touchAction:"pan-x",
+          borderRadius:12, padding:"9px 13px", touchAction:"pan-y",
           border: ticked ? "1px solid rgba(34,197,94,.2)" : lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.07)",
           transform:`translateX(${swipeX}px)`,
           transition: swiping ? "none" : "transform .3s ease, background .2s, border .2s, opacity .3s",
