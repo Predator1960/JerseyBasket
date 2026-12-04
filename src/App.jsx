@@ -18901,6 +18901,17 @@ function Tooltip({ text, children }) {
 }
 
 
+/* One-line note with a "Read more" link: the first line stays, the rest opens on tap (saves room on phones). */
+function ReadMore({ head, children, color }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      {head}{open && <>{" "}{children}</>}
+      {" "}<button onClick={()=>setOpen(o=>!o)} aria-expanded={open} style={{ background:"none", border:"none", padding:0, cursor:"pointer", font:"inherit", fontWeight:700, color, textDecoration:"underline", whiteSpace:"nowrap" }}>{open ? "Show less" : "Read more"}</button>
+    </>
+  );
+}
+
 /* Red dot beside the heart for items a store showed as out of stock when last checked.
    Hover/focus/tap shows a pop-out; tapping anywhere else (or scrolling) closes it. */
 function OosDot({ storeName }) {
@@ -19880,19 +19891,23 @@ export default function JerseyGroceryApp() {
           <div>
             {easyBar("14px 0 0")}
             {/* ── PRICE DISCLAIMER BANNER ── */}
-            <div style={{ margin:"14px 0 10px",background: lightMode ? "rgba(180,120,0,.1)" : "rgba(245,158,11,.08)",border: lightMode ? "1px solid rgba(180,120,0,.35)" : "1px solid rgba(245,158,11,.28)",borderRadius:11,padding:"10px 14px",display:"flex",gap:10,alignItems:"flex-start" }}>
-              <span style={{ fontSize:18,flexShrink:0,marginTop:1 }}>⚠️</span>
-              <div style={{ fontSize:11,color: lightMode ? "#92400e" : "#fcd34d",lineHeight:1.6 }}>
-                <strong>Prices are for guidance only.</strong> We source prices from in-store shelf checks and Snappy Shopper (a delivery platform used by Iceland and Alliance) — these can differ from actual shelf prices. Prices may also change at any time.
-                {" "}<span style={{ color: lightMode ? "#b45309" : "#f59e0b" }}>Always verify the price in-store before you shop.</span>
+            <div style={{ margin:"12px 0 8px",background: lightMode ? "rgba(180,120,0,.1)" : "rgba(245,158,11,.08)",border: lightMode ? "1px solid rgba(180,120,0,.35)" : "1px solid rgba(245,158,11,.28)",borderRadius:11,padding:"7px 12px",display:"flex",gap:9,alignItems:"center" }}>
+              <span style={{ fontSize:15,flexShrink:0 }}>⚠️</span>
+              <div style={{ fontSize:11,color: lightMode ? "#92400e" : "#fcd34d",lineHeight:1.5 }}>
+                <ReadMore head={<strong>Prices are for guidance only.</strong>} color={lightMode ? "#b45309" : "#f59e0b"}>
+                  We source prices from in-store shelf checks and Snappy Shopper (a delivery platform used by Iceland and Alliance) — these can differ from actual shelf prices. Prices may also change at any time.
+                  {" "}<span style={{ color: lightMode ? "#b45309" : "#f59e0b" }}>Always verify the price in-store before you shop.</span>
+                </ReadMore>
               </div>
             </div>
 
             {/* hint */}
-            <div style={{ margin:"14px 0 12px",background: lightMode ? "rgba(30,64,175,.08)" : "rgba(59,130,246,.09)",border: lightMode ? "1px solid rgba(30,64,175,.25)" : "1px solid rgba(59,130,246,.22)",borderRadius:11,padding:"9px 13px",display:"flex",gap:9,alignItems:"center" }}>
-              <span style={{ fontSize:16,flexShrink:0 }}>💡</span>
+            <div style={{ margin:"0 0 12px",background: lightMode ? "rgba(30,64,175,.08)" : "rgba(59,130,246,.09)",border: lightMode ? "1px solid rgba(30,64,175,.25)" : "1px solid rgba(59,130,246,.22)",borderRadius:11,padding:"7px 12px",display:"flex",gap:9,alignItems:"center" }}>
+              <span style={{ fontSize:15,flexShrink:0 }}>💡</span>
               <div style={{ fontSize:11,color: lightMode ? "#1e3a8a" : "#93c5fd",lineHeight:1.5 }}>
-                <strong>Each item shows the cheapest price.</strong> Tap the store pill to switch to a different store — then hit <strong>+ Add</strong> to add to basket.
+                <ReadMore head={<strong>Each item shows the cheapest price.</strong>} color={lightMode ? "#1d4ed8" : "#60a5fa"}>
+                  Tap the store pill to switch to a different store — then hit <strong>+ Add</strong> to add to basket.
+                </ReadMore>
               </div>
             </div>
 
