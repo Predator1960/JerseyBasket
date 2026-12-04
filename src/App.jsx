@@ -21278,6 +21278,15 @@ const EVERYDAY_PACKS = ["spagbol","chilli","roast","curry","cottagepie","sausage
 // Packs offered inside My meals (not only via the link), until the date shown
 // Words in a shopper's own meal name that match a ready-made pack, so an empty meal can be filled in one tap (4 Dec 2026)
 const PACK_WORDS = { spagbol:["bolognese","spag bol","spagbol","spaghetti"], chilli:["chilli","chili"], roast:["roast chicken","chicken roast","roast dinner","sunday roast"], curry:["curry"], cottagepie:["cottage pie"], sausagemash:["sausage","bangers"], stirfry:["stir fry","stir-fry","stirfry"], fishfingers:["fish finger"], lasagne:["lasagne","lasagna"], jackets:["jacket"], xmas:["christmas","xmas"] };
+// Shared "N of 5 asked" tally: a Google Apps Script web app (apps-script/meal-requests.gs, own sheet "JerseyBasket Meal requests").
+// Empty = counter off (the app then just emails the request as before).
+const MEAL_COUNT_URL = "https://script.google.com/macros/s/AKfycbwR0gXvb0MyhlhIVrFfIFUiK_JsOYqRdQSBQVwKBzDnYPohKcJbQVdMKzHnYHcFFvFA/exec";
+const MEAL_ASK_GOAL = 5;
+// Same grouping rules as key_() in apps-script/meal-requests.gs: keep the two in step.
+const MEAL_SYN = [[/\bspag(hetti)? ?bol(ognese)?\b|\bbolognese\b|\bspagbol\b/g,"spaghetti bolognese"],[/\bchili\b/g,"chilli"],[/\blasagna\b/g,"lasagne"],[/\bstir[ -]?fry\b/g,"stir fry"],[/\bmac(aroni)? (and|n) cheese\b|\bmac ?n ?cheese\b/g,"macaroni cheese"],[/\bfajita\b/g,"fajitas"],[/\btaco\b/g,"tacos"]];
+const mealKey = (s) => { let t = String(s||"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]+/g," ");
+  t = t.replace(/\bfor \d+\b|\bserves \d+\b|\b\d+ (people|persons|portions)\b/g," ").replace(/\b(my|our|the|a|an|homemade|home made|easy|quick|recipe|meal|dinner|please)\b/g," ");
+  MEAL_SYN.forEach(([re,to])=>{ t = t.replace(re,to); }); return t.replace(/\s+/g," ").trim().slice(0,60); };
 const packForName = (name) => { const n = (name||"").toLowerCase(); return Object.keys(PACK_WORDS).find(k => PACK_WORDS[k].some(w => n.includes(w))) || null; };
 const MEAL_PACK_OFFERS = [{ key: "xmas", label: "🎄 Christmas trimmings for 6", until: Date.UTC(2026, 11, 26) }];
 const mealsFromHash = (h) => {
@@ -21373,10 +21382,23 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const move = (id, dir) => setMeals(ms=>{ const i=ms.findIndex(m=>m.id===id), j=i+dir; if(i<0||j<0||j>=ms.length) return ms; const a=[...ms]; [a[i],a[j]]=[a[j],a[i]]; return a; });
   const [ask, setAsk] = useState(null);           // "Ask for a meal": null = closed, string = typing
   const [askState, setAskState] = useState("");   // "", "sending", "sent", "error"
-  const sendAsk = async (forMeal) => {
-    const dish = (forMeal && forMeal.name ? forMeal.name : (ask||"")).trim();
+  // Shared tally of asked-for meals (null until loaded / when the counter is off). Each phone counts once per meal.
+  const [tally, setTally] = useState(null);
+  const [myAsks, setMyAsks] = useState(()=>{ try { return new Set(JSON.parse(localStorage.getItem("jb_meal_asks")||"[]")); } catch { return new Set(); } });
+  const [lastDish, setLastDish] = useState("");
+  useEffect(()=>{ if (!MEAL_COUNT_URL) return; let live = true;
+    fetch(`${MEAL_COUNT_URL}?list=1`).then(r=>r.json()).then(d=>{ if (live && d && d.ok) setTally(d.tally||[]); }).catch(()=>{});
+    return ()=>{ live = false; }; },[]);
+  const tallyFor = (name) => { const k = mealKey(name); return tally ? (tally.find(t=>(t.keys||[t.key]).includes(k)) || null) : null; };
+  const countLine = (name) => { const t = tallyFor(name); return t ? `${Math.min(t.count,MEAL_ASK_GOAL)} of ${MEAL_ASK_GOAL} asked so far` : ""; };
+  const sendAsk = async (forMeal, dishText) => {
+    const dish = (dishText || (forMeal && forMeal.name) || ask || "").trim();
     if (!dish) return;
-    if (forMeal && forMeal.name) setMeals(ms=>ms.map(x=>x.id===forMeal.id?{...x,asked:"sending"}:x)); else setAskState("sending");
+    const k = mealKey(dish);
+    const mark = (st) => { if (forMeal && forMeal.name) setMeals(ms=>ms.map(x=>x.id===forMeal.id?{...x,asked:st}:x)); else setAskState(st); };
+    setLastDish(dish);
+    if (k && myAsks.has(k)) { mark("sent"); if (!forMeal) setAsk(null); return; }   // this phone already asked: don't count twice
+    mark("sending");
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method:"POST",
@@ -21384,13 +21406,16 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
         body: JSON.stringify({
           _subject: "Recipe request - JerseyBasket.je",
           dish,
-          message: `A shopper asked for a ready-made meal in My meals${forMeal && forMeal.name ? " (tapped Ask for the ingredients on their own empty meal)" : ""}:\n\n${dish}\n\nWhen 5 people ask for the same meal, it gets added to the Everyday meals.`,
+          message: `A shopper asked for a ready-made meal in My meals${forMeal && forMeal.name ? " (tapped Ask for the ingredients on their own empty meal)" : dishText ? " (tapped Ask too on someone else's request)" : ""}:\n\n${dish}\n\nWhen 5 people ask for the same meal, it gets added to the Everyday meals.`,
         })
       });
-      if (forMeal && forMeal.name) { setMeals(ms=>ms.map(x=>x.id===forMeal.id?{...x,asked:res.ok?"sent":"error"}:x)); return; }
-      setAskState(res.ok ? "sent" : "error");
-      if (res.ok) setAsk(null);
-    } catch { if (forMeal && forMeal.name) setMeals(ms=>ms.map(x=>x.id===forMeal.id?{...x,asked:"error"}:x)); else setAskState("error"); }
+      if (res.ok && MEAL_COUNT_URL && k) {
+        try { const d = await (await fetch(`${MEAL_COUNT_URL}?ask=${encodeURIComponent(dish)}`)).json(); if (d && d.ok) setTally(d.tally||[]); } catch {}
+      }
+      if (res.ok && k) setMyAsks(prev=>{ const n = new Set(prev); n.add(k); try { localStorage.setItem("jb_meal_asks", JSON.stringify([...n])); } catch {} return n; });
+      mark(res.ok ? "sent" : "error");
+      if (res.ok && !forMeal) setAsk(null);
+    } catch { mark("error"); }
   };
   // Fill an empty meal with a ready-made pack's ingredients (keeps the shopper's own meal name)
   const fillFromPack = (m, key) => { const pk = MEAL_PACKS[key] && MEAL_PACKS[key][0]; if (!pk) return; setMeals(ms=>ms.map(x=>x.id===m.id?{...x,items:{...pk.items}}:x)); showToast(`✨ Ingredients added to "${m.name}"`); };
@@ -21483,10 +21508,26 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
               <button onClick={()=>setAsk(null)} style={{ padding:"8px 6px", background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11.5 }}>Cancel</button>
             </div>
             <div style={{ fontSize:10.5, color:askState==="error"?"#ef4444":sub, marginTop:5 }}>{askState==="error" ? "Sorry, that didn't send. Please try again, or email hello@jerseybasket.je" : "When 5 people ask for the same meal, we add it for everyone. No name or email needed."}</div>
+            {tally && tally.filter(t=>t.count<MEAL_ASK_GOAL).length>0 && (
+              <div style={{ marginTop:9 }}>
+                <div style={{ fontSize:10.5, fontWeight:700, color:sub, marginBottom:4 }}>Others are asking for:</div>
+                {tally.filter(t=>t.count<MEAL_ASK_GOAL).slice(0,5).map(t=>{
+                  const mine = (t.keys||[t.key]).some(k=>myAsks.has(k));
+                  return (
+                    <div key={t.key} style={{ display:"flex", alignItems:"center", gap:8, fontSize:11, color:txt, padding:"3px 0" }}>
+                      <span style={{ flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{t.name}</span>
+                      <span style={{ flexShrink:0, color:sub }}>{t.count} of {MEAL_ASK_GOAL}</span>
+                      {mine ? <span style={{ flexShrink:0, fontSize:10.5, color:lightMode?"#15803d":"#86efac", fontWeight:700 }}>✅ You asked</span>
+                        : <button onClick={()=>sendAsk(null, t.name)} disabled={askState==="sending"} style={{ flexShrink:0, padding:"3px 10px", borderRadius:20, cursor:"pointer", fontSize:10.5, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.5)" }}>🙋 Ask too</button>}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
         {askState==="sent" && (
-          <div style={{ fontSize:11.5, color:lightMode?"#15803d":"#86efac", fontWeight:600 }}>✅ Thanks! When 5 people ask for the same meal, we add it for everyone. <button onClick={()=>{ setAsk(""); setAskState(""); }} style={{ background:"none", border:"none", color:orange, cursor:"pointer", fontSize:11.5, fontWeight:700, padding:0 }}>Ask for another</button></div>
+          <div style={{ fontSize:11.5, color:lightMode?"#15803d":"#86efac", fontWeight:600 }}>✅ Thanks!{lastDish && countLine(lastDish) ? <> {lastDish}: <strong>{countLine(lastDish)}</strong>.</> : ""} When 5 people ask for the same meal, we add it for everyone. <button onClick={()=>{ setAsk(""); setAskState(""); }} style={{ background:"none", border:"none", color:orange, cursor:"pointer", fontSize:11.5, fontWeight:700, padding:0 }}>Ask for another</button></div>
         )}
       </div>
       {meals.length===0 ? (
@@ -21518,7 +21559,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                     <button onClick={()=>{ setOpenId(isOpen?null:m.id); setQ(""); }} style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8, background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}>
                       <div style={{ flex:1, minWidth:0 }}>
                         <div style={{ fontSize:13, fontWeight:700, color:txt, minWidth:0 }}><Tooltip text={m.name}>{m.name}</Tooltip></div>
-                        <div style={{ fontSize:10, color:ls.length?sub:orange }}>{ls.length ? <>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)}</> : (packForName(m.name) ? "No ingredients yet · tap Open to fill it in one tap" : m.asked==="sent" ? "No ingredients yet · asked for" : "No ingredients yet · tap Open to add or ask for them")}</div>
+                        <div style={{ fontSize:10, color:ls.length?sub:orange }}>{ls.length ? <>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)}</> : (packForName(m.name) ? "No ingredients yet · tap Open to fill it in one tap" : m.asked==="sent" ? `No ingredients yet · asked for${countLine(m.name) ? ` (${countLine(m.name)})` : ""}` : "No ingredients yet · tap Open to add or ask for them")}</div>
                       </div>
                       <span style={{ flexShrink:0, fontSize:10.5, fontWeight:700, color:orange, border:"1px solid rgba(251,146,60,.45)", borderRadius:20, padding:"3px 9px", whiteSpace:"nowrap" }}>{isOpen?"Close ▴":"Open ▾"}</span>
                     </button>
@@ -21548,7 +21589,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                               {pk ? (
                                 <button onClick={()=>fillFromPack(m,pk)} style={btn}>✨ Fill with our {MEAL_PACKS[pk][0].name.replace(/^[^A-Za-z0-9]+/,"")} ingredients</button>
                               ) : m.asked==="sent" ? (
-                                <span style={{ color:lightMode?"#15803d":"#86efac", fontWeight:600 }}>✅ Asked. When 5 people ask for the same meal, we add its ingredients for everyone.</span>
+                                <span style={{ color:lightMode?"#15803d":"#86efac", fontWeight:600 }}>✅ Asked{countLine(m.name) ? ` · ${countLine(m.name)}` : ""}. When 5 people ask for the same meal, we add its ingredients for everyone. Know someone who'd want it too? Get them to ask!</span>
                               ) : (
                                 <>
                                   <button onClick={()=>sendAsk(m)} disabled={m.asked==="sending"} style={{ ...btn, opacity:m.asked==="sending"?.6:1 }}>{m.asked==="sending" ? "Sending…" : "🙋 Ask us for the ingredients"}</button>
