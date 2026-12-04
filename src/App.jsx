@@ -227,7 +227,7 @@ const BASE_PRODUCTS = [
   {id:13, name:"Brie (200g)",                  cat:"🥛 Dairy & Eggs", icon:"🧀", prices:sp(3.19,[0,0.2,0.8,0.6,0.1])},
   {id:14, name:"Parmesan (100g)",              cat:"🥛 Dairy & Eggs", icon:"🧀", prices:sp(2.50,[0,-0.40,0.95,0.75,0.12])},
   {id:15, name:"Feta Cheese (200g)",           cat:"🥛 Dairy & Eggs", icon:"🧀", prices:sp(2.00,[0.49,0.2,0.8,0.43,0.1])},
-  {id:16, name:"Butter Salted (250g)", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:2.2,morrisons:2.35,ms:1.9,waitrose:2.58,iceland:2.5,alliance:2.6}, upd:"24 Oct", upds:{coop:"24 Oct",iceland:"10 Oct"}}, // coop re-checked vs Co-op British Milk Salted Butter 250g; iceland re-checked vs Jersey Butter Salted 250g // morrisons/ms/waitrose/alliance set in line with Jersey Salted Butter 250g (estimates) | Co-op Millennium Park receipt 24 Oct matches
+  {id:16, name:"Butter Salted (250g)", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:2.6}, upd:"4 Dec", upds:{coop:"24 Oct",iceland:"10 Oct",alliance:"4 Dec"}}, // coop re-checked vs Co-op British Milk Salted Butter 250g; iceland re-checked vs Jersey Butter Salted 250g // morrisons/ms/waitrose/alliance set in line with Jersey Salted Butter 250g (estimates) | Co-op Millennium Park receipt 24 Oct matches | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Jersey Butter Salted 250g 2.60
   {id:17, name:"Butter Unsalted (250g)", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:2.2,morrisons:2.35,ms:1.9,waitrose:2.58,iceland:2.5,alliance:2.6}, upd:"5 Nov", upds:{coop:"21 Oct",morrisons:"5 Nov"}}, // morrisons/ms/waitrose/iceland/alliance set in line with Jersey Salted Butter 250g (estimates); coop checked 21 Oct | Morrisons Daily St Ouen shopper receipt 5 Nov: J/DAIRY BUTTER UNSALTED 250G 2.35 x2 (matches)
   {id:18, name:"Spreadable Butter (500g)",     cat:"🥛 Dairy & Eggs", icon:"🧈", prices:sp(3.10,[1.45,0.22,0.85,0.65,0.11])},
   {id:19, name:"Greek Yoghurt (500g)",         cat:"🥛 Dairy & Eggs", icon:"🫙", prices:sp(1.25,[0.45,0.30,0.15,0.09,0,0.65]), upd:"10 Oct", upds:{coop:"10 Oct"}}, // coop re-checked vs Co-op Greek Style Natural Yogurt 500g
@@ -252,7 +252,7 @@ const BASE_PRODUCTS = [
   {id:36, name:"Bagels (5pk)",                 cat:"🍞 Bread & Bakery",icon:"🥯", prices:sp(1.50,[0,0.2,0.7,0.55,0.1])},
   {id:37, name:"Pitta Bread (6pk)",            cat:"🍞 Bread & Bakery",icon:"🫓", prices:sp(1.20,[0,-0.70,0.65,0.5,0.07])},
   {id:38, name:"Wraps / Tortillas (8pk)",      cat:"🍞 Bread & Bakery",icon:"🫓", prices:sp(1.25,[0.55,0.44,0.55,1.07,0,0.75])},
-  {id:39, name:"Naan Bread (4pk)",             cat:"🍞 Bread & Bakery",icon:"🫓", prices:sp(1.50,[0,0.19,0.65,0.5,0.07])},
+  {id:39, name:"Naan Bread (4pk)", cat:"🍞 Bread & Bakery", icon:"🫓", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}}, // 4 Dec: guessed store prices removed; no same-size real price found
   {id:40, name:"English Muffins (6pk)",        cat:"🍞 Bread & Bakery",icon:"🥯", prices:sp(1.40,[0,0.14,0.6,0.46,0.07])},
   {id:41, name:"Hot Dog Rolls (6pk)",          cat:"🍞 Bread & Bakery",icon:"🍞", prices:sp(1.20,[0,0.12,0.5,0.38,0.06])},
   {id:42, name:"Burger Buns (4pk)",            cat:"🍞 Bread & Bakery",icon:"🍞", prices:sp(1.25,[0,0.12,0.52,0.4,0.06])},
@@ -263,11 +263,11 @@ const BASE_PRODUCTS = [
   {id:47, name:"Scones (4pk)",                 cat:"🍞 Bread & Bakery",icon:"🥐", prices:sp(1.80,[0,0.18,0.7,0.54,0.09])},
 
   /* ── MEAT & FISH ──────────────────────────────────────────────── */
-  {id:48, name:"Chicken Breast (500g)",        cat:"🥩 Meat & Fish",   icon:"🍗", prices:sp(3.13,[0.67,0.82,1.57,0,0.74])},
+  {id:48, name:"Chicken Breast (500g)", cat:"🥩 Meat & Fish", icon:"🍗", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}}, // 4 Dec: guessed store prices removed; no same-size real price found (500g); see the real chicken breast rows
   {id:49, name:"Chicken Thighs (1kg)",         cat:"🥩 Meat & Fish",   icon:"🍗", prices:sp(3.20,[0,0.2,0.9,0.65,0.1])},
   {id:50, name:"Chicken Drumsticks (1kg)",     cat:"🥩 Meat & Fish",   icon:"🍗", prices:sp(2.80,[0,1.18,0.8,0.58,0.09])},
-  {id:51, name:"Whole Chicken (~1.4kg)",       cat:"🥩 Meat & Fish",   icon:"🍗", prices:sp(4.95,[1.15,0.85,5.02,2.30,0,1.55])},
-  {id:52, name:"Minced Beef (500g)",           cat:"🥩 Meat & Fish",   icon:"🥩", prices:sp(2.63,[2.97,0,1.25,1.72,1.30,1.10]), upd:"10 Oct", upds:{coop:"10 Oct"}}, // coop re-checked vs Co-op 15% Fat Beef Mince 500g
+  {id:51, name:"Whole Chicken (~1.4kg)", cat:"🥩 Meat & Fish", icon:"🍗", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:8}, upd:"4 Dec", upds:{alliance:"4 Dec"}}, // 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Waitrose Medium Whole Chicken 1.5kg 8.00
+  {id:52, name:"Minced Beef (500g)", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:5.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7.65}, upd:"4 Dec", upds:{coop:"10 Oct",alliance:"4 Dec"}}, // coop re-checked vs Co-op 15% Fat Beef Mince 500g | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance only 500g beef mince is Shazans 7.65; Iceland has 450g 5.75 (not 500g)
   {id:53, name:"Minced Beef (750g)",           cat:"🥩 Meat & Fish",   icon:"🥩", prices:sp(5.00,[0,0.2,1.3,1,0.1])},
   {id:54, name:"Beef Steak (200g)",            cat:"🥩 Meat & Fish",   icon:"🥩", prices:sp(5.50,[0,0.4,1.8,1.3,0.2])},
   {id:55, name:"Beef Burgers (4pk)",           cat:"🥩 Meat & Fish",   icon:"🥩", prices:sp(3.20,[0.0,0.22,0.98,1.4,0.11])},
@@ -278,7 +278,7 @@ const BASE_PRODUCTS = [
   {id:60, name:"Lamb Chops (2pk)",             cat:"🥩 Meat & Fish",   icon:"🥩", prices:sp(4.80,[0,0.35,1.3,1,0.17])},
   {id:61, name:"Back Bacon (200g)",            cat:"🥩 Meat & Fish",   icon:"🥓", prices:sp(2.50,[0,-1.01,0.7,0.5,0.07])},
   {id:62, name:"Streaky Bacon (200g)",         cat:"🥩 Meat & Fish",   icon:"🥓", prices:sp(2.30,[0,0.14,0.65,0.47,0.07])},
-  {id:63, name:"Sausages Pork (8pk)",          cat:"🥩 Meat & Fish",   icon:"🌭", prices:sp(2.07,[0.82,0.43,0.13,0,0.88,1.38]), upd:"10 Oct", upds:{coop:"10 Oct",iceland:"10 Oct"}}, // coop re-checked vs Co-op Butcher's Choice 8 British Pork Sausages 454g; iceland re-checked vs Iceland 8 Pork Sausages
+  {id:63, name:"Sausages Pork (8pk)", cat:"🥩 Meat & Fish", icon:"🌭", prices:{coop:2.89,morrisons:0,ms:0,waitrose:0,iceland:3.1,alliance:3.3}, upd:"4 Dec", upds:{coop:"10 Oct",iceland:"4 Dec",alliance:"4 Dec"}}, // coop re-checked vs Co-op Butcher's Choice 8 British Pork Sausages 454g; iceland re-checked vs Iceland 8 Pork Sausages | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Richmond 8 Thick 410g 3.30, Iceland 8 Pork Sausages 3.10
   {id:591,name:"Rich Pork Sausages (12pk)",     cat:"🥩 Meat & Fish",   icon:"🌭", prices:sp(3.00,[0,-3.00,-3.00,-3.00,-3.00])},
   {id:592,name:"Deep Fill Pepper Steak Slice",  cat:"🥩 Meat & Fish",   icon:"🥩", prices:sp(2.80,[0,-2.80,-2.80,-2.80,-2.80]), upd:"20 Aug"},
   {id:593,name:"Breaded Ham (125g)",             cat:"🥩 Meat & Fish",   icon:"🥩", prices:sp(1.94,[0,-1.94,-1.94,-1.94,-1.94])},
@@ -319,20 +319,20 @@ const BASE_PRODUCTS = [
   {id:94, name:"Mango (each)",                 cat:"🥦 Fruit & Veg",  icon:"🥭", prices:sp(0.85,[0,0.1,0.38,0.28,0.05])},
   {id:95, name:"Pineapple (each)",             cat:"🥦 Fruit & Veg",  icon:"🍍", prices:sp(1.20,[0,0.12,0.5,0.38,0.06])},
   {id:96, name:"Kiwi Fruit (4pk)",             cat:"🥦 Fruit & Veg",  icon:"🥝", prices:sp(0.95,[1.55,0.1,0.4,0.3,0.05])},
-  {id:97, name:"Broccoli (head)", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.1,morrisons:1.1,ms:1.6,waitrose:1.57,iceland:1.25,alliance:1.55}, upd:"14 Nov", upds:{ms:"14 Nov"}}, // M&S branch: St Clement School Road (Jason receipt 14 Nov 08:25): BROCCOLI CROWN 1.60
+  {id:97, name:"Broccoli (head)", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.45,morrisons:0,ms:1.6,waitrose:0,iceland:1.4,alliance:0}, upd:"4 Dec", upds:{ms:"14 Nov",coop:"11 Nov",iceland:"4 Dec"}}, // M&S branch: St Clement School Road (Jason receipt 14 Nov 08:25): BROCCOLI CROWN 1.60 | 4 Dec: guessed store prices removed; Co-op Broccoli 1.45 (feed 11 Nov); Iceland Broccoli 1.40 (Snappy Shopper 4 Dec)
   {id:98, name:"Cauliflower (head)",           cat:"🥦 Fruit & Veg",  icon:"🥦", prices:sp(1.40,[0,0,0.05,0.17,0,0.70]), upd:"10 Oct", upds:{coop:"10 Oct"}}, // audit 16 Oct: Co-op 1.4 checked against Co-op Cauliflower; other stores unverified (estimates)
   {id:99, name:"Bag of Spinach (200g)",        cat:"🥦 Fruit & Veg",  icon:"🥬", prices:sp(1.25,[0,0.1,0.5,0.35,0.05])},
   {id:100,name:"Kale (200g)",                  cat:"🥦 Fruit & Veg",  icon:"🥬", prices:sp(1.30,[0,0.12,0.5,0.38,0.06])},
   {id:101,name:"Mixed Salad Leaves (100g)",    cat:"🥦 Fruit & Veg",  icon:"🥗", prices:sp(1.10,[0.20,0.1,0.42,0.05,0.05])},
   {id:102,name:"Rocket (100g)",               cat:"🥦 Fruit & Veg",  icon:"🥗", prices:sp(1.20,[0,0.12,0.48,0.36,0.06])},
-  {id:103, name:"Mixed Peppers (3pk)", cat:"🥦 Fruit & Veg", icon:"🫑", prices:{coop:2,morrisons:2.25,ms:2.6,waitrose:1.8,iceland:2.4,alliance:2.75}, upd:"24 Nov", upds:{ms:"24 Nov"}}, // M&S branch: School Road St Clement (Michelle B receipt 24 Nov 15:59): MULTIPACK PEP 2.60
+  {id:103, name:"Mixed Peppers (3pk)", cat:"🥦 Fruit & Veg", icon:"🫑", prices:{coop:2,morrisons:0,ms:2.6,waitrose:0,iceland:0,alliance:3.1}, upd:"4 Dec", upds:{ms:"24 Nov",coop:"11 Nov",alliance:"4 Dec"}}, // M&S branch: School Road St Clement (Michelle B receipt 24 Nov 15:59): MULTIPACK PEP 2.60 | 4 Dec: guessed store prices removed; Co-op Jsy Mixed Peppers 3s 2.00 (feed 11 Nov); Alliance Waitrose Sweet Peppers 3s 3.10 (Snappy Shopper 4 Dec)
   {id:104,name:"Red Pepper (each)",            cat:"🥦 Fruit & Veg",  icon:"🫑", prices:sp(0.65,[0,0.07,0.28,0.2,0.04])},
-  {id:105, name:"Carrots (1kg)", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:0.75,morrisons:1.29,ms:0.95,waitrose:0.82,iceland:1.35,alliance:1.1}, upd:"14 Nov", upds:{iceland:"10 Oct",ms:"14 Nov"}}, // iceland re-checked vs Iceland Carrots 1kg | M&S branch: St Clement School Road (Jason receipt 14 Nov 08:25): CARROT BAG 1K 0.95 (was 0.85)
-  {id:106, name:"Parsnips (500g)", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:0.9,morrisons:0.99,ms:1.25,waitrose:1.16,iceland:0.94,alliance:0.9}}, // Waitrose branch: St Helier 334 (Jason L receipt 28 Nov 10:19): LSE PARSNIPS 0.170kg @ 2.09/kg = 0.36 (loose, by weight, price not changed)
-  {id:107,name:"Onions (3pk)",                 cat:"🥦 Fruit & Veg",  icon:"🧅", prices:sp(1.05,[0.05,0.20,0.42,0.46,0.3,0.45]), upd:"10 Oct", upds:{coop:"10 Oct",iceland:"10 Oct"}}, // coop re-checked vs Co-op Brown Onions 3S; iceland re-checked vs Brown Onion 3pk
+  {id:105, name:"Carrots (1kg)", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:0,morrisons:0,ms:0.95,waitrose:0,iceland:1.4,alliance:1.25}, upd:"4 Dec", upds:{ms:"14 Nov",iceland:"4 Dec",alliance:"4 Dec"}}, // iceland re-checked vs Iceland Carrots 1kg | M&S branch: St Clement School Road (Jason receipt 14 Nov 08:25): CARROT BAG 1K 0.95 (was 0.85) | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Waitrose Essential Carrots 1kg 1.25, Iceland Carrots 1kg 1.40
+  {id:106, name:"Parsnips (500g)", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:0.95,morrisons:0,ms:0,waitrose:1.05,iceland:0,alliance:1.65}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec",waitrose:"22 Nov"}}, // Waitrose branch: St Helier 334 (Jason L receipt 28 Nov 10:19): LSE PARSNIPS 0.170kg @ 2.09/kg = 0.36 (loose, by weight, price not changed) | 4 Dec: guessed store prices removed; Co-op Parsnips 500g 0.95 (feed 11 Nov); Alliance Waitrose Essential Parsnips 500g 1.65 (Snappy Shopper 4 Dec); Waitrose 1.05 from receipt row 17980
+  {id:107, name:"Onions (3pk)", cat:"🥦 Fruit & Veg", icon:"🧅", prices:{coop:1.1,morrisons:0,ms:0,waitrose:0,iceland:1.35,alliance:0}, upd:"10 Oct", upds:{coop:"10 Oct",iceland:"10 Oct"}}, // coop re-checked vs Co-op Brown Onions 3S; iceland re-checked vs Brown Onion 3pk | 4 Dec: guessed store prices removed
   {id:108,name:"Spring Onions (bunch)",        cat:"🥦 Fruit & Veg",  icon:"🧅", prices:sp(0.60,[0,0.07,0.28,0.2,0.04])},
   {id:109, name:"Red Onions (3pk)", cat:"🥦 Fruit & Veg", icon:"🧅", prices:{coop:1.29,morrisons:1.4,ms:1.25,waitrose:1,iceland:0.94,alliance:0.9}, upd:"23 Nov", upds:{morrisons:"23 Nov"}}, // Morrisons branch: Daily St Ouen (Katrina B receipt 23 Nov 11:39): MORRISONS RED ONIONS 1.40 (pack size not printed; Iceland 3 pack also 1.40)
-  {id:110,name:"Garlic (bulb)",                cat:"🥦 Fruit & Veg",  icon:"🧄", prices:sp(0.60,[0.05,0,0,0.04,0])},
+  {id:110, name:"Garlic (bulb)", cat:"🥦 Fruit & Veg", icon:"🧄", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"4 Dec", upds:{iceland:"4 Dec"}}, // 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Iceland Garlic 1.40; Alliance none
   {id:111,name:"Cherry Tomatoes (250g)",       cat:"🥦 Fruit & Veg",  icon:"🍅", prices:sp(1.20,[0.4,0.05,0.0,0.05,0.05])},
   {id:563, name:"Green Grapes (500g)", cat:"🥦 Fruit & Veg", icon:"🍇", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.15}, upd:"24 Oct", upds:{coop:"24 Oct"}}, // Co-op Millennium Park receipt 24 Oct: Co-op Green Grapes 3.15 (was 3)
   {id:564,name:"Plums Punnet (400g)",           cat:"🥦 Fruit & Veg",  icon:"🍑", prices:sp(1.78,[0,-1.78,-1.78,-1.78,-1.78])},
@@ -351,13 +351,13 @@ const BASE_PRODUCTS = [
   {id:121,name:"Asparagus (200g)",             cat:"🥦 Fruit & Veg",  icon:"🥦", prices:sp(2.00,[0,0.2,0.8,0.6,0.1])},
   {id:122,name:"Sweetcorn (2pk)",              cat:"🥦 Fruit & Veg",  icon:"🌽", prices:sp(0.90,[0,0.09,0.36,0.65,0.04])},
   {id:123,name:"Leek (each)",                  cat:"🥦 Fruit & Veg",  icon:"🥬", prices:sp(0.55,[0,0.06,0.24,0.18,0.03])},
-  {id:124,name:"White Potatoes (2.5kg)",       cat:"🥦 Fruit & Veg",  icon:"🥔", prices:sp(1.80,[0,0.18,0.7,0.54,0.09])},
+  {id:124, name:"White Potatoes (2.5kg)", cat:"🥦 Fruit & Veg", icon:"🥔", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}}, // 4 Dec: guessed store prices removed; no same-size real price found (2.5kg)
   {id:125,name:"Baby New Potatoes (500g)",     cat:"🥦 Fruit & Veg",  icon:"🥔", prices:sp(1.10,[0,0.1,0.42,0.32,0.05])},
   {id:126,name:"Chilli (3pk)",                 cat:"🥦 Fruit & Veg",  icon:"🌶️", prices:sp(0.65,[0,0.07,0.28,0.2,0.04])},
   {id:127,name:"Ginger Root (piece)",          cat:"🥦 Fruit & Veg",  icon:"🫚", prices:sp(0.45,[0,0.05,0.2,0.15,0.03])},
 
   /* ── FROZEN ───────────────────────────────────────────────────── */
-  {id:128,name:"Frozen Peas (1kg)",            cat:"🧊 Frozen",       icon:"🟢", prices:sp(2.00,[0,0,0.10,0.96,0.50])},
+  {id:128, name:"Frozen Peas (1kg)", cat:"🧊 Frozen", icon:"🟢", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}}, // 4 Dec: guessed store prices removed; no same-size real price found
   {id:129,name:"Frozen Peas & Sweetcorn (1kg)",cat:"🧊 Frozen",       icon:"🟢", prices:sp(1.60,[0,0.16,0.65,0.5,0.08])},
   {id:130,name:"Frozen Chips Straight (1.5kg)",cat:"🧊 Frozen",       icon:"🍟", prices:sp(2.20,[-0.10,0.2,0.8,0.6,0.1])},
   {id:131,name:"Frozen Chips Crinkle (1kg)",   cat:"🧊 Frozen",       icon:"🍟", prices:sp(2.35,[0,0.18,0.72,0.55,0.09])},
@@ -365,7 +365,7 @@ const BASE_PRODUCTS = [
   {id:133,name:"Frozen Oven Pizza (Pepperoni)", cat:"🧊 Frozen",      icon:"🍕", prices:sp(2.80,[1.65,0.70,1,0.8,0.14])},
   {id:134,name:"Ice Cream Vanilla (1L)",       cat:"🧊 Frozen",       icon:"🍨", prices:sp(3.00,[0.15,0.3,1.1,0.85,0.15])},
   {id:135,name:"Ice Cream Tub Luxury (500ml)", cat:"🧊 Frozen",       icon:"🍨", prices:sp(3.80,[0.15,0.38,1.35,1.05,0.19])},
-  {id:136,name:"Frozen Fish Fingers (10pk)",   cat:"🧊 Frozen",       icon:"🐟", prices:sp(1.10,[1.45,0,1.90,2.35,0])},
+  {id:136, name:"Frozen Fish Fingers (10pk)", cat:"🧊 Frozen", icon:"🐟", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.2}, upd:"4 Dec", upds:{alliance:"4 Dec"}}, // 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Young's 10 Fish Fingers 250g 2.20
   {id:137,name:"Frozen Salmon Fillets (4pk)",  cat:"🧊 Frozen",       icon:"🐟", prices:sp(5.50,[0,0.5,1.8,1.4,0.25])},
   {id:138,name:"Frozen Cod Fillets (4pk)",     cat:"🧊 Frozen",       icon:"🐟", prices:sp(4.80,[0,0.44,1.6,1.22,0.22])},
   {id:139,name:"Frozen Prawns (400g)",         cat:"🧊 Frozen",       icon:"🍤", prices:sp(4.50,[0,0.4,1.4,1.1,0.2])},
@@ -418,16 +418,16 @@ const BASE_PRODUCTS = [
 
   /* ── PANTRY ───────────────────────────────────────────────────── */
   {id:180,name:"Pasta Penne (500g)",           cat:"🍝 Pantry",       icon:"🍝", prices:sp(0.89,[0.06,-0.24,0.01,0.03,0.71,0]), upd:"10 Oct", upds:{coop:"10 Oct"}}, // coop re-checked vs Co-op Italian Menu Penne 500g
-  {id:181,name:"Spaghetti (500g)",             cat:"🍝 Pantry",       icon:"🍝", prices:sp(0.50,[0.45,0,0.40,1.23,1.10,0.85])},
+  {id:181, name:"Spaghetti (500g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.5}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec"}}, // 4 Dec: guessed store prices removed; Co-op Italian Spaghetti 500g 0.95 (feed 11 Nov); Alliance Waitrose Essential Spaghetti 500g 1.50 (Snappy Shopper 4 Dec)
   {id:182,name:"Fusilli (500g)",               cat:"🍝 Pantry",       icon:"🍝", prices:sp(0.89,[0.06,0.06,0.41,0.26,0.03])},
   {id:183,name:"Tagliatelle (500g)",           cat:"🍝 Pantry",       icon:"🍝", prices:sp(0.95,[0.0,0.08,0.42,0.28,0.04])},
-  {id:184,name:"Chopped Tomatoes (400g)",       cat:"🍝 Pantry",       icon:"🍅", prices:sp(0.70,[0.2,0.10,0.10,0.08,0.10,0]), upd:"10 Oct", upds:{coop:"10 Oct"}}, // audit 16 Oct: Co-op 0.9 checked against Co-op Italian Chopped Tomatoes 400g; other stores unverified (estimates)
+  {id:184, name:"Chopped Tomatoes (400g)", cat:"🍝 Pantry", icon:"🍅", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0.8,alliance:1.1}, upd:"4 Dec", upds:{coop:"10 Oct",alliance:"4 Dec",iceland:"4 Dec"}}, // audit 16 Oct: Co-op 0.9 checked against Co-op Italian Chopped Tomatoes 400g; other stores unverified (estimates) | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Waitrose Essential 1.10; Iceland Don Mario 0.80 regular (on offer 0.45)
   {id:185,name:"Tinned Tomatoes (4pk)",        cat:"🍝 Pantry",       icon:"🍅", prices:sp(2.40,[0,0.18,1.2,0.95,0.09])},
   {id:186,name:"Passata (680g)",               cat:"🍝 Pantry",       icon:"🍅", prices:sp(0.90,[0,0.09,0.36,0.10,0.04])},
   {id:187,name:"Tinned Chickpeas (400g)",      cat:"🍝 Pantry",       icon:"🫘", prices:sp(0.65,[0.24,0,0.15,0.22,0])},
-  {id:188,name:"Tinned Kidney Beans (400g)",   cat:"🍝 Pantry",       icon:"🫘", prices:sp(0.70,[0,0.07,0.36,0.26,0.04])},
+  {id:188, name:"Tinned Kidney Beans (400g)", cat:"🍝 Pantry", icon:"🫘", prices:{coop:1.1,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:1.1}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec",iceland:"4 Dec"}}, // 4 Dec: guessed store prices removed; Co-op Red Kidney Beans 400g 1.10 (feed 11 Nov); Alliance Waitrose Essential 400g 1.10, Iceland Heera 400g 1.10 (Snappy Shopper 4 Dec)
   {id:189,name:"Tinned Lentils (400g)",        cat:"🍝 Pantry",       icon:"🫘", prices:sp(0.80,[0,0.08,0.38,0.28,0.04])},
-  {id:190,name:"Tinned Baked Beans (415g)",    cat:"🍝 Pantry",       icon:"🫘", prices:sp(0.50,[0.2,0,0,0.34,0.75,0]), upd:"10 Oct", upds:{coop:"10 Oct",iceland:"10 Oct"}}, // coop re-checked vs Co-op Baked Beans in Tomato Sauce 400g; iceland re-checked vs Branston Baked Beans 410g
+  {id:190, name:"Tinned Baked Beans (415g)", cat:"🍝 Pantry", icon:"🫘", prices:{coop:0.7,morrisons:0,ms:0,waitrose:0,iceland:1.25,alliance:0.95}, upd:"4 Dec", upds:{coop:"10 Oct",iceland:"10 Oct",alliance:"4 Dec"}}, // coop re-checked vs Co-op Baked Beans in Tomato Sauce 400g; iceland re-checked vs Branston Baked Beans 410g | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Waitrose Essential Baked Beans 420g 0.95
   {id:191,name:"Tinned Sweetcorn (340g)",      cat:"🍝 Pantry",       icon:"🌽", prices:sp(0.65,[0,0.08,0.32,0.24,0.04])},
   {id:192,name:"Tinned Coconut Milk (400ml)",  cat:"🍝 Pantry",       icon:"🥥", prices:sp(1.10,[0,0.1,0.45,0.15,0.05])},
   {id:519,name:"Heinz Tomato Soup (400g)",     cat:"🍝 Pantry",       icon:"🥣", prices:sp(1.89,[0.26,0,0.26,0.14,0.26])},
@@ -436,8 +436,8 @@ const BASE_PRODUCTS = [
   {id:193,name:"Olive Oil Extra Virgin (500ml)",cat:"🍝 Pantry",      icon:"🫒", prices:sp(3.40,[3.20,4.00,3.85,2.40,0,3.60])},
   {id:194,name:"Sunflower Oil (1L)",           cat:"🍝 Pantry",       icon:"🌻", prices:sp(2.45,[0.10,2.15,0,0.34,1.60,0.54])},
   {id:195,name:"Vegetable Oil (1L)",           cat:"🍝 Pantry",       icon:"🌻", prices:sp(1.90,[0.65,0.16,0.78,0.6,1.45,0]), upd:"10 Oct", upds:{coop:"10 Oct",iceland:"10 Oct"}}, // coop re-checked vs Co-op Vegetable Oil 1 Litre; iceland re-checked vs Pura Vegetable Oil 1L
-  {id:196,name:"Basmati Rice (1kg)",           cat:"🍝 Pantry",       icon:"🍚", prices:sp(0.87,[1.58,0.08,0.83,0,1.78,0]), upd:"10 Oct", upds:{coop:"10 Oct",iceland:"10 Oct"}}, // coop re-checked vs Co-op Basmati Rice 1kg; iceland re-checked vs Tilda Everyday Basmati Rice 1kg
-  {id:197,name:"Long Grain Rice (1kg)",        cat:"🍝 Pantry",       icon:"🍚", prices:sp(1.60,[0.35,0.14,0.65,0.48,0.07])},
+  {id:196, name:"Basmati Rice (1kg)", cat:"🍝 Pantry", icon:"🍚", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.7,alliance:3.6}, upd:"4 Dec", upds:{coop:"10 Oct",iceland:"4 Dec",alliance:"4 Dec"}}, // coop re-checked vs Co-op Basmati Rice 1kg; iceland re-checked vs Tilda Everyday Basmati Rice 1kg | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance Waitrose Essential Basmati 1kg 3.60, Iceland Tilda Everyday 1kg 2.70
+  {id:197, name:"Long Grain Rice (1kg)", cat:"🍝 Pantry", icon:"🍚", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:3.2,alliance:2.6}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec",iceland:"4 Dec"}}, // 4 Dec: guessed store prices removed; Co-op Long Grain Rice 1kg 1.95 (feed 11 Nov); Alliance Waitrose Essential 1kg 2.60, Iceland Tilda Everyday 1kg 3.20 (Snappy Shopper 4 Dec)
   {id:198,name:"Microwave Rice (3pk)",         cat:"🍝 Pantry",       icon:"🍚", prices:sp(2.40,[0,0.22,0.88,0.68,0.11])},
   {id:199,name:"Porridge Oats (500g)",         cat:"🍝 Pantry",       icon:"🌾", prices:sp(1.30,[-0.30,-0.8,-0.47,-0.58,0.5])},
   {id:200,name:"Porridge Oats (1kg)",          cat:"🍝 Pantry",       icon:"🌾", prices:sp(1.00,[0.70,0,0.65,0.25,2.60,0.75])},
@@ -460,7 +460,7 @@ const BASE_PRODUCTS = [
   {id:216,name:"Worcestershire Sauce (150ml)", cat:"🍝 Pantry",       icon:"🥄", prices:sp(1.50,[0,0.15,0.6,0.46,0.07])},
   {id:217,name:"Vinegar Malt (568ml)",         cat:"🍝 Pantry",       icon:"🥄", prices:sp(0.95,[0,0.09,0.38,0.28,0.04])},
   {id:218,name:"Balsamic Vinegar (250ml)",     cat:"🍝 Pantry",       icon:"🥄", prices:sp(1.80,[0.39,0.18,0.7,0.54,0.09])},
-  {id:219,name:"Stock Cubes Beef (12pk)",      cat:"🍝 Pantry",       icon:"🫙", prices:sp(1.20,[1.8,0.12,0.48,0.36,0.06])},
+  {id:219, name:"Stock Cubes Beef (12pk)", cat:"🍝 Pantry", icon:"🫙", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:3.65,alliance:3.65}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec",iceland:"4 Dec"}}, // 4 Dec: guessed store prices removed; Oxo 12 Beef 71g: Co-op 3.00 (feed 11 Nov); Alliance and Iceland regular 3.65 (on offer 2.20 / 2.10, Snappy Shopper 4 Dec)
   {id:220,name:"Stock Cubes Chicken (12pk)",   cat:"🍝 Pantry",       icon:"🫙", prices:sp(1.20,[0,0.12,0.48,0.36,0.06])},
   {id:221,name:"Stock Cubes Veg (12pk)",       cat:"🍝 Pantry",       icon:"🫙", prices:sp(1.10,[0,0.11,0.44,0.33,0.06])},
   {id:222,name:"Honey (340g)",                 cat:"🍝 Pantry",       icon:"🍯", prices:sp(2.80,[0.09,0.25,1,1.45,0.12])},
@@ -664,7 +664,7 @@ const BASE_PRODUCTS = [
   {id:397,name:"Frozen Waffles (8pk)",cat:"🧊 Frozen",icon:"🧇",prices:sp(1.8,[0.2,-0.01,0.5,0.3,0.13])},
   {id:398,name:"Chopped Tomatoes (4pk)",cat:"🍝 Pantry",icon:"🍅",prices:sp(2.4,[0.25,-0.52,0.6,0.3,0.17])},
   {id:399,name:"Coconut Milk (400ml)",cat:"🍝 Pantry",icon:"🥥",prices:sp(1.2,[0.5,0.1,0.4,0.05,0.08,0]), upd:"10 Oct", upds:{coop:"10 Oct"}}, // audit 16 Oct: Co-op 1.7 checked against Co-op Thai Menu Coconut Milk 400ml; other stores unverified (estimates)
-  {id:400,name:"Gravy Granules (200g)",cat:"🍝 Pantry",icon:"🍖",prices:sp(1.16,[0.03,0.43,1.49,0,0.59,0.69])},
+  {id:400, name:"Gravy Granules (200g)", cat:"🍝 Pantry", icon:"🍖", prices:{coop:1.19,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.1}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec"}}, // 4 Dec: guessed store prices removed; Co-op Cook's Kitchen Gravy Granules 170g 1.19 (feed 11 Nov); Alliance Waitrose Essential Gravy Granules 170g 2.10 (Snappy Shopper 4 Dec)
   {id:401,name:"Custard (400g)",cat:"🍝 Pantry",icon:"🍮",prices:sp(1.28,[0.02,0.12,0.42,0,0.11])},
   {id:402,name:"Breadcrumbs (400g)",cat:"🍝 Pantry",icon:"🍞",prices:sp(1.2,[0.15,0.05,0.4,0.25,0.08])},
   {id:403,name:"Lemon Juice (250ml)",cat:"🍝 Pantry",icon:"🍋",prices:sp(0.9,[0.15,0.05,0.3,0.2,0.06])},
@@ -689,7 +689,7 @@ const BASE_PRODUCTS = [
   {id:422,name:"Pedigree Dog Food (1.5kg)",cat:"🐾 Pet Care",icon:"🐕",prices:sp(4.5,[0.5,0.25,1.3,0.7,0.32])},
 
   /* ── NEW — verified Co-op Millennium Park receipt 28 May 2026 ─── */
-  {id:423, name:"Jersey Dairy Fresh Milk 1% (500ml)", cat:"🥔 Local Jersey", icon:"🥛", prices:{coop:0.87,morrisons:0.88,ms:0.87,waitrose:0.87,iceland:0.87,alliance:0.87}, upd:"2 Dec", upds:{coop:"21 Oct",waitrose:"28 Nov",ms:"2 Dec"}}, // Waitrose St Helier shopper receipt 7 Nov 12:16 (Jason L): JERSEY DAIRY 1% MILK 0.87 (unchanged) | Waitrose branch: St Helier 334 (Jason L receipt 14 Nov): JERSEY DAIRY 1% MILK 0.87 | M&S branch: St Peter (Sandra B receipt 21 Nov 15:57): CI 500ML 1% F 0.87 | Waitrose branch: St Helier 334 (Jason L receipt 28 Nov 09:14): JERSEY DAIRY 1% MILK 0.87 | M&S branch: St Peters (Sandra B receipt 27 Nov 15:53): CI 500ML 1% F 0.87 | M&S branch: St Martin (receipt 2 Dec 12:44): C1 500ML 1% F 0.87
+  {id:423, name:"Jersey Dairy Fresh Milk 1% (500ml)", cat:"🥔 Local Jersey", icon:"🥛", prices:{coop:0.87,morrisons:0,ms:0.87,waitrose:0.87,iceland:0.95,alliance:1}, upd:"4 Dec", upds:{coop:"21 Oct",ms:"2 Dec",waitrose:"28 Nov",alliance:"4 Dec",iceland:"4 Dec"}}, // Waitrose St Helier shopper receipt 7 Nov 12:16 (Jason L): JERSEY DAIRY 1% MILK 0.87 (unchanged) | Waitrose branch: St Helier 334 (Jason L receipt 14 Nov): JERSEY DAIRY 1% MILK 0.87 | M&S branch: St Peter (Sandra B receipt 21 Nov 15:57): CI 500ML 1% F 0.87 | Waitrose branch: St Helier 334 (Jason L receipt 28 Nov 09:14): JERSEY DAIRY 1% MILK 0.87 | M&S branch: St Peters (Sandra B receipt 27 Nov 15:53): CI 500ML 1% F 0.87 | M&S branch: St Martin (receipt 2 Dec 12:44): C1 500ML 1% F 0.87 | 4 Dec: guessed store prices removed; Snappy Shopper 4 Dec: Alliance 1.00, Iceland 0.95
   {id:430, name:"Jersey Dairy Fresh Milk 1% (1L)", cat:"🥔 Local Jersey", icon:"🥛", prices:{coop:1.64,morrisons:0,ms:1.65,waitrose:1.65,iceland:0,alliance:1.65}, upd:"2 Dec", upds:{coop:"2 Dec",waitrose:"2 Dec",ms:"26 Nov"}}, // Waitrose St Saviour shopper receipt 31 Oct: JD 1% FAT MILK 1.65 x2 (matches) | Waitrose St Helier shopper receipt 5 Nov: JD 1% FAT MILK 1.65 x2 (matches) | Co-op Millennium Park shopper receipt 6 Nov (Jason L): Jersey Dairy 1% F 1.64 x4 | Waitrose St Helier shopper receipt 7 Nov 10:29 (Jason L): JD 1% FAT MILK 1.65 x2 | Waitrose branch: St Saviour (receipt 10 Nov 14:30, Jason L): JD 1% FAT MILK 1.65 (unchanged) | Waitrose branch: St Helier 334 (Jason L receipt 16 Nov 12:27): JD 1% FAT MILK 1.65 | Waitrose branch: St Helier 334 (Jason L receipt 19 Nov 13:14): JD 1% FAT MILK 2 x 1.65 | Co-op branch: Five Oaks (Jason L receipt 10 Nov 12:02): Jersey Dairy 1% F 1.64 | Waitrose branch: St Helier 334 (Jason L receipt 21 Nov 09:57): JD 1% FAT MILK 1.65 x2 (also x2 on 14 Nov) | Waitrose branch: St Saviour 332 (Jason L receipt 24 Nov 16:05, scan & go): JD 1% FAT MILK 1.65 x2 | Waitrose branch: St Helier 334, scan & go (Jason L receipt 27 Nov 15:59): JD 1% FAT MILK 1.65 | Waitrose branch: St Helier 334 (Jason L receipt 28 Nov 10:19): JD 1% FAT MILK 1.65 (x2) | M&S branch: St Peters (Sandra B receipt 26 Nov 09:36): CI 1 LTR 1% F 1.65 | Waitrose branch: St Saviour 332 (Jason L receipt 29 Nov 10:08, duplicate copy): JD 1% FAT MILK 1.65 (x3) | Waitrose branch: St Helier 334 (receipt 2 Dec 15:49): JD 1% FAT MILK 1.65 (x2) | Co-op branch: Five Oaks St Saviour (receipt 2 Dec 11:39): JERSEY DAIRY 1% F 1.64
 
   /* ── NEW — verified Waitrose Red Houses receipt 31 May 2026 ─────────── */
@@ -1849,7 +1849,7 @@ const BASE_PRODUCTS = [
   {id:581, name:"Stonebaked Meat Feast Pizza", cat:"🍝 Pantry", icon:"🍕", prices:{coop:4.45,morrisons:0,ms:0,waitrose:3.27,iceland:0,alliance:4.45}, upd:"29 Oct", upds:{waitrose:"30 Sep",alliance:"30 Sep",coop:"29 Oct"}}, // waitrose £3.27 was a "Reduced item" clearance price 30 Sep — re-verify normal shelf price | Co-op Millennium Park receipt 29 Oct: matches
   {id:507,name:"Fruit Shoot Blackcurrant (6pk)",cat:"🥤 Drinks",       icon:"🥤",prices:sp(3.83,[0,0,0,0,0])},
   {id:508,name:"Rolo Creme Dessert (4pk)",      cat:"🥨 Snacks & Treats",icon:"🍮",prices:sp(1.16,[0,0,0,0,0])},
-  {id:509,name:"Cathedral City Grated Cheddar", cat:"🥛 Dairy & Eggs", icon:"🧀",prices:sp(2.30,[0,0,0,0,0])},
+  {id:509, name:"Cathedral City Grated Cheddar", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.65}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec"}}, // 4 Dec: guessed store prices removed; Cathedral City Mature Grated 180g: Co-op 3.00 (feed 11 Nov), Alliance 3.65 (Snappy Shopper 4 Dec)
   {id:525,name:"Babybel Mini Original (6pk)",   cat:"🥛 Dairy & Eggs", icon:"🧀",prices:{coop:0,morrisons:0,ms:0,waitrose:2.99,iceland:0,alliance:0}, upd:"10 Jun"},
   {id:539,name:"Whipping Cream (300ml)",        cat:"🥛 Dairy & Eggs", icon:"🍦",prices:sp(2.09,[-2.09,-2.09,-2.09,0,-2.09])},
   {id:570,name:"Yeo Valley Raspberry Yogurt",   cat:"🥛 Dairy & Eggs", icon:"🍓",prices:sp(1.80,[-1.80,-1.80,-1.80,0,-1.80])},
@@ -1902,7 +1902,7 @@ const BASE_PRODUCTS = [
   {id:635,name:"Ella's Kitchen Beef 7M (130g)",   cat:"🍼 Baby & Child", icon:"👶", prices:sp(2.50,[0,-2.50,-2.50,-2.50,-2.50])},
   {id:636,name:"Ella's Kitchen Broccoli Pudding", cat:"🍼 Baby & Child", icon:"👶", prices:sp(1.95,[0,-1.95,-1.95,-1.95,-1.95])},
   {id:543,name:"Guinness Cans (4pk)",           cat:"🥤 Drinks",       icon:"🍺",prices:sp(13.86,[-13.86,-13.86,-13.86,0,-13.86])},
-  {id:512,name:"Oven Chips (1kg)",               cat:"🧊 Frozen",       icon:"🍟",prices:sp(2.00,[1.90,0,0.40,1.89,0.50,1.45])},
+  {id:512, name:"Oven Chips (1kg)", cat:"🧊 Frozen", icon:"🍟", prices:{coop:3.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.7}, upd:"4 Dec", upds:{coop:"11 Nov",alliance:"4 Dec"}}, // 4 Dec: guessed store prices removed; McCain Straight Home Chips 1kg: Co-op 3.90 (feed 11 Nov), Alliance 4.70 (Snappy Shopper 4 Dec)
   {id:513,name:"Frozen Roast Potatoes (700g)",   cat:"🧊 Frozen",       icon:"🥔",prices:sp(1.86,[1.54,1.49,1.79,0,0,0.39])},
   {id:514,name:"Vegetarian Sausages (6pk)",      cat:"🧊 Frozen",       icon:"🌭",prices:sp(2.81,[0.09,0.50,0,0,0,0.54])},
   {id:526,name:"Itsu Chicken Gyoza (210g)",      cat:"🧊 Frozen",       icon:"🥟",prices:{coop:0,morrisons:0,ms:0,waitrose:4.12,iceland:0,alliance:0}, upd:"10 Jun"},
@@ -21134,11 +21134,13 @@ const MEALS_MAX = 40;
 /* Duplicate product rows merged on 3 Dec 2026 (dup id -> kept id). Saved baskets, favourites and meals
    that still hold an old id are pointed at the kept row when they load, so nothing silently disappears. */
 const MERGED_IDS = {"1242":13472,"1614":13275,"1720":11156,"1721":11158,"1722":11391,"1723":11157,"1724":12230,"1738":12896,"1739":12897,"1741":4720,"1742":11161,"1743":12898,"1745":12232,"1746":4716,"1747":11160,"1748":4717,"1891":8529,"2038":11082,"2287":17364,"2407":10278,"2516":13196,"2525":13171,"2528":10687,"2529":10999,"2530":13175,"3354":1088,"3370":14431,"3371":14430,"3848":2154,"5069":2043,"5102":2064,"5105":2069,"5106":13284,"5110":2072,"5161":11124,"6157":10712,"6160":10714,"6958":1910,"7037":12492,"7674":4680,"7690":4631,"7931":11315,"8528":1888,"8540":1904,"8549":1879,"9278":13123,"9654":1094,"10463":3001,"10659":599,"10713":6158,"10985":3442,"11047":1657,"11206":1698,"11399":13120,"11660":8815,"11993":7755,"12129":604,"12561":1326,"12584":1374,"12931":1803,"12993":2110,"13017":4962,"13022":4118,"13051":3781,"13089":2328,"13126":9279,"13202":13552,"13286":5438,"13463":7144,"13482":7156,"13491":7967,"13523":7342,"13837":4697,"14019":4539,"14569":7601,"14570":7554,"14597":7526,"14599":9619,"14616":17980,"14701":4273,"15058":10339,"15840":1201,"16020":862,"16099":6190,"16108":2589,"16145":1684,"16146":5722,"16147":1671,"16148":1668,"16153":12838,"16155":1690,"16157":11273,"16161":12850,"16165":17168,"16174":8836,"16175":12668,"16176":12676,"16177":1683,"16183":5743,"16184":5740,"16213":12680,"16221":1667,"16224":1794,"16227":5688,"16239":5745,"16241":11419,"16266":1793,"16268":5669,"16274":5674,"16278":5710,"16279":12833,"16280":12841,"16282":12675,"16289":14291,"16294":10643,"16314":13236,"16316":15608,"16318":1577,"16329":10277,"16330":11759,"16331":11761,"16336":10300,"16340":5686,"16368":1676,"16380":9697,"16383":10585,"16389":5649,"16395":11504,"16427":12701,"16428":5613,"17047":2274,"17065":1310,"17084":1372,"17155":11925,"17156":10454,"17281":1916,"17344":8812,"17502":5259,"17518":9304,"17519":9305,"17727":15625,"17750":15574,"17752":15583,"17775":4739,"17776":7393,"17859":14220,"17860":14223,"17887":14214,"17889":14252,"17905":14367,"17923":13334,"17943":13425,"17951":3741,"17952":3738,"17953":7987,"17957":3710,"17958":3740,"17963":14558,"17964":14559,"17966":14563,"17967":14566,"17972":14564,"17975":14603,"17976":14604,"17977":14605,"17978":14631,"17979":14614,"17986":14639,"18025":14798,"18048":15082,"18049":15083,"18060":17606,"18077":10449,"18083":13686,"18087":13768,"18088":11923,"18096":15427,"18097":15435,"18098":15428,"18101":15443,"18104":15466,"18105":15482,"18120":15764,"18121":15765,"18123":15771,"18133":15809,"18134":15810,"18135":15817,"18136":15818,"18137":15820,"18138":15821,"18139":15822,"18140":15823,"18141":15824,"18142":15826,"18158":1526,"18159":6180,"18508":14568,"18638":9619,"18963":9621};
-const remapId = (id) => MERGED_IDS[id] || id;
+// 4 Dec 2026: generic rows emptied of guessed prices (now hidden); saved meals/baskets move to the real product the packs now use
+const RETIRED_IDS = {"124":"10871-coop","128":"3829-coop","39":"5017-coop","48":"9058-iceland"};
+const remapId = (id) => MERGED_IDS[id] || (RETIRED_IDS[id] ? parseInt(RETIRED_IDS[id]) : id);
 const remapItems = (obj) => {
   const out = {};
   for (const [k, q] of Object.entries(obj || {})) {
-    const [p, sid] = k.split("-"); const nk = MERGED_IDS[p] ? `${MERGED_IDS[p]}-${sid}` : k;
+    const [p, sid] = k.split("-"); const nk = RETIRED_IDS[p] || (MERGED_IDS[p] ? `${MERGED_IDS[p]}-${sid}` : k);
     out[nk] = (out[nk] || 0) + q;
   }
   return out;
@@ -21155,96 +21157,97 @@ const loadMeals = () => {
 const MEALS_HASH = "#meals=";
 const MEALS_PROMO_UNTIL = Date.UTC(2027, 0, 31);   // home-screen My meals banner comes down after January
 /* Ready-made meal packs with a short link for posts and posters: jerseybasket.je/#xmas
-   Cheapest store per item on 3 Dec 2026, except sprouts and pigs in blankets are Co-op so one shop (Co-op) covers the whole list; the app re-picks if a store is switched off. */
+   Rebuilt 4 Dec 2026 on real products with dated (confirmed) prices only: each item points at the cheapest store
+   with a confirmed price that day (Christmas stays all Co-op so one shop covers it). The app re-picks if a store is
+   switched off. Ingredient lists only, no cooking steps. A dish asked for 5+ times via "Ask for a meal" gets added. */
 const MEAL_PACKS = {
   xmas: [{ name: "🎄 Christmas trimmings for 6", items: {
-    "124-coop": 1,        // white potatoes 2.5kg
-    "105-coop": 1,        // carrots 1kg
-    "106-coop": 2,        // parsnips 500g
-    "12135-coop": 2,      // Co-op Brussels sprouts 450g
-    "9715-coop": 2,       // Co-op 12 pigs in blankets 240g
-    "3991-coop": 1,       // sage & onion stuffing mix 170g
-    "400-coop": 1,        // gravy granules 200g (Waitrose is 3p cheaper; Co-op keeps it one shop)
-    "4132-coop": 1,       // cranberry sauce 200g
-    "16986-coop": 2,      // Christmas pudding 400g
+    "10871-coop": 1,       // Jersey White Potatoes 2kg (coop £1.99, 11 Nov)
+    "3157-coop": 2,        // Co-op Grown in Britain Carrots 500g (coop £0.65, 12 Nov)
+    "106-coop": 2,         // Parsnips (500g) (coop £0.95, 11 Nov)
+    "12135-coop": 2,       // Co-op Brussels Sprouts 450g (coop £1.95, 19 Nov)
+    "9715-coop": 2,        // Co-op 12 British Pork Pigs in Blankets 240g (coop £3.95, 11 Nov)
+    "3991-coop": 1,        // Co-op Sage and Onion Stuffing Mix 170G (coop £0.79, 11 Nov)
+    "400-coop": 1,         // Gravy Granules (200g) (coop £1.19, 11 Nov)
+    "4132-coop": 1,        // Co-op Classic Cranberry Sauce 200g (coop £1.70, 11 Nov)
+    "16986-coop": 2,       // Co-op 6 Month Matured Christmas Pudding 400g (coop £2.65, 11 Nov)
   } }],
-  /* Everyday meals for 4 (added 4 Dec 2026): cheapest store per item that day; the basket's Split & Save still compares
-     every store. Ingredient lists only, no cooking steps. A dish asked for 5+ times via "Ask for a meal" gets added here. */
+  /* Everyday meals for 4 */
   spagbol: [{ name: "🍝 Spaghetti bolognese for 4", items: {
-    "52-morrisons": 1,   // Minced Beef (500g)
-    "181-morrisons": 1,  // Spaghetti (500g)
-    "184-alliance": 2,   // Chopped Tomatoes (400g)
-    "107-coop": 1,       // Onions (3pk)
-    "110-morrisons": 1,  // Garlic (bulb)
-    "5137-coop": 1,      // Co-op Double Concentrated Italian Tomato Puree 200g
-    "219-alliance": 1,   // Stock Cubes Beef (12pk)
+    "52-coop": 1,          // Minced Beef (500g) (coop £5.60, 10 Oct)
+    "181-coop": 1,         // Spaghetti (500g) (coop £0.95, 11 Nov)
+    "184-iceland": 2,      // Chopped Tomatoes (400g) (iceland £0.80, 4 Dec)
+    "107-coop": 1,         // Onions (3pk) (coop £1.10, 10 Oct)
+    "110-iceland": 1,      // Garlic (bulb) (iceland £1.40, 4 Dec)
+    "5137-coop": 1,        // Co-op Double Concentrated Italian Tomato Puree 200g (coop £0.90, 11 Nov)
+    "219-coop": 1,         // Stock Cubes Beef (12pk) (coop £3.00, 11 Nov)
   } }],
   chilli: [{ name: "🌶️ Chilli con carne for 4", items: {
-    "52-morrisons": 1,   // Minced Beef (500g)
-    "107-coop": 1,       // Onions (3pk)
-    "110-morrisons": 1,  // Garlic (bulb)
-    "184-alliance": 2,   // Chopped Tomatoes (400g)
-    "188-coop": 1,       // Tinned Kidney Beans (400g)
-    "103-waitrose": 1,   // Mixed Peppers (3pk)
-    "10019-coop": 1,     // Co-op A Pinch of Chilli Powder 45g
-    "197-alliance": 1,   // Long Grain Rice (1kg)
+    "52-coop": 1,          // Minced Beef (500g) (coop £5.60, 10 Oct)
+    "107-coop": 1,         // Onions (3pk) (coop £1.10, 10 Oct)
+    "110-iceland": 1,      // Garlic (bulb) (iceland £1.40, 4 Dec)
+    "184-iceland": 2,      // Chopped Tomatoes (400g) (iceland £0.80, 4 Dec)
+    "188-coop": 1,         // Tinned Kidney Beans (400g) (coop £1.10, 11 Nov)
+    "103-coop": 1,         // Mixed Peppers (3pk) (coop £2.00, 11 Nov)
+    "10019-coop": 1,       // Co-op A Pinch of Chilli Powder 45g (coop £1.45, 11 Nov)
+    "197-coop": 1,         // Long Grain Rice (1kg) (coop £1.95, 11 Nov)
   } }],
   roast: [{ name: "🍗 Roast chicken dinner for 4", items: {
-    "51-iceland": 1,     // Whole Chicken (~1.4kg)
-    "124-coop": 1,       // White Potatoes (2.5kg)
-    "105-coop": 1,       // Carrots (1kg)
-    "97-coop": 1,        // Broccoli (head)
-    "400-waitrose": 1,   // Gravy Granules (200g)
+    "3320-coop": 1,        // Co-op Space to Thrive British Large Whole Chicken 1.7KG (coop £6.50, 11 Nov)
+    "10871-coop": 1,       // Jersey White Potatoes 2kg (coop £1.99, 11 Nov)
+    "3157-coop": 2,        // Co-op Grown in Britain Carrots 500g (coop £0.65, 12 Nov)
+    "97-iceland": 1,       // Broccoli (head) (iceland £1.40, 4 Dec)
+    "400-coop": 1,         // Gravy Granules (200g) (coop £1.19, 11 Nov)
   } }],
   curry: [{ name: "🍛 Chicken curry for 4", items: {
-    "48-waitrose": 2,    // Chicken Breast (500g)
-    "107-coop": 1,       // Onions (3pk)
-    "5002-coop": 1,      // Co-op Indian Menu Tikka Masala Curry Sauce 450g
-    "196-waitrose": 1,   // Basmati Rice (1kg)
-    "39-coop": 1,        // Naan Bread (4pk)
+    "9058-iceland": 1,     // Qualiko Chicken Breast Fillets 1kg (iceland £5.75, 11 Nov)
+    "107-coop": 1,         // Onions (3pk) (coop £1.10, 10 Oct)
+    "5002-coop": 1,        // Co-op Indian Menu Tikka Masala Curry Sauce 450g (coop £1.30, 11 Nov)
+    "196-coop": 1,         // Basmati Rice (1kg) (coop £2.45, 10 Oct)
+    "5017-coop": 2,        // Co-op Indian Menu 2 Plain Naan Breads 260G (coop £1.20, 11 Nov)
   } }],
   cottagepie: [{ name: "🥧 Cottage pie for 4", items: {
-    "52-morrisons": 1,   // Minced Beef (500g)
-    "107-coop": 1,       // Onions (3pk)
-    "105-coop": 1,       // Carrots (1kg)
-    "219-alliance": 1,   // Stock Cubes Beef (12pk)
-    "124-coop": 1,       // White Potatoes (2.5kg)
-    "16-ms": 1,          // Butter Salted (250g)
-    "423-coop": 1,       // Jersey Dairy Fresh Milk 1% (500ml)
-    "128-coop": 1,       // Frozen Peas (1kg)
+    "52-coop": 1,          // Minced Beef (500g) (coop £5.60, 10 Oct)
+    "107-coop": 1,         // Onions (3pk) (coop £1.10, 10 Oct)
+    "3157-coop": 1,        // Co-op Grown in Britain Carrots 500g (coop £0.65, 12 Nov)
+    "219-coop": 1,         // Stock Cubes Beef (12pk) (coop £3.00, 11 Nov)
+    "10871-coop": 1,       // Jersey White Potatoes 2kg (coop £1.99, 11 Nov)
+    "16-coop": 1,          // Butter Salted (250g) (coop £2.20, 24 Oct)
+    "423-coop": 1,         // Jersey Dairy Fresh Milk 1% (500ml) (coop £0.87, 21 Oct)
+    "3829-coop": 1,        // Co-op British Garden Peas 750g (coop £1.60, 11 Nov)
   } }],
   sausagemash: [{ name: "🌭 Sausage and mash for 4", items: {
-    "63-waitrose": 1,    // Sausages Pork (8pk)
-    "124-coop": 1,       // White Potatoes (2.5kg)
-    "16-ms": 1,          // Butter Salted (250g)
-    "423-coop": 1,       // Jersey Dairy Fresh Milk 1% (500ml)
-    "400-waitrose": 1,   // Gravy Granules (200g)
-    "128-coop": 1,       // Frozen Peas (1kg)
+    "63-coop": 1,          // Sausages Pork (8pk) (coop £2.89, 10 Oct)
+    "10871-coop": 1,       // Jersey White Potatoes 2kg (coop £1.99, 11 Nov)
+    "16-coop": 1,          // Butter Salted (250g) (coop £2.20, 24 Oct)
+    "423-coop": 1,         // Jersey Dairy Fresh Milk 1% (500ml) (coop £0.87, 21 Oct)
+    "400-coop": 1,         // Gravy Granules (200g) (coop £1.19, 11 Nov)
+    "3829-coop": 1,        // Co-op British Garden Peas 750g (coop £1.60, 11 Nov)
   } }],
   stirfry: [{ name: "🥢 Chicken stir fry for 4", items: {
-    "48-waitrose": 1,    // Chicken Breast (500g)
-    "3098-coop": 1,      // Co-op Stir Fry Mixed Vegetable 320g
-    "2850-coop": 2,      // Co-op Stir Fry Egg Noodles 275g
-    "10346-coop": 2,     // Co-op Chinese Menu Sweet Chilli & Garlic Stir Fry Sauce 120g
+    "9058-iceland": 1,     // Qualiko Chicken Breast Fillets 1kg (iceland £5.75, 11 Nov)
+    "3098-coop": 1,        // Co-op Stir Fry Mixed Vegetable 320g (coop £1.90, 11 Nov)
+    "2850-coop": 2,        // Co-op Stir Fry Egg Noodles 275g (coop £1.39, 11 Nov)
+    "10346-coop": 2,       // Co-op Chinese Menu Sweet Chilli & Garlic Stir Fry Sauce 120g (coop £0.90, 11 Nov)
   } }],
   fishfingers: [{ name: "🐟 Fish fingers, chips and peas for 4", items: {
-    "136-morrisons": 1,  // Frozen Fish Fingers (10pk)
-    "512-morrisons": 1,  // Oven Chips (1kg)
-    "128-coop": 1,       // Frozen Peas (1kg)
+    "9029-iceland": 1,     // Iceland 28 (approx.) Breaded Fish Fingers 700g (iceland £3.70, 11 Nov)
+    "9205-iceland": 1,     // Birds Eye Straight Cut Chips 900g (iceland £1.70, 11 Nov)
+    "3829-coop": 1,        // Co-op British Garden Peas 750g (coop £1.60, 11 Nov)
   } }],
   lasagne: [{ name: "🧀 Lasagne for 4", items: {
-    "52-morrisons": 1,   // Minced Beef (500g)
-    "107-coop": 1,       // Onions (3pk)
-    "110-morrisons": 1,  // Garlic (bulb)
-    "184-alliance": 2,   // Chopped Tomatoes (400g)
-    "4920-coop": 1,      // Co-op Italian Menu Lasagne Sheets 500g
-    "4921-coop": 1,      // Co-op Italian Menu White Sauce 460g
-    "509-coop": 1,       // Cathedral City Grated Cheddar
+    "52-coop": 1,          // Minced Beef (500g) (coop £5.60, 10 Oct)
+    "107-coop": 1,         // Onions (3pk) (coop £1.10, 10 Oct)
+    "110-iceland": 1,      // Garlic (bulb) (iceland £1.40, 4 Dec)
+    "184-iceland": 2,      // Chopped Tomatoes (400g) (iceland £0.80, 4 Dec)
+    "4920-coop": 1,        // Co-op Italian Menu Lasagne Sheets 500g (coop £1.05, 11 Nov)
+    "4921-coop": 1,        // Co-op Italian Menu White Sauce 460g (coop £1.95, 11 Nov)
+    "509-coop": 1,         // Cathedral City Grated Cheddar (coop £3.00, 11 Nov)
   } }],
   jackets: [{ name: "🥔 Jacket potatoes, beans and cheese for 4", items: {
-    "9695-coop": 1,      // Co-op British 4 Baking Potatoes
-    "190-morrisons": 2,  // Tinned Baked Beans (415g)
-    "509-coop": 1,       // Cathedral City Grated Cheddar
+    "9695-coop": 1,        // Co-op British 4 Baking Potatoes (coop £0.95, 26 Nov)
+    "190-coop": 2,         // Tinned Baked Beans (415g) (coop £0.70, 10 Oct)
+    "509-coop": 1,         // Cathedral City Grated Cheddar (coop £3.00, 11 Nov)
   } }],
 };
 // Everyday packs shown under "Ready-made" in My meals (each also has its own link, e.g. jerseybasket.je/#spagbol)
