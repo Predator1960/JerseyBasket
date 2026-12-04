@@ -21494,9 +21494,9 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
           <div style={{ width:"100%", fontSize:10.5, color:sub, marginTop:2 }}>Tap one to save it in My meals, then change the ingredients however you like. Prices are the cheapest store for each item.</div>
         </div>
       )}
-      <div style={{ margin:"0 0 10px" }}>
+      <div style={{ margin:"4px 0 14px" }}>
         {ask===null && askState!=="sent" && (
-          <button onClick={()=>{ setAsk(""); setAskState(""); }} style={{ padding:"4px 0", background:"none", border:"none", cursor:"pointer", fontSize:11.5, fontWeight:700, color:orange }}>🙋 Can't see your meal? Ask for it</button>
+          <button onClick={()=>{ setAsk(""); setAskState(""); }} style={{ width:"100%", padding:"10px 14px", borderRadius:12, cursor:"pointer", fontSize:13.5, fontWeight:800, color:"#3b2f00", border:"none", background:"linear-gradient(180deg,#fff59d 0%,#FFE94D 45%,#facc15 100%)", boxShadow:"0 4px 0 #a16207, 0 7px 16px rgba(250,204,21,.35), inset 0 1px 0 rgba(255,255,255,.7)", textShadow:"0 1px 0 rgba(255,255,255,.5)" }}>🙋 Can't see your meal? Ask for it<span style={{ display:"block", fontWeight:600, fontSize:11, marginTop:2 }}>When 5 people ask, we add it for everyone</span></button>
         )}
         {ask!==null && (
           <div>
