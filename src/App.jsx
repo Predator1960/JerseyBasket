@@ -21470,7 +21470,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                     <button onClick={()=>toggle(m.id)} aria-label={m.ticked?`Untick ${m.name}`:`Tick ${m.name}`} style={{ width:26, height:26, flexShrink:0, borderRadius:7, cursor:"pointer", fontSize:15, fontWeight:800, lineHeight:1, display:"flex", alignItems:"center", justifyContent:"center", border:m.ticked?"none":"2px solid rgba(251,146,60,.6)", background:m.ticked?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"transparent", color:"#fff" }}>{m.ticked?"✓":""}</button>
                     <button onClick={()=>{ setOpenId(isOpen?null:m.id); setQ(""); }} style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8, background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}>
                       <div style={{ flex:1, minWidth:0 }}>
-                        <div style={{ fontSize:13, fontWeight:700, color:txt, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{m.name}</div>
+                        <div style={{ fontSize:13, fontWeight:700, color:txt, minWidth:0 }}><Tooltip text={m.name}>{m.name}</Tooltip></div>
                         <div style={{ fontSize:10, color:sub }}>{ls.length} ingredient{ls.length!==1?"s":""} · about £{cost.toFixed(2)}</div>
                       </div>
                       <span style={{ flexShrink:0, fontSize:10.5, fontWeight:700, color:orange, border:"1px solid rgba(251,146,60,.45)", borderRadius:20, padding:"3px 9px", whiteSpace:"nowrap" }}>{isOpen?"Close ▴":"Open ▾"}</span>
