@@ -19857,7 +19857,9 @@ export default function JerseyGroceryApp() {
           </div>
           {/* ── ROW 2: nav tabs + add button ── */}
           <div style={{ display:"flex",gap:3,paddingBottom:9,alignItems:"center" }}>
-            {[["shop","🛒 Shop"],["basket",`🧺 Basket${basketCount>0?" ("+basketCount+")":""}`],["favourites",`♥ Saved${favCount>0?" ("+favCount+")":""}`],["compare","📊 Stores"]].map(([v,lbl])=>{
+            {/* Counts are small badges (not " (22)") and tabs may shrink, so "+ Add" always stays on screen on narrow phones (5 Dec 2026) */}
+            <style>{"@media (max-width:480px){.jb-tab-ico{display:none}}"}</style>
+            {[["shop","🛒","Shop",0],["basket","🧺","Basket",basketCount],["favourites","♥","Saved",favCount],["compare","📊","Stores",0]].map(([v,ico,lbl,n])=>{
               const isActive = view===v;
               const isFav = v==="favourites";
               return (
@@ -19866,19 +19868,19 @@ export default function JerseyGroceryApp() {
                   background: isActive ? (isFav?"linear-gradient(180deg,#fb7185 0%,#be123c 100%)":"linear-gradient(180deg,#4ade80 0%,#15803d 100%)") : lightMode?"rgba(0,0,0,.07)":"linear-gradient(180deg,#1e3a5f 0%,#0f1f3d 100%)",
                   border: isActive ? (isFav?"1px solid rgba(251,113,133,.5)":"1px solid rgba(74,222,128,.5)") : lightMode?"1px solid rgba(0,0,0,.15)":"1px solid rgba(125,211,252,0.15)",
                   color: isActive ? (isFav?"#fff":"#052e16") : lightMode?"#1e3a5f":"#7dd3fc",
-                  borderRadius:22, padding:"6px 11px", cursor:"pointer", fontSize:11, fontWeight:700,
-                  flexShrink:0, position:"relative", overflow:"hidden",
+                  borderRadius:22, padding:"6px 9px", cursor:"pointer", fontSize:11, fontWeight:700,
+                  flexShrink:1, minWidth:0, whiteSpace:"nowrap", position:"relative", overflow:"hidden",
                   boxShadow: isActive ? (isFav?"0 3px 10px rgba(190,18,60,.5),inset 0 1px 0 rgba(255,255,255,.25)":"0 3px 10px rgba(34,197,94,.5),inset 0 1px 0 rgba(255,255,255,.25)") : "0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07)",
                 }}>
                   <span style={{ position:"absolute",top:0,left:0,right:0,height:"52%",background:"linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.04) 100%)",borderRadius:"22px 22px 0 0",pointerEvents:"none" }}/>
-                  {lbl}
+                  <span className="jb-tab-ico">{ico} </span>{lbl}{n>0 && <span style={{ marginLeft:4, display:"inline-block", minWidth:15, padding:"1px 4px", borderRadius:9, fontSize:9.5, lineHeight:"13px", textAlign:"center", background:isActive?"rgba(255,255,255,.85)":"#ef4444", color:isActive?"#052e16":"#fff" }}>{n>99?"99+":n}</span>}
                 </button>
               );
             })}
             <button onClick={()=>setShowAddModal(true)} style={{
               WebkitAppearance:"none",appearance:"none",marginLeft:"auto",
               background:"linear-gradient(180deg,#4ade80 0%,#15803d 100%)",
-              border:"none",borderRadius:9,padding:"6px 12px",
+              border:"none",borderRadius:9,padding:"6px 10px",
               color:"#052e16",cursor:"pointer",fontSize:11,fontWeight:700,whiteSpace:"nowrap",flexShrink:0,
               boxShadow:"0 3px 10px rgba(34,197,94,.5),inset 0 1px 0 rgba(255,255,255,.3)",
               position:"relative",overflow:"hidden",
