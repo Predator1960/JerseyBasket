@@ -21374,6 +21374,58 @@ function SaveMealPanel({ basket, meals, onSave, lightMode = false }) {
   );
 }
 
+/* RECIPE-PASTE-START */
+// Paste a recipe's ingredients list into a meal (5 Dec 2026): each line is cleaned of amounts and cooking words,
+// then matched to the closest food product that has a real price. The shopper checks the picks before adding.
+const RECIPE_UNITS = new Set("g kg gram grams ml l litre litres liter cl oz lb lbs tbsp tbsps tbs tsp tsps tablespoon tablespoons teaspoon teaspoons dessertspoon cup cups pinch pinches handful handfuls bunch bunches can cans tin tins pack packs packet packets jar jars pot pots x pc pcs piece pieces slice slices sprig sprigs clove cloves knob splash dash drizzle few some approx about".split(" "));
+const RECIPE_DROP = new Set("a an the of and or to for with into in on at from plus extra optional taste serve serving garnish needed roughly finely thinly thickly chopped diced sliced grated peeled crushed halved quartered trimmed drained rinsed cubed shredded beaten softened melted cooked uncooked boiled fresh freshly large small medium big good quality heaped level rounded generous whole cut cored skinless boneless deseeded seeded torn squeezed juiced zested room temperature cold warm hot ripe dried roughly lightly well into pieces chunks strips rings wedges florets".split(" "));
+const RECIPE_STAPLES = ["salt","pepper","black pepper","ground black pepper","salt pepper","sea salt","water","boiling water","ice","oil","olive oil","vegetable oil","sunflower oil","rapeseed oil","cooking oil"];   // left unticked: most kitchens have them
+// Words that make a product a different thing from the ingredient (ask for "eggs", don't get "egg noodles")
+const RECIPE_OTHER = new Set("noodle noodles soup ketchup crisps crisp flavour flavoured bites wafers wafer bar bars drink juice protein pot pots sauce seasoning dusted pie pies sandwich wrap wraps pizza cake cakes biscuit biscuits cereal hoops houmous hummus dip dressing chicken beef pork lamb salmon basa tuna dog yogurt yoghurt ice cream mousse spread slice slices bake bakes kiev burger burgers nugget nuggets ready meal stir mix pasta rice bread roll rolls muffin muffins cookie cookies chocolate sweets jelly squash smoothie milkshake fries chips quiche tart lasagne curry kit roast roasted breaded battered coated cooked mintoes toffee toffees fudge popcorn caramel cheerios granola bisks shortbread".split(" "));
+const RECIPE_FOOD_OUT = /Health|Toiletries|Household|Laundry|Pet|Baby|Flowers|Sports/;
+const RECIPE_CAT_COST = (cat) => /Fruit & Veg|Meat & Fish|Dairy|Pantry|Local Jersey|Tins/.test(cat) ? 0 : /Frozen|Bread|Deli|Chilled/.test(cat) ? 1 : 3;
+const recipeStem = (w) => w.length > 4 && w.endsWith("oes") ? w.slice(0,-2) : w.length > 4 && w.endsWith("ies") ? w.slice(0,-3) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0,-1) : w;
+const recipeWords = (line) => {
+  let t = String(line||"").toLowerCase().replace(/\([^)]*\)/g," ").split(/[,;]| - | – |\bsuch as\b|\be\.g\.|\bfor serving\b/)[0];
+  if (/^\s*(ingredients?|method|you will need|for the [^:]*|to serve)\s*:?\s*$/.test(t) || /:\s*$/.test(t)) return [];   // headings
+  t = t.replace(/chopped tomato/g,"choppedtomato");
+  t = t.replace(/[½¼¾⅓⅔⅛]/g," ").replace(/\d+([./]\d+)?\s*(g|kg|ml|l|cl|oz|lb)?\b/g," ").replace(/&/g," and ").replace(/[^a-z' -]+/g," ").replace(/'/g,"");
+  return t.split(/[\s-]+/).filter(w => w.length > 1 && !RECIPE_UNITS.has(w) && !RECIPE_DROP.has(w)).flatMap(w => w === "choppedtomato" || w === "choppedtomatoes" ? ["chopped","tomato"] : [w]);
+};
+// Returns { text, words, staple, picks:[product,...] } — picks best first, up to 6
+const matchRecipeLine = (line, products, priceOf) => {
+  const words = recipeWords(line);
+  const plain = words.join(" ");
+  const res = { text: String(line).trim(), words, staple: RECIPE_STAPLES.includes(plain), picks: [] };
+  if (!words.length) return res;
+  const stems = words.map(recipeStem);
+  const tries = [];
+  for (let i = 0; i < stems.length; i++) tries.push(stems.slice(i));   // drop describing words from the front, keep the main word
+  if (stems.length > 1) tries.push(stems.slice(0, -1).slice(-1));        // e.g. "chicken breast" -> "chicken" as a last resort
+  for (const want of tries) {
+    const hits = [];
+    for (const p of products) {
+      if (RECIPE_FOOD_OUT.test(p.cat || "")) continue;
+      const toks = p.name.toLowerCase().replace(/\([^)]*\)/g," ").split(/[^a-z]+/).filter(Boolean);
+      if (!want.every(s => toks.some(k => k === s || (s.length >= 3 && k.startsWith(s) && k.length - s.length <= 3)))) continue;
+      const price = priceOf(p);
+      if (!(price > 0)) continue;
+      const near = (k, s) => k === s || k === s + "s" || k === s + "es";
+      const fuzzy = want.filter(s => !toks.some(k => near(k, s))).length;   // only matched as the start of a longer word (butter -> butternut)
+      const extra = toks.filter(k => k.length > 2 && !want.some(s => k.startsWith(s)));
+      const other = extra.filter(k => RECIPE_OTHER.has(k)).length;
+      hits.push({ p, score: extra.length + other * 4 + fuzzy * 4 + RECIPE_CAT_COST(p.cat || "") * 2, price });
+    }
+    if (hits.length) {
+      hits.sort((a,b) => a.score - b.score || a.price - b.price);
+      res.picks = hits.slice(0, 6).map(h => h.p);
+      return res;
+    }
+  }
+  return res;
+};
+/* RECIPE-PASTE-END */
+
 function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView, onShare }) {
   const [openId, setOpenId] = useState(null);
   const [q, setQ] = useState("");   // "add an ingredient" search in the open meal
@@ -21428,6 +21480,21 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
     const id = Date.now().toString(36);
     setMeals(ms=>[...ms,{ id, name:n, items:{}, ticked:false }]);
     setNewName(null); setOpenId(id); setQ("");
+  };
+  const [paste, setPaste] = useState(null);   // "Paste a recipe": null = closed, { id, text, rows } for the open meal
+  const findPasted = () => {
+    const rows = paste.text.split(/\r?\n/).map(l=>l.replace(/^[\s•\-*▢☐□✓✔●·▪◦]+/,"").trim()).filter(Boolean).slice(0,40)
+      .map(l=>matchRecipeLine(l, products, p=>getBestPrice(p,disabledStores))).filter(r=>r.words.length)
+      .map(r=>({ ...r, sel: r.picks.length && !r.staple ? 0 : -1, last: 0 }));
+    setPaste({ ...paste, rows });
+  };
+  const addPasted = (m) => {
+    const add = {};
+    paste.rows.forEach(r=>{ if (r.sel<0) return; const p = r.picks[r.sel]; const sid = getBestStoreId(p,disabledStores); if (sid) { const k=`${p.id}-${sid}`; add[k]=(add[k]||0)+1; } });
+    const n = Object.values(add).reduce((s,q)=>s+q,0);
+    setMeals(ms=>ms.map(x=>{ if(x.id!==m.id) return x; const it={...x.items}; for (const [k,q] of Object.entries(add)) it[k]=(it[k]||0)+q; return {...x,items:it}; }));
+    setPaste(null);
+    showToast(`📋 ${n} ingredient${n!==1?"s":""} added to "${m.name}"`);
   };
   const addIng = (m, pid, sid) => setMeals(ms=>ms.map(x=>{ if(x.id!==m.id) return x; const k=`${pid}-${sid}`; return {...x,items:{...x.items,[k]:(x.items[k]||0)+1}}; }));
   const byId = useMemo(()=>new Map(products.map(p=>[p.id,p])), [products]);
@@ -21629,6 +21696,59 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                           );
                         })}
                       </div>
+
+                      {/* paste a recipe's ingredients list (5 Dec 2026) */}
+                      {paste && paste.id===m.id ? (
+                        <div style={{ marginTop:10, padding:10, borderRadius:10, background:lightMode?"rgba(234,88,12,.06)":"rgba(251,146,60,.07)", border:"1px solid rgba(251,146,60,.35)" }}>
+                          {!paste.rows ? (
+                            <>
+                              <div style={{ fontSize:11.5, fontWeight:700, color:orange, marginBottom:4 }}>📋 Paste a recipe's ingredients</div>
+                              <div style={{ fontSize:10.5, color:sub, lineHeight:1.5, marginBottom:7 }}>Copy the ingredients list from any recipe website or app and paste it here, one ingredient per line. We'll find a product for each one, and you can check them before they're added.</div>
+                              <textarea data-meal-input autoFocus value={paste.text} onChange={e=>setPaste({ ...paste, text:e.target.value })} rows={7}
+                                placeholder={"e.g.\n1 onion, chopped\n500g beef mince\n2 x 400g tins chopped tomatoes\n300g spaghetti"}
+                                style={{ width:"100%", boxSizing:"border-box", padding:"8px 10px", borderRadius:9, fontSize:13, lineHeight:1.45, resize:"vertical", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
+                              <div style={{ display:"flex", gap:8, marginTop:7 }}>
+                                <button onClick={findPasted} disabled={!paste.text.trim()} style={{ padding:"7px 14px", borderRadius:20, border:"none", fontSize:11.5, fontWeight:700, color:"#fff", cursor:paste.text.trim()?"pointer":"default", background:paste.text.trim()?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>🔎 Find the products</button>
+                                <button onClick={()=>setPaste(null)} style={{ background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11 }}>Cancel</button>
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <div style={{ fontSize:11.5, fontWeight:700, color:orange, marginBottom:4 }}>📋 Check the products we found</div>
+                              <div style={{ fontSize:10.5, color:sub, lineHeight:1.5, marginBottom:7 }}>Tick the ones you need. Tap a product to pick a different one. Cupboard things like oil, salt and pepper start unticked. We add 1 of each, so check the sizes.</div>
+                              {paste.rows.map((r,i)=>{
+                                const on = r.sel>=0;
+                                const setSel = (v) => setPaste(ps=>({ ...ps, rows:ps.rows.map((x,j)=>j===i?{ ...x, sel:v, last:v>=0?v:x.last }:x) }));
+                                return (
+                                  <div key={i} style={{ display:"flex", alignItems:"flex-start", gap:8, padding:"6px 0", borderTop:i?(lightMode?"1px solid rgba(0,0,0,.07)":"1px solid rgba(255,255,255,.07)"):"none" }}>
+                                    <input type="checkbox" checked={on} disabled={!r.picks.length} onChange={()=>setSel(on?-1:(r.last||0))} aria-label={`Use ${r.text}`} style={{ marginTop:3, width:16, height:16, flexShrink:0, accentColor:"#ea580c" }} />
+                                    <div style={{ flex:1, minWidth:0 }}>
+                                      <div style={{ fontSize:10.5, color:sub, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{r.text}</div>
+                                      {r.picks.length ? (
+                                        <select value={on?r.sel:(r.last||0)} onChange={e=>setSel(parseInt(e.target.value))}
+                                          style={{ width:"100%", marginTop:3, padding:"5px 6px", borderRadius:7, fontSize:12, opacity:on?1:.55, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"#1e293b", color:txt, fontFamily:"inherit" }}>
+                                          {r.picks.map((p,k)=>{ const sid = getBestStoreId(p,disabledStores); return <option key={p.id} value={k}>{p.name} · {STORES.find(s=>s.id===sid)?.short} £{(p.prices[sid]||0).toFixed(2)}</option>; })}
+                                        </select>
+                                      ) : (
+                                        <div style={{ fontSize:11, color:orange, marginTop:2 }}>Nothing found. Try the ➕ search box above with a shorter word.</div>
+                                      )}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                              {(()=>{ const n = paste.rows.filter(r=>r.sel>=0).length; return (
+                                <div style={{ display:"flex", gap:8, alignItems:"center", marginTop:9, flexWrap:"wrap" }}>
+                                  <button onClick={()=>addPasted(m)} disabled={!n} style={{ padding:"7px 14px", borderRadius:20, border:"none", fontSize:11.5, fontWeight:700, color:"#fff", cursor:n?"pointer":"default", background:n?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)" }}>➕ Add {n} ingredient{n!==1?"s":""} to this meal</button>
+                                  <button onClick={()=>setPaste({ ...paste, rows:null })} style={{ background:"none", border:"none", color:orange, cursor:"pointer", fontSize:11, fontWeight:600 }}>◂ Edit the list</button>
+                                  <button onClick={()=>setPaste(null)} style={{ background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11 }}>Cancel</button>
+                                </div>
+                              ); })()}
+                            </>
+                          )}
+                        </div>
+                      ) : (
+                        <button onClick={()=>setPaste({ id:m.id, text:"", rows:null })} style={{ marginTop:8, padding:0, background:"none", border:"none", color:orange, cursor:"pointer", fontSize:11, fontWeight:700, textAlign:"left" }}>📋 Or paste a recipe's ingredients list</button>
+                      )}
 
                       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:11, gap:8 }}>
                         <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
