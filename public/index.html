@@ -22,14 +22,14 @@
       var d = /[?&]display\b/.test(location.search);
       document.write(
         '<link rel="manifest" href="' + (d ? '/manifest-display.json' : '/manifest.json') + '" />' +
-        '<meta name="apple-mobile-web-app-title" content="' + (d ? 'JB Screen' : 'JerseyBasket') + '" />'
+        '<meta name="apple-mobile-web-app-title" content="' + (d ? 'JB Screen' : 'JerseyBasket') + '" />' +
+        // Home-screen icon (6 Dec 2026): basket for the app, basket-on-a-screen for JB Screen
+        '<link rel="apple-touch-icon" sizes="180x180" href="/icons/' + (d ? 'screen' : 'icon') + '-180.png" />'
       );
     })();
   </script>
   <noscript><link rel="manifest" href="/manifest.json" /></noscript>
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png" />
+  <noscript><link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" /></noscript>
   <link rel="apple-touch-startup-image" href="/icons/icon-512.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-96.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-72.png" />
