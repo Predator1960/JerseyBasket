@@ -19395,6 +19395,7 @@ export default function JerseyGroceryApp() {
   /* typing in a My meals box (data-meal-input): hide the footer + ad banner like the search box does,
      so the phone keyboard doesn't squash the screen */
   const [mealTyping, setMealTyping] = useState(false);
+  const [mealsOnScreen, setMealsOnScreen] = useState(false);   // phones: My meals on screen, so footer + ad banner step aside (6 Dec 2026)
   useEffect(()=>{
     const isMeal = el => !!(el && el.closest && el.closest("[data-meal-input]"));
     const onIn  = e => { if (isMeal(e.target)) setMealTyping(true); };
@@ -20450,7 +20451,7 @@ export default function JerseyGroceryApp() {
               <p style={{ color:lightMode?"#334155":"#475569",fontSize:11,marginBottom:18 }}>Items you've hearted. Add them to your favourites basket or your main basket.</p>
 
               {/* My meals: tick this week's meals, add all their ingredients in one tap */}
-              <MealsPanel meals={meals} setMeals={setMeals} products={allProducts} addToBasket={addToBasket} disabledStores={disabledStores} lightMode={lightMode} showToast={showToast} setView={setView} onShare={shareMeals} />
+              <MealsPanel meals={meals} setMeals={setMeals} products={allProducts} addToBasket={addToBasket} disabledStores={disabledStores} lightMode={lightMode} showToast={showToast} setView={setView} onShare={shareMeals} onChoosing={setMealsOnScreen} />
 
               {favCount===0?(
                 <div style={{ textAlign:"center",padding:"50px 20px",background:lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.03)",borderRadius:18,border:"1px dashed rgba(244,63,94,.2)",marginTop:10 }}>
@@ -20860,7 +20861,7 @@ export default function JerseyGroceryApp() {
           otherwise keep its full height and starve the scrollable content pane
           of space once the keyboard shrinks --app-height, hiding the search box
           with no room left to scroll it into view (see note by searchInputRef). ── */}
-      {!searchFocused && !mealTyping && !showAddModal && (
+      {!searchFocused && !mealTyping && !mealsOnScreen && !showAddModal && (
       <div style={{ flexShrink:0, zIndex:200, display:"flex", flexDirection:"column" }}>
         {/* footer */}
         <div style={{ background:lightMode?"rgba(210,218,226,.97)":"rgba(5,13,26,.97)",backdropFilter:"blur(16px)",borderTop:lightMode?"1px solid rgba(0,0,0,.12)":"1px solid rgba(255,255,255,.09)",padding:"6px 20px",display:"flex",justifyContent:"center",alignItems:"center",fontSize:10,color:lightMode?"#334155":"#475569",gap:12,flexWrap:"wrap",minHeight:28 }}>
@@ -21426,7 +21427,7 @@ const matchRecipeLine = (line, products, priceOf) => {
 };
 /* RECIPE-PASTE-END */
 
-function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView, onShare }) {
+function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView, onShare, onChoosing }) {
   const [openId, setOpenId] = useState(null);
   const [q, setQ] = useState("");   // "add an ingredient" search in the open meal
   const [newName, setNewName] = useState(null);   // null = closed, string = typing a new meal's name
@@ -21504,6 +21505,32 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   const plainName = (n) => n.replace(/^[^A-Za-z0-9]+/,"").toLowerCase();
   const shown = sortBy==="az" ? [...meals].sort((a,b)=>plainName(a.name).localeCompare(plainName(b.name)))
     : sortBy==="cheap" ? [...meals].sort((a,b)=>mealCost(a)-mealCost(b)) : meals;
+  // Blocks of 5 (6 Dec 2026): with more than 5 meals the list sits in a box 5 meals tall and scrolls a block of 5 at a time
+  const blocks = []; shown.forEach((m,idx)=>{ if (idx%5===0) blocks.push([]); blocks[blocks.length-1].push({ m, idx }); });
+  const paged = shown.length > 5;
+  const rootRef = useRef(null), listRef = useRef(null), firstBlockRef = useRef(null);
+  const [blockH, setBlockH] = useState(0);
+  const [blk, setBlk] = useState(0);
+  useEffect(()=>{ if (paged && openId===null && firstBlockRef.current) { const h = firstBlockRef.current.offsetHeight; if (h && h!==blockH) setBlockH(h); } }, [paged, openId, blockH, meals, sortBy, lightMode]);
+  const onListScroll = (e) => { const el = e.currentTarget; let i = 0; [...el.children].forEach((c,k)=>{ if (c.offsetTop <= el.scrollTop + 12) i = k; }); setBlk(Math.min(i, blocks.length-1)); };
+  // an opened meal further down the box is brought into view
+  useEffect(()=>{ const box = listRef.current; if (!paged || !openId || !box) return;
+    const el = box.querySelector(`[data-meal-id="${openId}"]`); if (!el) return;
+    if (el.offsetTop < box.scrollTop || el.offsetTop > box.scrollTop + box.clientHeight - 60) box.scrollTo({ top: el.offsetTop, behavior:"smooth" });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openId]);
+  // Phones: slide the page up to My meals, and hide the footer links + ad banner while My meals is on screen
+  const hasMeals = meals.length > 0;
+  useEffect(()=>{
+    const el = rootRef.current;
+    if (!onChoosing || !el || !hasMeals || !window.matchMedia || !window.matchMedia("(max-width: 767px)").matches) return;
+    el.scrollIntoView({ block:"start", behavior:"smooth" });
+    if (typeof IntersectionObserver === "undefined") { onChoosing(true); return ()=>onChoosing(false); }
+    const io = new IntersectionObserver(([e])=>onChoosing(e.isIntersecting), { threshold:0 });
+    io.observe(el);
+    return ()=>{ io.disconnect(); onChoosing(false); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasMeals]);
   const tickedCost = ticked.reduce((s,m)=>s+lines(m).reduce((t,l)=>t+l.price*l.qty,0),0);
   const toggle = (id) => setMeals(ms=>ms.map(m=>m.id===id?{...m,ticked:!m.ticked}:m));
   const del = (m) => { if (window.confirm(`Delete the whole meal "${m.name}"? This can't be undone.`)) { setMeals(ms=>ms.filter(x=>x.id!==m.id)); setOpenId(null); } };
@@ -21530,7 +21557,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
     showToast(`🍽️ ${made[0].name} added to My meals`);
   };
   return (
-    <div style={{ marginBottom:26 }}>
+    <div ref={rootRef} style={{ marginBottom:26, scrollMarginTop:8 }}>
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, marginBottom:3 }}>
         <h3 style={{ fontSize:16, fontWeight:700, margin:0, color:orange }}>🍽️ My meals <span style={{ fontSize:12, fontWeight:400, color:"#64748b" }}>{meals.length}</span></h3>
         <div style={{ display:"flex", gap:7, flexShrink:0 }}>
@@ -21617,13 +21644,21 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
               {sortBy==="mine" && <span style={{ fontSize:10, color:sub }}>Use ▲▼ to move a meal</span>}
             </div>
           )}
-          <div style={{ display:"flex", flexDirection:"column", gap:7 }}>
-            {shown.map((m,idx)=>{
+          {paged && (
+            <div style={{ display:"flex", justifyContent:"space-between", gap:8, fontSize:10.5, color:sub, margin:"0 0 6px" }}>
+              <span>Meals {blk*5+1}–{Math.min(blk*5+5, shown.length)} of {shown.length}</span>
+              <span style={{ color:orange, fontWeight:700 }}>{blk < blocks.length-1 ? "Scroll the list for the next 5 ▾" : "▴ Scroll up for the first ones"}</span>
+            </div>
+          )}
+          <div ref={listRef} onScroll={paged ? onListScroll : undefined} style={paged ? { position:"relative", height:blockH || 320, overflowY:"auto", scrollSnapType:"y mandatory", WebkitOverflowScrolling:"touch", borderRadius:12 } : { position:"relative" }}>
+          {blocks.map((items,bi)=>(
+          <div key={bi} ref={bi===0 ? firstBlockRef : undefined} style={{ display:"flex", flexDirection:"column", gap:7, paddingBottom:7, boxSizing:"border-box", scrollSnapAlign:"start", minHeight: paged && bi>0 && blockH ? blockH : undefined }}>
+            {items.map(({ m, idx })=>{
               const ls = lines(m);
               const cost = ls.reduce((t,l)=>t+l.price*l.qty,0);
               const isOpen = openId===m.id;
               return (
-                <div key={m.id} style={{ background:m.ticked?(lightMode?"rgba(234,88,12,.1)":"rgba(251,146,60,.1)"):(lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.04)"), border:m.ticked?"1px solid rgba(251,146,60,.45)":(lightMode?"1px solid rgba(0,0,0,.08)":"1px solid rgba(255,255,255,.08)"), borderRadius:12 }}>
+                <div key={m.id} data-meal-id={m.id} style={{ background:m.ticked?(lightMode?"rgba(234,88,12,.1)":"rgba(251,146,60,.1)"):(lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.04)"), border:m.ticked?"1px solid rgba(251,146,60,.45)":(lightMode?"1px solid rgba(0,0,0,.08)":"1px solid rgba(255,255,255,.08)"), borderRadius:12 }}>
                   <div style={{ display:"flex", alignItems:"center", gap:10, padding:"10px 12px" }}>
                     <button onClick={()=>toggle(m.id)} aria-label={m.ticked?`Untick ${m.name}`:`Tick ${m.name}`} style={{ width:26, height:26, flexShrink:0, borderRadius:7, cursor:"pointer", fontSize:15, fontWeight:800, lineHeight:1, display:"flex", alignItems:"center", justifyContent:"center", border:m.ticked?"none":"2px solid rgba(251,146,60,.6)", background:m.ticked?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"transparent", color:"#fff" }}>{m.ticked?"✓":""}</button>
                     <button onClick={()=>{ setOpenId(isOpen?null:m.id); setQ(""); }} style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8, background:"none", border:"none", cursor:"pointer", textAlign:"left", padding:0 }}>
@@ -21763,6 +21798,8 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
                 </div>
               );
             })}
+          </div>
+          ))}
           </div>
           <button onClick={addTicked} disabled={!ticked.length} style={{ marginTop:10, width:"100%", padding:"11px", border:"none", borderRadius:12, fontSize:13, fontWeight:700, color:"#fff", cursor:ticked.length?"pointer":"default", background:ticked.length?"linear-gradient(180deg,#fb923c 0%,#c2410c 100%)":"rgba(148,163,184,.3)", boxShadow:ticked.length?"0 3px 10px rgba(194,65,12,.45),inset 0 1px 0 rgba(255,255,255,.25)":"none" }}>
             {ticked.length ? `🧺 Add ${ticked.length} ticked meal${ticked.length!==1?"s":""} to basket · about £${tickedCost.toFixed(2)}` : "Tick a meal to add it to your basket"}
