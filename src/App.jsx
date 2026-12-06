@@ -181,7 +181,7 @@ const STORES = [
   { id:"morrisons", name:"Morrisons", short:"Morrisons",tag:"Convenience",color:"#eab308", emoji:"🛒", note:"The Parade, Benest's & branches" },
   { id:"ms",        name:"M&S Food",  short:"M&S",      tag:"Premium",    color:"#94a3b8", emoji:"✨", note:"St John (recent) · St Helier (older)" },
   { id:"waitrose",  name:"Waitrose",  short:"Waitrose", tag:"Organic",    color:"#0d9488", emoji:"🌱", note:"St Saviour" },
-  { id:"iceland",   name:"Iceland",   short:"Iceland",  tag:"Frozen",     color:"#dc2626", emoji:"🧊", note:"St Ouen & Broad St (Alliance franchise)" },
+  { id:"iceland",   name:"Iceland",   short:"Iceland",  tag:"Frozen",     color:"#dc2626", emoji:"🧊", note:"Bath St, The Parade, St Peter & more (Morrisons-owned)" },
   { id:"alliance",  name:"Alliance",  short:"Alliance", tag:"Great Value · Local Choice", color:"#cc0000", emoji:"🎯", note:"Multiple locations across Jersey" },
 ];
 
@@ -20657,11 +20657,11 @@ export default function JerseyGroceryApp() {
                       </div>
                       {/* description — inline on desktop, full width below on mobile */}
                       <div style={{ background:lightMode?"rgba(0,0,0,.04)":"rgba(255,255,255,.03)",border:lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.1)",borderRadius:10,padding:"7px 12px",flex:1,minWidth:"100%",fontSize:11,fontWeight:700,color:lightMode?"#1e293b":"#e2e8f0",lineHeight:1.6 }}>
-                        {store.id==="coop"&&"✅ Best overall value. Family-friendly. Large stores closed Sunday."}
+                        {store.id==="coop"&&"✅ Best overall value. Family-friendly. Open on Sundays, with shorter hours."}
                         {store.id==="morrisons"&&"⚠️ Prices ~45% above UK Morrisons. Convenience format across multiple branches."}
                         {store.id==="ms"&&"✨ Premium quality. Freight surcharge applied. Best for special occasions."}
                         {store.id==="waitrose"&&"🌱 Excellent organic & ethical range. Great health-conscious choice."}
-                        {store.id==="iceland"&&"🧊 Best for frozen & freezer staples. Run by Alliance since March 2025. Two Jersey stores."}
+                        {store.id==="iceland"&&"🧊 Best for frozen & freezer staples. Owned by Morrisons (Food Retail Ltd), with 6 Jersey stores."}
                         {store.id==="alliance"&&"🎯 Jersey's local supermarket group. Multiple convenient locations island-wide."}
                       </div>
                     </div>
