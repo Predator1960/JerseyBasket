@@ -21524,6 +21524,8 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
   useEffect(()=>{
     const el = rootRef.current;
     if (!onChoosing || !el || !hasMeals || !window.matchMedia || !window.matchMedia("(max-width: 767px)").matches) return;
+    const hdr = document.querySelector("header");   // the sticky header sits over the top of the page: stop just below it
+    el.style.scrollMarginTop = ((hdr && getComputedStyle(hdr).position==="sticky" ? hdr.getBoundingClientRect().height : 0) + 8) + "px";
     el.scrollIntoView({ block:"start", behavior:"smooth" });
     if (typeof IntersectionObserver === "undefined") { onChoosing(true); return ()=>onChoosing(false); }
     const io = new IntersectionObserver(([e])=>onChoosing(e.isIntersecting), { threshold:0 });
@@ -21557,7 +21559,7 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
     showToast(`🍽️ ${made[0].name} added to My meals`);
   };
   return (
-    <div ref={rootRef} style={{ marginBottom:26, scrollMarginTop:8 }}>
+    <div ref={rootRef} style={{ marginBottom:26 }}>
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, marginBottom:3 }}>
         <h3 style={{ fontSize:16, fontWeight:700, margin:0, color:orange }}>🍽️ My meals <span style={{ fontSize:12, fontWeight:400, color:"#64748b" }}>{meals.length}</span></h3>
         <div style={{ display:"flex", gap:7, flexShrink:0 }}>
