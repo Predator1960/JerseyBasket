@@ -20603,12 +20603,15 @@ export default function JerseyGroceryApp() {
           <div style={{ marginTop:18 }}>
             <h2 style={{ fontSize:18,fontWeight:700,marginBottom:3,color:lightMode?"#0f172a":"#f0f4f8" }}>📊 Store Comparison</h2>
             <p style={{ color:lightMode?"#334155":"#64748b",fontSize:11,marginBottom:16 }}>Jersey Channel Islands · Prices include 5% GST</p>
+            <p style={{ color:lightMode?"#334155":"#94a3b8",fontSize:10.5,lineHeight:1.55,margin:"-8px 0 14px" }}>"Cheapest" only counts items we have a price for at 2 or more stores, so stores with fewer prices on file show fewer comparisons. Alliance prices come from Snappy Shopper and aren't receipt-checked yet.</p>
             <div style={{ display:"grid",gap:10 }}>
               {[...STORES].sort((a,b)=>a.name.localeCompare(b.name)).map(store=>{
-                const items=allProducts.filter(p=>p.prices[store.id]);
-                const avg=items.reduce((s,p)=>s+p.prices[store.id],0)/items.length;
-                const wins=items.filter(p=>getBestStoreId(p)===store.id).length;
-                const winPct=Math.round((wins/allProducts.length)*100);
+                // 6 Dec 2026: fair numbers. "Cheapest" only counts items another store also has a price for
+                // (an item priced at one store used to count as a win), and ties count for every store that matches.
+                const items=allProducts.filter(p=>p.prices[store.id]>0);
+                const shared=items.filter(p=>Object.values(p.prices).filter(v=>v>0).length>=2);
+                const wins=shared.filter(p=>p.prices[store.id]<=Math.min(...Object.values(p.prices).filter(v=>v>0))).length;
+                const winPct=shared.length?Math.round((wins/shared.length)*100):0;
                 const sc = store.id==="alliance" ? "#cc0000" : store.color;
                 const r=parseInt(sc.slice(1,3),16), g=parseInt(sc.slice(3,5),16), b=parseInt(sc.slice(5,7),16);
                 return(
@@ -20638,19 +20641,19 @@ export default function JerseyGroceryApp() {
                         <div style={{ fontSize:11,fontWeight:700,color:lightMode?"#334155":"#cbd5e1" }}>📍 {store.note}</div>
                       </div>
                       <div style={{ textAlign:"right" }}>
-                        <div style={{ fontSize:19,fontWeight:700,color:lightMode?`rgb(${Math.max(0,r-80)},${Math.max(0,g-80)},${Math.max(0,b-80)})`:`rgb(${Math.min(255,r+110)},${Math.min(255,g+110)},${Math.min(255,b+110)})`,textShadow:lightMode?"none":`0 0 10px rgba(${r},${g},${b},0.5)` }}>£{avg.toFixed(2)}</div>
-                        <div style={{ fontSize:11,fontWeight:700,color:lightMode?"#334155":"#cbd5e1" }}>avg / item</div>
+                        <div style={{ fontSize:19,fontWeight:700,color:lightMode?`rgb(${Math.max(0,r-80)},${Math.max(0,g-80)},${Math.max(0,b-80)})`:`rgb(${Math.min(255,r+110)},${Math.min(255,g+110)},${Math.min(255,b+110)})`,textShadow:lightMode?"none":`0 0 10px rgba(${r},${g},${b},0.5)` }}>{items.length.toLocaleString("en-GB")}</div>
+                        <div style={{ fontSize:11,fontWeight:700,color:lightMode?"#334155":"#cbd5e1" }}>prices tracked</div>
                       </div>
                     </div>
                     {/* stat badges row */}
                     <div style={{ display:"flex",gap:9,marginTop:11,flexWrap:"wrap" }}>
                       <div style={{ background:`linear-gradient(180deg,rgba(${r},${g},${b},0.15) 0%,rgba(${r},${g},${b},0.08) 100%)`,border:`1px solid rgba(${r},${g},${b},0.25)`,borderRadius:10,padding:"7px 14px",textAlign:"center",boxShadow:"inset 0 1px 0 rgba(255,255,255,.07)" }}>
-                        <div style={{ fontSize:16,fontWeight:700,color:lightMode?`rgb(${Math.max(0,r-80)},${Math.max(0,g-80)},${Math.max(0,b-80)})`:`rgb(${Math.min(255,r+110)},${Math.min(255,g+110)},${Math.min(255,b+110)})`,textShadow:lightMode?"none":`0 0 8px rgba(${r},${g},${b},0.4)` }}>{wins}</div>
-                        <div style={{ fontSize:11,fontWeight:600,color:lightMode?"#334155":"#cbd5e1" }}>cheapest items</div>
+                        <div style={{ fontSize:16,fontWeight:700,color:lightMode?`rgb(${Math.max(0,r-80)},${Math.max(0,g-80)},${Math.max(0,b-80)})`:`rgb(${Math.min(255,r+110)},${Math.min(255,g+110)},${Math.min(255,b+110)})`,textShadow:lightMode?"none":`0 0 8px rgba(${r},${g},${b},0.4)` }}>{shared.length?`${winPct}%`:"–"}</div>
+                        <div style={{ fontSize:11,fontWeight:600,color:lightMode?"#334155":"#cbd5e1" }}>cheapest on shared items</div>
                       </div>
                       <div style={{ background:`linear-gradient(180deg,rgba(${r},${g},${b},0.15) 0%,rgba(${r},${g},${b},0.08) 100%)`,border:`1px solid rgba(${r},${g},${b},0.25)`,borderRadius:10,padding:"7px 14px",textAlign:"center",boxShadow:"inset 0 1px 0 rgba(255,255,255,.07)" }}>
-                        <div style={{ fontSize:16,fontWeight:700,color:lightMode?`rgb(${Math.max(0,r-80)},${Math.max(0,g-80)},${Math.max(0,b-80)})`:`rgb(${Math.min(255,r+110)},${Math.min(255,g+110)},${Math.min(255,b+110)})`,textShadow:lightMode?"none":`0 0 8px rgba(${r},${g},${b},0.4)` }}>{winPct}%</div>
-                        <div style={{ fontSize:11,fontWeight:600,color:lightMode?"#334155":"#cbd5e1" }}>of range</div>
+                        <div style={{ fontSize:16,fontWeight:700,color:lightMode?`rgb(${Math.max(0,r-80)},${Math.max(0,g-80)},${Math.max(0,b-80)})`:`rgb(${Math.min(255,r+110)},${Math.min(255,g+110)},${Math.min(255,b+110)})`,textShadow:lightMode?"none":`0 0 8px rgba(${r},${g},${b},0.4)` }}>{shared.length.toLocaleString("en-GB")}</div>
+                        <div style={{ fontSize:11,fontWeight:600,color:lightMode?"#334155":"#cbd5e1" }}>items also priced elsewhere</div>
                       </div>
                       {/* description — inline on desktop, full width below on mobile */}
                       <div style={{ background:lightMode?"rgba(0,0,0,.04)":"rgba(255,255,255,.03)",border:lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.1)",borderRadius:10,padding:"7px 12px",flex:1,minWidth:"100%",fontSize:11,fontWeight:700,color:lightMode?"#1e293b":"#e2e8f0",lineHeight:1.6 }}>
