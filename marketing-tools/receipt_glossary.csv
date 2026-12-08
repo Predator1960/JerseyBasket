@@ -203,8 +203,8 @@ Co-op,Fnta Or Z 8X330ml,12838,
 Co-op,Coca-cola zero sugar,15962,size not confirmed
 Co-op,Mcvities Club Orange,15963,single bar assumed
 Co-op,Vienna Lg Ham Roll,15964,size not confirmed
-Co-op,Cadbury Fruit & Nut,15965,size not confirmed
-Co-op,Cdm Daim #,15966,size not confirmed
+Co-op,Cadbury Fruit & Nut,4562,110g at 2.50
+Co-op,Cdm Daim #,4560,120g at 2.50
 Co-op,Mcvitie Jaffa Twin,15967,size not confirmed
 Co-op,Cp C Muffins 4Pk,15968,flavour not confirmed
 Co-op,Cp Gammon Joint,15969,size not confirmed
@@ -493,7 +493,7 @@ Co-op,Weetabix Biscuits,4433,
 Co-op,Lts Bscff Smth Bsct,3911,special offer 3.15 vs regular 3.90
 Co-op,Sure Ap Act Dry,18247,
 Co-op,Tger Tger Cocont Mlk,18248,
-Co-op,Robinsons Dc O&P,18249,
+Co-op,Robinsons Dc O&P,15857,corrected from 18249 (1.25 = 1L)
 Co-op,Cp Brtsh 20% Mnce,18255,
 Co-op,Cdm Daim #,4560,corrected from 15966 (2.50 = 120g bar)
 Co-op,Ready Brek,4409,members 1.58
@@ -1767,3 +1767,39 @@ M&S,PINK LADY BAG,19010,
 M&S,WHOLE CUCUMBE,19011,
 M&S,GRK STLE YOG,19012,
 M&S,ORANGE LOOSE,19013,
+Co-op,LCZADE 0 PNK LMNDE,9656,
+Co-op,PERSIL BIO LIQUID,19015,
+Co-op,PEPERAMI ORIGINAL,19016,
+Co-op,CP FRSH CRM CHOC ECLR,19017,
+Co-op,MCV MINI CHEDS XMAS,19018,
+Co-op,CP MILLNRE MIN BITE,19019,
+Co-op,SCHWZ RECIPE MIX,19020,
+Co-op,OXO CHKN CUBES,19021,
+Co-op,CIF OCEAN FLR CLNR,5192,
+Co-op,ULTMT QLTS 4 620SHTS,5401,
+Co-op,MAMMOTH REFUSE SAC,561,
+Co-op,HULA HOOPS FAMILY,901,
+Co-op,CADBURY TWIRL BITES,4509,
+Co-op,MCVT MLK CHC DIGESTV,4223,
+Co-op,MCV DRK CHOC DGSTV,4251,
+Co-op,CP ALL PURPSE CLOTHS,10670,
+Co-op,POMBEAR ORIGINAL,4637,
+Co-op,WOTSITS GIANTS SPICY,926,
+Co-op,CAD INSTNT SACHET,10260,
+Co-op,CP DICED CSSRLE STK,3605,
+Co-op,GVSCON DOUBLE ACTION,8562,
+Co-op,SKITTLES FLAVOUR,4495,
+Co-op,CP BAGUETTES,3685,
+Co-op,MARS DUO 69G,4588,
+Co-op,KITKAT CHNK PEANUT B,915,
+Co-op,RCHMND S/LESS SAUS,3018,
+Co-op,CP IR EASY PEELERS,2812,
+Co-op,CP SPGTTI CRBNRA,3542,
+Co-op,CP HT CHRNCH MNI FLT,3433,
+Co-op,CP PASSATA,5084,
+Co-op,CP BEEF MEDALLIONS,3611,
+Co-op,CP TOMATO PUREE,5137,
+Co-op,CP BRIT MILD CHDR GR,7667,
+Co-op,MNSTR ENGRY ULT ROSA,12706,
+Co-op,NOMADIC CHC/OATS YOG,14430,
+Co-op,KLY RSPH CHCKE I/CRM,18500,
