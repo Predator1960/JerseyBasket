@@ -19791,7 +19791,7 @@ export default function JerseyGroceryApp() {
     </div>
   );
 
-  if (easyMode && !mealImport) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} onExit={()=>setEasy(false)} />;
+  if (easyMode && !mealImport) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} collected={collectedItems} setCollected={setCollectedItems} onExit={()=>setEasy(false)} />;
 
   // "Easy view" bar shown at the top of the Shop page and above Your Basket
   const easyBar = (margin) => (
@@ -22006,7 +22006,7 @@ function SendListPanel({ basket, products, easy = false, lightMode = false }) {
   );
 }
 
-function EasyView({ products, basket, setBasket, onExit }) {
+function EasyView({ products, basket, setBasket, collected=new Set(), setCollected=()=>{}, onExit }) {
   const [tab, setTab]       = useState("find");     // find | list
   const [query, setQuery]   = useState("");
   const [shown, setShown]   = useState(12);
@@ -22056,6 +22056,15 @@ function EasyView({ products, basket, setBasket, onExit }) {
     return [...m.values()].sort((a,b)=>a.p.name.localeCompare(b.p.name));
   }, [basket, byId]);
   const listCount = listItems.reduce((s,i)=>s+i.qty,0);
+  // Ticks share the normal view's "collected" set (keyed by basket key), so an item ticked
+  // here shows ticked there too. Ticking keeps the item on the list for next time.
+  const isTicked = (i) => i.keys.length>0 && i.keys.every(k=>collected.has(k));
+  const toggleTick = (i) => setCollected(prev=>{
+    const n = new Set(prev);
+    if (i.keys.every(k=>n.has(k))) i.keys.forEach(k=>n.delete(k)); else i.keys.forEach(k=>n.add(k));
+    return n;
+  });
+  const tickedCount = listItems.filter(isTicked).length;
   const qtyOf = (pid) => listItems.find(i=>i.p.id===pid)?.qty || 0;
 
   const add = (p) => {
@@ -22093,15 +22102,21 @@ function EasyView({ products, basket, setBasket, onExit }) {
     );
   };
 
-  const PriceCard = ({ p, inList }) => {
+  const PriceCard = ({ p, inList, item }) => {
+    const ticked = item ? isTicked(item) : false;
     const ps = easyPrices(p);
     const best = ps[0];
     const tied = ps.filter(x=>Math.abs(x.price-best.price)<0.005).map(x=>easyStore(x.id));
     const others = ps.filter(x=>Math.abs(x.price-best.price)>=0.005);
     const tiedText = tied.length>1 ? tied.slice(0,-1).join(", ") + " and " + tied[tied.length-1] : tied[0];
     return (
-      <div style={{ border:`2px solid ${EASY_C.line}`, borderRadius:16, padding:16, marginBottom:14, background:"#fff" }}>
-        <div style={{ fontSize:21, fontWeight:700, color:EASY_C.ink, lineHeight:1.3, marginBottom:8 }}>{p.name}</div>
+      <div style={{ border:`2px solid ${ticked?EASY_C.green:EASY_C.line}`, borderRadius:16, padding:16, marginBottom:14, background:ticked?EASY_C.greenBg:"#fff" }}>
+        {item && (
+          <button onClick={()=>toggleTick(item)} aria-pressed={ticked} style={easyBtn(ticked?EASY_C.green:"#fff", ticked?"#fff":EASY_C.greenDark, { width:"100%", border:`2px solid ${EASY_C.green}`, fontSize:19, padding:"10px 12px", marginBottom:12 })}>
+            {ticked ? "✓ Got it (tap to untick)" : "☐ Tap when you've got it"}
+          </button>
+        )}
+        <div style={{ fontSize:21, fontWeight:700, color:ticked?EASY_C.soft:EASY_C.ink, lineHeight:1.3, marginBottom:8, textDecoration:ticked?"line-through":"none" }}>{p.name}</div>
         <div style={{ fontSize:22, color:EASY_C.greenDark, background:EASY_C.greenBg, borderRadius:10, padding:"8px 12px", marginBottom:8 }}>
           {ps.length===1 ? "Only at" : "Cheapest at"} <b>{tiedText}</b>: <b>£{best.price.toFixed(2)}</b>{inList && inList>1 ? <span style={{ fontSize:18 }}> each</span> : null}
         </div>
@@ -22203,14 +22218,22 @@ function EasyView({ products, basket, setBasket, onExit }) {
                   )}
                 </div>
                 <SendListPanel basket={basket} products={products} easy />
-                {listItems.map(i=><PriceCard key={i.p.id} p={i.p} inList={i.qty} />)}
+                <div style={{ fontSize:17, color:EASY_C.soft, marginBottom:10, lineHeight:1.5 }}>
+                  Tick things off as you shop. Ticked items stay on your list for next time. To take something off, press − until it goes.
+                </div>
+                <div style={{ display:"flex", gap:10, marginBottom:14 }}>
+                  <button onClick={()=>setCollected(new Set(listItems.flatMap(i=>i.keys)))} style={easyBtn(EASY_C.green,"#fff",{ flex:1, fontSize:18, padding:"10px 8px" })}>✓ Tick all</button>
+                  <button onClick={()=>setCollected(new Set())} disabled={!tickedCount} style={easyBtn("#fff",EASY_C.greenDark,{ flex:1, fontSize:18, padding:"10px 8px", border:`2px solid ${EASY_C.green}`, opacity:tickedCount?1:.5 })}>Untick all</button>
+                </div>
+                {tickedCount>0 && <div style={{ fontSize:18, fontWeight:700, color:EASY_C.greenDark, marginBottom:10 }}>Got {tickedCount} of {listItems.length}</div>}
+                {listItems.map(i=><PriceCard key={i.p.id} p={i.p} inList={i.qty} item={i} />)}
                 {!confirmClear ? (
                   <button onClick={()=>setConfirmClear(true)} style={easyBtn("#fff",EASY_C.red,{ width:"100%", border:`2px solid ${EASY_C.red}`, fontSize:18 })}>Clear my list</button>
                 ) : (
                   <div style={{ border:`2px solid ${EASY_C.red}`, borderRadius:14, padding:14 }}>
                     <div style={{ fontSize:19, marginBottom:12 }}>Remove everything from your list?</div>
                     <div style={{ display:"flex", gap:10 }}>
-                      <button onClick={()=>{ setBasket({}); setConfirmClear(false); }} style={easyBtn(EASY_C.red,"#fff",{ flex:1 })}>Yes, clear it</button>
+                      <button onClick={()=>{ setBasket({}); setCollected(new Set()); setConfirmClear(false); }} style={easyBtn(EASY_C.red,"#fff",{ flex:1 })}>Yes, clear it</button>
                       <button onClick={()=>setConfirmClear(false)} style={easyBtn("#e5e7eb",EASY_C.ink,{ flex:1 })}>No, keep it</button>
                     </div>
                   </div>
