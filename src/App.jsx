@@ -22013,6 +22013,15 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
   const [confirmClear, setConfirmClear] = useState(false);
   useEffect(()=>{ setShown(12); }, [query]);
   useEffect(()=>{ try { window.gtag && window.gtag("event","easy_view_open"); } catch {} }, []);
+  // index.html gives html/body/#root overflow-x:hidden, which turns them into scroll boxes and
+  // stops position:sticky working. "clip" hides sideways overflow the same way without that, so
+  // switch to it while Easy view is open (keeps the Tick all bar pinned) and put it back after.
+  useEffect(()=>{
+    const els = [document.documentElement, document.body, document.getElementById("root")].filter(Boolean);
+    if (!(window.CSS && CSS.supports && CSS.supports("overflow-x","clip"))) return;
+    els.forEach(e=>{ e.style.overflowX = "clip"; });
+    return ()=>els.forEach(e=>{ e.style.overflowX = ""; });
+  }, []);
 
   const byId = useMemo(()=>new Map(products.map(p=>[p.id,p])), [products]);
 
@@ -22125,7 +22134,7 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
             Dearer at: {others.slice(0,3).map(x=>`${easyStore(x.id)} £${x.price.toFixed(2)}`).join(" · ")}
           </div>
         )}
-        <Qty p={p} />
+        {Qty({ p })}
       </div>
     );
   };
@@ -22186,7 +22195,7 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
             {query && results.length>0 && (
               <>
                 <div style={{ fontSize:17, color:EASY_C.soft, marginBottom:12 }}>{results.length===1 ? "1 item found" : `${results.length} items found`}</div>
-                {results.slice(0,shown).map(p=><PriceCard key={p.id} p={p} />)}
+                {results.slice(0,shown).map(p=><React.Fragment key={p.id}>{PriceCard({ p })}</React.Fragment>)}
                 {results.length>shown && (
                   <button onClick={()=>setShown(s=>s+12)} style={easyBtn("#fff",EASY_C.blue,{ width:"100%", border:`2px solid ${EASY_C.blue}` })}>Show more</button>
                 )}
@@ -22221,12 +22230,15 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
                 <div style={{ fontSize:17, color:EASY_C.soft, marginBottom:10, lineHeight:1.5 }}>
                   Tick things off as you shop. Ticked items stay on your list for next time. To take something off, press − until it goes.
                 </div>
-                <div style={{ display:"flex", gap:10, marginBottom:14 }}>
+                {/* Sticky: cards slide up under this bar as you scroll, so Tick all / Untick all stay in reach */}
+                <div style={{ position:"sticky", top:"env(safe-area-inset-top, 0px)", zIndex:20, background:"#fff", margin:"0 -16px 14px", padding:"10px 16px", borderBottom:`2px solid ${EASY_C.line}`, boxShadow:"0 6px 10px -6px rgba(0,0,0,.18)" }}>
+                <div style={{ display:"flex", gap:10 }}>
                   <button onClick={()=>setCollected(new Set(listItems.flatMap(i=>i.keys)))} style={easyBtn(EASY_C.green,"#fff",{ flex:1, fontSize:18, padding:"10px 8px" })}>✓ Tick all</button>
                   <button onClick={()=>setCollected(new Set())} disabled={!tickedCount} style={easyBtn("#fff",EASY_C.greenDark,{ flex:1, fontSize:18, padding:"10px 8px", border:`2px solid ${EASY_C.green}`, opacity:tickedCount?1:.5 })}>Untick all</button>
                 </div>
-                {tickedCount>0 && <div style={{ fontSize:18, fontWeight:700, color:EASY_C.greenDark, marginBottom:10 }}>Got {tickedCount} of {listItems.length}</div>}
-                {listItems.map(i=><PriceCard key={i.p.id} p={i.p} inList={i.qty} item={i} />)}
+                <div style={{ fontSize:18, fontWeight:700, color:EASY_C.greenDark, marginTop:8, textAlign:"center" }}>{tickedCount ? `Got ${tickedCount} of ${listItems.length}` : `${listItems.length} to get`}</div>
+                </div>
+                {listItems.map(i=><React.Fragment key={i.p.id}>{PriceCard({ p:i.p, inList:i.qty, item:i })}</React.Fragment>)}
                 {!confirmClear ? (
                   <button onClick={()=>setConfirmClear(true)} style={easyBtn("#fff",EASY_C.red,{ width:"100%", border:`2px solid ${EASY_C.red}`, fontSize:18 })}>Clear my list</button>
                 ) : (
