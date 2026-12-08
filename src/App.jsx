@@ -20914,7 +20914,7 @@ export default function JerseyGroceryApp() {
       )}
 
       {/* ── WELCOME SCREEN — first visit only ── */}
-      {showWelcome && <WelcomeModal onDismiss={dismissWelcome} onEasy={()=>setEasy(true)} onLight={()=>{ if (!lightMode) toggleLight(); dismissWelcome(); }} lightMode={lightMode} />}
+      {showWelcome && <WelcomeModal onDismiss={dismissWelcome} onEasy={()=>setEasy(true)} onLight={()=>{ if (!lightMode) toggleLight(); }} lightMode={lightMode} />}
 
       {/* ── PWA REFRESH NOTICE — one-time, standalone-only ── */}
       {showPwaRefreshNotice && <PwaRefreshNotice onClose={dismissPwaRefreshNotice} lightMode={lightMode} />}
@@ -22586,7 +22586,7 @@ function WelcomeModal({ onDismiss, onEasy, onLight, lightMode=false }) {
                   {(()=>{
                     // Offer the fix that matches what they just told us
                     const wantsEasy = onEasy && (["😐 Takes getting used to","😕 Find it tricky"].includes(surveyAnswers.q1) || surveyAnswers.q3==="📱 Easier to use");
-                    const wantsLight = onLight && !lightMode && surveyAnswers.q2==="☀️ Prefer something lighter";
+                    const wantsLight = onLight && surveyAnswers.q2==="☀️ Prefer something lighter";
                     if (!wantsEasy && !wantsLight) return null;
                     const btn = { WebkitAppearance:"none",appearance:"none",display:"block",width:"100%",padding:"12px 14px",borderRadius:12,border:"none",background:"#ffffff",cursor:"pointer",fontSize:15,fontWeight:700,textAlign:"center" };
                     return (
@@ -22597,7 +22597,8 @@ function WelcomeModal({ onDismiss, onEasy, onLight, lightMode=false }) {
                         </div>)}
                         {wantsLight && (<div>
                           <div style={{ fontSize:12.5,color:"rgba(255,255,255,.85)",marginBottom:6 }}>You'd prefer something lighter. JerseyBasket has a <strong>light mode</strong>. To go back to dark green any time, tap the 🌙 button at the top.</div>
-                          <button onClick={onLight} style={{ ...btn,color:"#a16207" }}>☀️ Switch to light mode</button>
+                          {lightMode ? <div style={{ ...btn,cursor:"default",background:"rgba(255,255,255,.15)",color:"#fff" }}>✅ Light mode is on</div>
+                            : <button onClick={onLight} style={{ ...btn,color:"#a16207" }}>☀️ Switch to light mode</button>}
                         </div>)}
                       </div>
                     );
