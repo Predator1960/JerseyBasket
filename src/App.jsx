@@ -20907,7 +20907,7 @@ export default function JerseyGroceryApp() {
       )}
 
       {/* ── WELCOME SCREEN — first visit only ── */}
-      {showWelcome && <WelcomeModal onDismiss={dismissWelcome} onEasy={()=>setEasy(true)} lightMode={lightMode} />}
+      {showWelcome && <WelcomeModal onDismiss={dismissWelcome} onEasy={()=>setEasy(true)} onLight={()=>{ if (!lightMode) toggleLight(); dismissWelcome(); }} lightMode={lightMode} />}
 
       {/* ── PWA REFRESH NOTICE — one-time, standalone-only ── */}
       {showPwaRefreshNotice && <PwaRefreshNotice onClose={dismissPwaRefreshNotice} lightMode={lightMode} />}
@@ -22394,7 +22394,7 @@ function InstallSteps({ accent = "#22c55e", compact = false }) {
 /* ═══════════════════════════════════════════════════════════════════════════
    WELCOME SCREEN — shown once to first-time visitors
 ═══════════════════════════════════════════════════════════════════════════ */
-function WelcomeModal({ onDismiss, onEasy, lightMode=false }) {
+function WelcomeModal({ onDismiss, onEasy, onLight, lightMode=false }) {
   const [step, setStep] = useState(0);
   const [surveyAnswers, setSurveyAnswers] = useState({ q1: "", q2: "", q3: "", q4: "", q5: "" });
   const [surveySubmitted, setSurveySubmitted] = useState(false);
@@ -22576,6 +22576,25 @@ function WelcomeModal({ onDismiss, onEasy, lightMode=false }) {
                   <div style={{ fontSize:48,marginBottom:12 }}>🙏</div>
                   <div style={{ fontSize:18,fontWeight:700,color:"#fff",marginBottom:8 }}>Survey Completed!</div>
                   <div style={{ fontSize:13,color:"rgba(255,255,255,.7)",lineHeight:1.7,marginBottom:24 }}>Your feedback helps us make JerseyBasket better for everyone in Jersey. 🇯🇪</div>
+                  {(()=>{
+                    // Offer the fix that matches what they just told us
+                    const wantsEasy = onEasy && (["😐 Takes getting used to","😕 Find it tricky"].includes(surveyAnswers.q1) || surveyAnswers.q3==="📱 Easier to use");
+                    const wantsLight = onLight && !lightMode && surveyAnswers.q2==="☀️ Prefer something lighter";
+                    if (!wantsEasy && !wantsLight) return null;
+                    const btn = { WebkitAppearance:"none",appearance:"none",display:"block",width:"100%",padding:"12px 14px",borderRadius:12,border:"none",background:"#ffffff",cursor:"pointer",fontSize:15,fontWeight:700,textAlign:"center" };
+                    return (
+                      <div style={{ display:"flex",flexDirection:"column",gap:10,marginBottom:22,textAlign:"left" }}>
+                        {wantsEasy && (<div>
+                          <div style={{ fontSize:12.5,color:"rgba(255,255,255,.85)",marginBottom:6 }}>You said it could be easier. Try <strong>Easy view</strong>: bigger text and a simpler screen.</div>
+                          <button onClick={onEasy} style={{ ...btn,color:"#1d4ed8" }}>👓 Try Easy view</button>
+                        </div>)}
+                        {wantsLight && (<div>
+                          <div style={{ fontSize:12.5,color:"rgba(255,255,255,.85)",marginBottom:6 }}>You'd prefer something lighter. JerseyBasket has a <strong>light mode</strong>. To go back to dark green any time, tap the 🌙 button at the top.</div>
+                          <button onClick={onLight} style={{ ...btn,color:"#a16207" }}>☀️ Switch to light mode</button>
+                        </div>)}
+                      </div>
+                    );
+                  })()}
                   <button onClick={()=>{setStep(0);setSurveySubmitted(false);}} style={{ padding:"12px 32px",borderRadius:12,border:"none",background:"linear-gradient(135deg,#22c55e,#16a34a)",color:"#fff",fontSize:14,fontWeight:700,cursor:"pointer" }}>
                     Back to JerseyBasket 🛒
                   </button>
