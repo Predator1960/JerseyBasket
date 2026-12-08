@@ -21629,26 +21629,26 @@ function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, li
               <button onClick={()=>setAsk(null)} style={{ padding:"8px 6px", background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11.5 }}>Cancel</button>
             </div>
             <div style={{ fontSize:10.5, color:askState==="error"?"#ef4444":sub, marginTop:5 }}>{askState==="error" ? "Sorry, that didn't send. Please try again, or email hello@jerseybasket.je" : "When 5 people ask for the same meal, we add it for everyone. No name or email needed."}</div>
-            {tally && tally.filter(t=>t.count<MEAL_ASK_GOAL).length>0 && (
-              <div style={{ marginTop:9 }}>
-                <div style={{ fontSize:10.5, fontWeight:700, color:sub, marginBottom:4 }}>Others are asking for:</div>
-                {tally.filter(t=>t.count<MEAL_ASK_GOAL).slice(0,5).map(t=>{
-                  const mine = (t.keys||[t.key]).some(k=>myAsks.has(k));
-                  return (
-                    <div key={t.key} style={{ display:"flex", alignItems:"center", gap:8, fontSize:11, color:txt, padding:"3px 0" }}>
-                      <span style={{ flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{t.name}</span>
-                      <span style={{ flexShrink:0, color:sub }}>{t.count} of {MEAL_ASK_GOAL}</span>
-                      {mine ? <span style={{ flexShrink:0, fontSize:10.5, color:lightMode?"#15803d":"#86efac", fontWeight:700 }}>✅ You asked</span>
-                        : <button onClick={()=>sendAsk(null, t.name)} disabled={askState==="sending"} style={{ flexShrink:0, padding:"3px 10px", borderRadius:20, cursor:"pointer", fontSize:10.5, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.5)" }}>🙋 Ask too</button>}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
           </div>
         )}
         {askState==="sent" && (
           <div style={{ fontSize:11.5, color:lightMode?"#15803d":"#86efac", fontWeight:600 }}>✅ Thanks!{lastDish && countLine(lastDish) ? <> {lastDish}: <strong>{countLine(lastDish)}</strong>.</> : ""} When 5 people ask for the same meal, we add it for everyone. <button onClick={()=>{ setAsk(""); setAskState(""); }} style={{ background:"none", border:"none", color:orange, cursor:"pointer", fontSize:11.5, fontWeight:700, padding:0 }}>Ask for another</button></div>
+        )}
+        {tally && tally.filter(t=>t.count<MEAL_ASK_GOAL).length>0 && (
+          <div style={{ marginTop:9, padding:"8px 11px", borderRadius:11, background:lightMode?"rgba(251,146,60,.06)":"rgba(251,146,60,.07)", border:"1px solid rgba(251,146,60,.3)" }}>
+            <div style={{ fontSize:10.5, fontWeight:700, color:sub, marginBottom:4 }}>Others are asking for (5 asks adds it for everyone):</div>
+            {tally.filter(t=>t.count<MEAL_ASK_GOAL).slice(0,5).map(t=>{
+              const mine = (t.keys||[t.key]).some(k=>myAsks.has(k));
+              return (
+                <div key={t.key} style={{ display:"flex", alignItems:"center", gap:8, fontSize:11, color:txt, padding:"3px 0" }}>
+                  <span style={{ flex:1, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{t.name}</span>
+                  <span style={{ flexShrink:0, color:sub }}>{t.count} of {MEAL_ASK_GOAL}</span>
+                  {mine ? <span style={{ flexShrink:0, fontSize:10.5, color:lightMode?"#15803d":"#86efac", fontWeight:700 }}>✅ You asked</span>
+                    : <button onClick={()=>sendAsk(null, t.name)} disabled={askState==="sending"} style={{ flexShrink:0, padding:"3px 10px", borderRadius:20, cursor:"pointer", fontSize:10.5, fontWeight:700, color:orange, background:"none", border:"1px solid rgba(251,146,60,.5)" }}>🙋 Ask too</button>}
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
       {meals.length===0 ? (
