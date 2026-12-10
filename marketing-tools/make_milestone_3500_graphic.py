@@ -38,7 +38,7 @@ g.card3d((70, 712, 1010, 1002), (46, 164, 124), (10, 70, 54), r=34, lift=1.4)
 d.text((170, 857), "\U0001F6D2", font=emoji(96), embedded_color=True, anchor="mm")
 d.text((620, 812), PRODUCTS, font=font("georgiab.ttf", 130), fill=(255, 214, 80), anchor="mm")
 d.text((620, 908), "PRODUCTS TO COMPARE", font=font("segoeuib.ttf", 34), fill="white", anchor="mm")
-d.text((620, 954), "prices from real local receipts", font=font("segoeui.ttf", 26), fill=(205, 232, 222), anchor="mm")
+d.text((620, 954), "across all 6 Jersey supermarkets", font=font("segoeui.ttf", 26), fill=(205, 232, 222), anchor="mm")
 
 # Store pills
 stores = (("Co-op", (86, 132, 205), (34, 66, 140)), ("Morrisons", (245, 205, 60), (200, 150, 10)),
