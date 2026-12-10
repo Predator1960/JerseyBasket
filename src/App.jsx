@@ -19363,6 +19363,7 @@ export default function JerseyGroceryApp() {
     return n;
   }), []);
   const [expandedSplit, setExpandedSplit]   = useState(null); // 1 | 2 | 3 | null — which Split & Save card is open
+  const [splitPicks, setSplitPicks]         = useState({});   // { [card n]: { [productId]: storeId } } — shops chosen for items a split card can't cover
   const [pinnedStore, setPinnedStore]       = useState(null);
   const [sortBy, setSortBy]                 = useState("essentials");
   const [visibleCount, setVisibleCount]     = useState(60);
@@ -20314,8 +20315,27 @@ export default function JerseyGroceryApp() {
                         { n:2, data:split2, save:save2 },
                         { n:3, data:split3, save:save3 },
                         ...(splitFull ? [{ n:splitFull.n, data:splitFull.data, save:null, full:true }] : []),
-                      ].filter(o=>o.data).map(({ n, data, save, full }) => {
+                      ].filter(o=>o.data).map(({ n, data:raw, save, full }) => {
                         const isOpen = expandedSplit===n;
+                        // Items this card can't cover that the shopper has chosen a shop for: fold them into the split
+                        const picks = splitPicks[n] || {};
+                        const picked = raw.uncovered.filter(it=>picks[it.product.id] && it.product.prices[picks[it.product.id]]>0);
+                        const data = picked.length===0 ? raw : (()=>{
+                          const groups = raw.byStore.map(b=>({ ...b, items:[...b.items] }));
+                          let extra = 0;
+                          picked.forEach(it=>{
+                            const sid = picks[it.product.id], price = it.product.prices[sid];
+                            let g = groups.find(b=>b.store.id===sid);
+                            if (!g) { g = { store:STORES.find(x=>x.id===sid), items:[], subtotal:0, added:true }; groups.push(g); }
+                            g.items.push({ ...it, price, picked:true }); g.subtotal += price*it.qty; extra += price*it.qty;
+                          });
+                          return { total:raw.total+extra, uncovered:raw.uncovered.filter(it=>!picked.includes(it)), byStore:groups };
+                        })();
+                        const pickShop = (it, sid) => {
+                          setSplitPicks(p=>({ ...p, [n]:{ ...(p[n]||{}), [it.product.id]:sid } }));
+                          moveBasketItem(it.key, sid);
+                        };
+                        const unpick = (it) => setSplitPicks(p=>{ const m = { ...(p[n]||{}) }; delete m[it.product.id]; return { ...p, [n]:m }; });
                         const allTotals = [split1,split2,split3].filter(Boolean).map(d=>d.total);
                         const isBest = n>1 && save!=null && save>0.01 && data.total===Math.min(...allTotals);
                         return (
@@ -20354,7 +20374,10 @@ export default function JerseyGroceryApp() {
                                         <div key={it.key} style={{ padding:"3px 0 0 20px" }}>
                                           <div style={{ fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{it.qty>1?`${it.qty}× `:""}{it.product.name}</div>
                                           <div style={{ fontWeight:600,color:lightMode?"#475569":"#cbd5e1",lineHeight:1.5 }}>
-                                            {at.length ? <>🛒 Get it at: {at.map((w,i)=><span key={w.store.id}>{i>0?", ":""}{w.store.emoji} {w.store.short} £{w.price.toFixed(2)}{w.hidden?" (hidden store)":""}</span>)}</> : "No checked price at any store yet"}
+                                            {at.length ? <>🛒 Get it at (tap a shop to add it): <span style={{ display:"inline-flex",flexWrap:"wrap",gap:4,verticalAlign:"middle" }}>{at.map(w=>(
+                                              <button key={w.store.id} onClick={()=>pickShop(it, w.store.id)} style={{ background:lightMode?"#fff":"rgba(255,255,255,.08)",border:`1px solid ${w.store.color||"#64748b"}`,borderRadius:7,padding:"1px 7px",fontSize:9.5,fontWeight:700,color:lightMode?"#0f172a":"#f0f4f8",cursor:"pointer" }}>
+                                                {w.store.emoji} {w.store.short} £{w.price.toFixed(2)}{w.hidden?" (hidden store)":""}
+                                              </button>))}</span></> : "No checked price at any store yet"}
                                           </div>
                                         </div>
                                       );
@@ -20363,10 +20386,10 @@ export default function JerseyGroceryApp() {
                                 )}
                                 {data.byStore.map(b=>(
                                   <div key={b.store.id} style={{ marginTop:9 }}>
-                                    <div style={{ fontSize:11,fontWeight:700,color:lightMode?"#334155":"#cbd5e1",marginBottom:4 }}>{b.store.emoji} {b.store.name} — £{b.subtotal.toFixed(2)}</div>
+                                    <div style={{ fontSize:11,fontWeight:700,color:lightMode?"#334155":"#cbd5e1",marginBottom:4 }}>{b.store.emoji} {b.store.name} — £{b.subtotal.toFixed(2)}{b.added && <span style={{ fontSize:9,color:"#22c55e",marginLeft:6 }}>added by you</span>}</div>
                                     {b.items.map(it=>(
                                       <div key={it.key} style={{ display:"flex",justifyContent:"space-between",gap:8,fontSize:10.5,color:lightMode?"#475569":"#94a3b8",padding:"2px 0 2px 20px" }}>
-                                        <span style={{ overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{it.qty>1?`${it.qty}× `:""}{it.product.name}</span>
+                                        <span style={{ overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{it.qty>1?`${it.qty}× `:""}{it.product.name}{it.picked && <button onClick={()=>unpick(it)} title="Put back on the not-available list" style={{ marginLeft:6,background:"none",border:"none",color:"#f87171",cursor:"pointer",fontSize:10,fontWeight:700,padding:0 }}>✕ undo</button>}</span>
                                         <span style={{ flexShrink:0 }}>£{(it.price*it.qty).toFixed(2)}</span>
                                       </div>
                                     ))}
