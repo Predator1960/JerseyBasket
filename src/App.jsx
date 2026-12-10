@@ -19664,6 +19664,13 @@ export default function JerseyGroceryApp() {
   const addToBasket    = useCallback((pid,sid)=>setBasket(p=>{const k=`${pid}-${sid}`;return{...p,[k]:(p[k]||0)+1};}), []);
   const removeFromBasket   = useCallback(key=>setBasket(p=>{const n={...p};n[key]>1?n[key]--:delete n[key];return n;}), []);
   const deleteFromBasket   = useCallback(key=>setBasket(p=>{const n={...p};delete n[key];return n;}), []);
+  // Move a basket line to another shop (keeps the quantity and the tick).
+  const moveBasketItem     = useCallback((key,newSid)=>{
+    const nk = `${key.split("-")[0]}-${newSid}`;
+    if (nk===key) return;
+    setBasket(p=>{ if(!p[key]) return p; const n={...p}; n[nk]=(n[nk]||0)+n[key]; delete n[key]; return n; });
+    setCollectedItems(c=>{ if(!c.has(key)) return c; const n=new Set(c); n.delete(key); n.add(nk); return n; });
+  }, []);
 
   const basketItems = useMemo(()=>Object.entries(basket).map(([key,qty])=>{
     const[pId,sId]=key.split("-");
@@ -20416,6 +20423,8 @@ export default function JerseyGroceryApp() {
                         onDelete={()=>{ deleteFromBasket(item.key); setCollectedItems(c=>{ if(!c.has(item.key)) return c; const n=new Set(c); n.delete(item.key); return n; }); }}
                         ticked={collectedItems.has(item.key)}
                         onToggleTicked={()=>toggleCollected(item.key)}
+                        shopOptions={STORES.filter(s=>s.id!==item.store?.id && !disabledStores.has(s.id) && item.product.prices[s.id]>0).map(s=>({ store:s, price:item.product.prices[s.id] })).sort((a,b)=>a.price-b.price)}
+                        onChangeStore={sid=>moveBasketItem(item.key,sid)}
                         lightMode={lightMode}
                       />
                     );
@@ -22108,7 +22117,7 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
       const [pId] = key.split("-");
       const p = byId.get(parseInt(pId));
       if (!p) return;
-      const e = m.get(p.id) || { p, qty:0, keys:[] };
+      const e = m.get(p.id) || { p, qty:0, keys:[], sid:key.split("-")[1] };
       e.qty += qty; e.keys.push(key);
       m.set(p.id, e);
     });
@@ -22129,8 +22138,20 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
   const add = (p) => {
     const best = easyPrices(p)[0];
     if (!best) return;
-    const k = `${p.id}-${best.id}`;
-    setBasket(b=>({ ...b, [k]:(b[k]||0)+1 }));
+    setBasket(b=>{
+      // keep adding at the shop already chosen for this item, if there is one
+      const k = Object.keys(b).find(key=>key.split("-")[0]===String(p.id)) || `${p.id}-${best.id}`;
+      return { ...b, [k]:(b[k]||0)+1 };
+    });
+  };
+  // Change which shop an item on the list comes from (keeps the quantity and the tick)
+  const [pickFor, setPickFor] = useState(null);
+  const moveTo = (i, sid) => {
+    const nk = `${i.p.id}-${sid}`;
+    const wasTicked = i.keys.every(k=>collected.has(k));
+    setBasket(b=>{ const n = { ...b }; let q = 0; i.keys.forEach(k=>{ q += n[k]||0; delete n[k]; }); n[nk] = q; return n; });
+    setCollected(prev=>{ const n = new Set(prev); i.keys.forEach(k=>n.delete(k)); if (wasTicked) n.add(nk); return n; });
+    setPickFor(null);
   };
   const remove = (p) => setBasket(b=>{
     const k = Object.keys(b).find(key=>key.split("-")[0]===String(p.id));
@@ -22165,6 +22186,13 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
     const ticked = item ? isTicked(item) : false;
     const ps = easyPrices(p);
     const best = ps[0];
+    if (!best) return (
+      <div style={{ border:`2px solid ${EASY_C.line}`, borderRadius:16, padding:16, marginBottom:14, background:"#fff" }}>
+        <div style={{ fontSize:21, fontWeight:700, color:EASY_C.ink, lineHeight:1.3, marginBottom:8 }}>{p.name}</div>
+        <div style={{ fontSize:18, color:EASY_C.soft, marginBottom:12 }}>No checked price at any shop yet.</div>
+        {item && <button onClick={()=>remove(p)} style={easyBtn("#e5e7eb",EASY_C.ink,{ width:"100%", fontSize:18 })}>− Take one off my list ({item.qty})</button>}
+      </div>
+    );
     const tied = ps.filter(x=>Math.abs(x.price-best.price)<0.005).map(x=>easyStore(x.id));
     const others = ps.filter(x=>Math.abs(x.price-best.price)>=0.005);
     const tiedText = tied.length>1 ? tied.slice(0,-1).join(", ") + " and " + tied[tied.length-1] : tied[0];
@@ -22182,6 +22210,28 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
         {others.length>0 && (
           <div style={{ fontSize:17, color:EASY_C.soft, marginBottom:12, lineHeight:1.5 }}>
             Dearer at: {others.slice(0,3).map(x=>`${easyStore(x.id)} £${x.price.toFixed(2)}`).join(" · ")}
+          </div>
+        )}
+        {item && item.sid && p.prices[item.sid]>0 && (
+          <div style={{ fontSize:19, color:EASY_C.ink, marginBottom:12, lineHeight:1.5 }}>
+            🛒 Getting it at <b>{easyStore(item.sid)}</b>: <b>£{p.prices[item.sid].toFixed(2)}</b>
+            {ps.length>1 && (
+              <button onClick={()=>setPickFor(pickFor===p.id?null:p.id)} style={easyBtn("#fff",EASY_C.greenDark,{ width:"100%", border:`2px solid ${EASY_C.green}`, fontSize:18, padding:"8px 10px", marginTop:8 })}>
+                {pickFor===p.id ? "Close" : "Change shop"}
+              </button>
+            )}
+            {pickFor===p.id && (
+              <div style={{ display:"flex", flexDirection:"column", gap:8, marginTop:8 }}>
+                {ps.filter(x=>x.id!==item.sid).map(x=>{
+                  const diff = x.price - p.prices[item.sid];
+                  return (
+                    <button key={x.id} onClick={()=>moveTo(item, x.id)} style={easyBtn(EASY_C.greenBg,EASY_C.ink,{ width:"100%", border:`2px solid ${EASY_C.line}`, fontSize:19, padding:"10px 12px", textAlign:"left" })}>
+                      Get it at <b>{easyStore(x.id)}</b>: £{x.price.toFixed(2)} <span style={{ color:diff>0.005?EASY_C.red:EASY_C.greenDark }}>{diff>0.005?`(£${diff.toFixed(2)} dearer)`:diff<-0.005?`(£${(-diff).toFixed(2)} cheaper)`:"(same price)"}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
         {Qty({ p })}
@@ -22288,14 +22338,15 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
                 </div>
                 <div style={{ fontSize:18, fontWeight:700, color:EASY_C.greenDark, marginTop:8, textAlign:"center" }}>{tickedCount ? `Got ${tickedCount} of ${listItems.length}` : `${listItems.length} to get`}</div>
                 </div>
-                {/* Grouped by the shop where each item is cheapest: most items first, a big header per shop */}
+                {/* Grouped by the shop each item is set to (cheapest unless changed): most items first, a big header per shop */}
                 {Object.values(listItems.reduce((g,i)=>{
                   const best = easyPrices(i.p)[0];
-                  const sid = best?.id || "none";
+                  const sid = (i.sid && i.p.prices[i.sid]>0) ? i.sid : (best?.id || "none");
+                  const price = sid==="none" ? 0 : i.p.prices[sid];
                   (g[sid] = g[sid] || { sid, items:[], count:0, total:0 });
-                  g[sid].items.push(i); g[sid].count += i.qty; g[sid].total += (best?.price||0)*i.qty;
+                  g[sid].items.push(i); g[sid].count += i.qty; g[sid].total += price*i.qty;
                   return g;
-                },{})).sort((a,b)=>b.count-a.count||b.total-a.total).map(grp=>(
+                },{})).sort((a,b)=>(a.sid==="none")-(b.sid==="none")||b.count-a.count||b.total-a.total).map(grp=>(
                   <React.Fragment key={grp.sid}>
                     <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, background:EASY_C.greenDark, color:"#fff", borderRadius:12, padding:"10px 14px", margin:"6px 0 12px" }}>
                       <span style={{ fontSize:22, fontWeight:700 }}>{grp.sid==="none" ? "No price yet" : `${STORES.find(s=>s.id===grp.sid)?.emoji||""} ${easyStore(grp.sid)}`}</span>
@@ -24545,8 +24596,9 @@ function AdBanner({ onEnquiry, externalPause }) {
    BASKET ITEM — ✕ button removes it, tick off. (Swipe-to-delete was dropped on 4 Dec 2026:
    the ✕ does the job, and the swipe rows stopped a long basket from scrolling on phones.)
 ═══════════════════════════════════════════════════════════════════════════ */
-function BasketItem({ item, overPay, onRemove, onAdd, onDelete, ticked=false, onToggleTicked, lightMode=false }) {
+function BasketItem({ item, overPay, onRemove, onAdd, onDelete, ticked=false, onToggleTicked, shopOptions=[], onChangeStore, lightMode=false }) {
   const [deleted, setDeleted] = useState(false);
+  const [picking, setPicking] = useState(false);
   return (
     <div style={{ position:"relative", borderRadius:12 }}>
       {/* Main item row */}
@@ -24588,7 +24640,22 @@ function BasketItem({ item, overPay, onRemove, onAdd, onDelete, ticked=false, on
             <div style={{ fontSize:9.5, color:"#475569" }}>
               {item.store?.emoji} {item.store?.name} · £{item.price.toFixed(2)}
               {overPay>0.01&&<span style={{ color:"#f87171", marginLeft:4 }}>(+£{overPay.toFixed(2)} vs cheapest)</span>}
+              {shopOptions.length>0 && onChangeStore && (
+                <button onClick={()=>setPicking(v=>!v)} style={{ marginLeft:6, background:"none", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", borderRadius:6, padding:"0 6px", fontSize:9.5, fontWeight:700, color:lightMode?"#1d4ed8":"#93c5fd", cursor:"pointer" }}>{picking?"Close":"Change shop ▾"}</button>
+              )}
             </div>
+            {picking && (
+              <div style={{ display:"flex", flexWrap:"wrap", gap:5, marginTop:6 }}>
+                {shopOptions.map(o=>{
+                  const diff = o.price - item.price;
+                  return (
+                    <button key={o.store.id} onClick={()=>{ setPicking(false); onChangeStore(o.store.id); }} style={{ background:lightMode?"#fff":"rgba(255,255,255,.07)", border:`1px solid ${o.store.color}`, borderRadius:8, padding:"3px 8px", fontSize:10, fontWeight:700, color:lightMode?"#0f172a":"#f0f4f8", cursor:"pointer" }}>
+                      {o.store.emoji} {o.store.short} £{o.price.toFixed(2)} <span style={{ color:diff>0.005?"#f87171":diff<-0.005?"#22c55e":"#94a3b8" }}>{diff>0.005?`+£${diff.toFixed(2)}`:diff<-0.005?`−£${(-diff).toFixed(2)}`:"same"}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
