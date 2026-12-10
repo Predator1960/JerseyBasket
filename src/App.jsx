@@ -21242,6 +21242,13 @@ const AD_SLIDES = [
 ═══════════════════════════════════════════════════════════════════════════ */
 const EASY_C = { bg:"#ffffff", ink:"#111827", soft:"#374151", line:"#d1d5db", green:"#15803d", greenDark:"#14532d", greenBg:"#ecfdf5", blue:"#1d4ed8", red:"#b91c1c" };
 const easyBtn = (bg, color, extra={}) => ({ WebkitAppearance:"none", appearance:"none", background:bg, color, border:"none", borderRadius:14, padding:"14px 18px", fontSize:20, fontWeight:700, cursor:"pointer", minHeight:56, fontFamily:"inherit", ...extra });
+// Easy view shows plainer names: drop receipt notes like "(as printed …, size not confirmed)",
+// and spell out COOK frozen meals, which receipts print as "CK … (1)".
+const easyName = (name) => {
+  let n = name.replace(/\s*\((?:as printed|[^)]*not confirmed)[^)]*\)/gi, "").trim();
+  if (/^CK /.test(n)) n = n.replace(/^CK /, "COOK ").replace(/\((\d+)\)$/, (m,d)=>`(serves ${d})`);
+  return n;
+};
 const easyStore = (id) => STORES.find(s=>s.id===id)?.short || id;
 const easyPrices = (p) => STORES.filter(s=>p.prices[s.id]>0).map(s=>({ id:s.id, price:p.prices[s.id] })).sort((a,b)=>a.price-b.price);
 
@@ -22123,14 +22130,24 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
       const head = normalizeSearch(p.name.replace(/\([^)]*\)/g," ")).split(" ").filter(w=>!/\d/.test(w)).pop() || "";
       const last = terms[terms.length-1];
       let score = 0;
-      if (head === last || head === last + "s" || head + "s" === last) score += 6;
+      const headHit = head === last || head === last + "s" || head + "s" === last;
+      if (headHit) score += 6;
       if (n.startsWith(terms[0])) score += 1;
       terms.forEach(t=>{ if (words.includes(" " + t + " ")) score += 3; else if (words.includes(" " + t)) score += 1; });
       if (ESSENTIALS_IDS.has(p.id)) score += 8;
       score -= n.length / 15;
-      out.push({ p, score });
+      out.push({ p, score, tier: (ESSENTIALS_IDS.has(p.id)?2:0) + (headHit?1:0) });
     }
-    return out.sort((a,b)=>b.score-a.score).map(x=>x.p);
+    // Like-for-like: group by aisle (best match's aisle first), cheapest first inside each aisle
+    const groups = new Map();
+    out.sort((a,b)=>b.score-a.score).forEach(x=>{
+      const c = x.p.cat || "Other";
+      if (!groups.has(c)) groups.set(c, []);
+      groups.get(c).push(x);
+    });
+    // inside an aisle: everyday essentials, then real matches ("… Milk"), then loose ones ("Milk Choc …"); cheapest first within each
+    const cheapest = (p) => easyPrices(p)[0]?.price ?? Infinity;
+    return [...groups.values()].flatMap(g=>g.sort((a,b)=>b.tier-a.tier || cheapest(a.p)-cheapest(b.p)).map(x=>x.p));
   }, [query, products]);
 
   // Shopping list, grouped by product (the same product may sit at more than one shop key)
@@ -22211,7 +22228,7 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
     const best = ps[0];
     if (!best) return (
       <div style={{ border:`2px solid ${EASY_C.line}`, borderRadius:16, padding:16, marginBottom:14, background:"#fff" }}>
-        <div style={{ fontSize:21, fontWeight:700, color:EASY_C.ink, lineHeight:1.3, marginBottom:8 }}>{p.name}</div>
+        <div style={{ fontSize:21, fontWeight:700, color:EASY_C.ink, lineHeight:1.3, marginBottom:8 }}>{easyName(p.name)}</div>
         <div style={{ fontSize:18, color:EASY_C.soft, marginBottom:12 }}>No checked price at any shop yet.</div>
         {item && <button onClick={()=>remove(p)} style={easyBtn("#e5e7eb",EASY_C.ink,{ width:"100%", fontSize:18 })}>− Take one off my list ({item.qty})</button>}
       </div>
@@ -22226,7 +22243,7 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
             {ticked ? "✓ Got it (tap to untick)" : "☐ Tap when you've got it"}
           </button>
         )}
-        <div style={{ fontSize:21, fontWeight:700, color:ticked?EASY_C.soft:EASY_C.ink, lineHeight:1.3, marginBottom:8, textDecoration:ticked?"line-through":"none" }}>{p.name}</div>
+        <div style={{ fontSize:21, fontWeight:700, color:ticked?EASY_C.soft:EASY_C.ink, lineHeight:1.3, marginBottom:8, textDecoration:ticked?"line-through":"none" }}>{easyName(p.name)}</div>
         <div style={{ fontSize:22, color:EASY_C.greenDark, background:EASY_C.greenBg, borderRadius:10, padding:"8px 12px", marginBottom:8 }}>
           {ps.length===1 ? "Only at" : "Cheapest at"} <b>{tiedText}</b>: <b>£{best.price.toFixed(2)}</b>{inList && inList>1 ? <span style={{ fontSize:18 }}> each</span> : null}
         </div>
@@ -22318,7 +22335,16 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
             {query && results.length>0 && (
               <>
                 <div style={{ fontSize:17, color:EASY_C.soft, marginBottom:12 }}>{results.length===1 ? "1 item found" : `${results.length} items found`}</div>
-                {results.slice(0,shown).map(p=><React.Fragment key={p.id}>{PriceCard({ p })}</React.Fragment>)}
+                {results.slice(0,shown).map((p,i,arr)=>(
+                  <React.Fragment key={p.id}>
+                    {(i===0 || arr[i-1].cat!==p.cat) && (
+                      <div style={{ fontSize:20, fontWeight:700, color:EASY_C.greenDark, borderBottom:`3px solid ${EASY_C.green}`, padding:"6px 2px", margin:"8px 0 12px" }}>
+                        {p.cat || "Other"} <span style={{ fontSize:16, fontWeight:400, color:EASY_C.soft }}>· cheapest first</span>
+                      </div>
+                    )}
+                    {PriceCard({ p })}
+                  </React.Fragment>
+                ))}
                 {results.length>shown && (
                   <button onClick={()=>setShown(s=>s+12)} style={easyBtn("#fff",EASY_C.blue,{ width:"100%", border:`2px solid ${EASY_C.blue}` })}>Show more</button>
                 )}
