@@ -22288,7 +22288,22 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
                 </div>
                 <div style={{ fontSize:18, fontWeight:700, color:EASY_C.greenDark, marginTop:8, textAlign:"center" }}>{tickedCount ? `Got ${tickedCount} of ${listItems.length}` : `${listItems.length} to get`}</div>
                 </div>
-                {listItems.map(i=><React.Fragment key={i.p.id}>{PriceCard({ p:i.p, inList:i.qty, item:i })}</React.Fragment>)}
+                {/* Grouped by the shop where each item is cheapest: most items first, a big header per shop */}
+                {Object.values(listItems.reduce((g,i)=>{
+                  const best = easyPrices(i.p)[0];
+                  const sid = best?.id || "none";
+                  (g[sid] = g[sid] || { sid, items:[], count:0, total:0 });
+                  g[sid].items.push(i); g[sid].count += i.qty; g[sid].total += (best?.price||0)*i.qty;
+                  return g;
+                },{})).sort((a,b)=>b.count-a.count||b.total-a.total).map(grp=>(
+                  <React.Fragment key={grp.sid}>
+                    <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, background:EASY_C.greenDark, color:"#fff", borderRadius:12, padding:"10px 14px", margin:"6px 0 12px" }}>
+                      <span style={{ fontSize:22, fontWeight:700 }}>{grp.sid==="none" ? "No price yet" : `${STORES.find(s=>s.id===grp.sid)?.emoji||""} ${easyStore(grp.sid)}`}</span>
+                      <span style={{ fontSize:18, fontWeight:700, flexShrink:0 }}>{grp.count} item{grp.count!==1?"s":""} · £{grp.total.toFixed(2)}</span>
+                    </div>
+                    {grp.items.map(i=><React.Fragment key={i.p.id}>{PriceCard({ p:i.p, inList:i.qty, item:i })}</React.Fragment>)}
+                  </React.Fragment>
+                ))}
                 {!confirmClear ? (
                   <button onClick={()=>setConfirmClear(true)} style={easyBtn("#fff",EASY_C.red,{ width:"100%", border:`2px solid ${EASY_C.red}`, fontSize:18 })}>Clear my list</button>
                 ) : (
