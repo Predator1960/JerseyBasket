@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glossy as g
 
-SHOPPERS = "3,400+"
+SHOPPERS = "3,500+"
 out = sys.argv[1] if len(sys.argv) > 1 else "C:/Users/eamon/Downloads/JerseyBasket Easy view.png"
 
 g.init()
