@@ -19726,6 +19726,24 @@ export default function JerseyGroceryApp() {
   const splitBaselineComplete = !!split1 && split1.uncovered.length === 0;
   const save2 = (splitBaselineComplete && split2 && split2.uncovered.length===0) ? split1.total - split2.total : null;
   const save3 = (splitBaselineComplete && split3 && split3.uncovered.length===0) ? split1.total - split3.total : null;
+  // When even the best 3-store split leaves items uncovered, find the fewest
+  // stores (4, 5, 6…) that DO get everything, so the shopper sees a complete
+  // option instead of a dead end.
+  const splitFull = useMemo(()=>{
+    const worst = split3 || split2 || split1;
+    if (!worst || worst.uncovered.length===0) return null;
+    for (let n=(split3?4:split2?3:2); n<=enabledStoreList.length; n++) {
+      const r = bestSplitForN(savingsItems, enabledStoreList, n);
+      if (r && r.uncovered.length < worst.uncovered.length && (r.uncovered.length===0 || n===enabledStoreList.length)) return { n, data:r };
+    }
+    return null;
+  },[savingsItems, enabledStoreList, split1, split2, split3]);
+  // Every store that sells a product (checked prices only), cheapest first;
+  // stores the shopper has hidden are still listed so nothing is a mystery.
+  const whereSold = (product) => STORES
+    .filter(s=>product.prices[s.id]>0)
+    .map(s=>({ store:s, price:product.prices[s.id], hidden:disabledStores.has(s.id) }))
+    .sort((a,b)=>a.price-b.price);
 
   // GA4: fire once per real basket change (not on every render) so we can see
   // the real-world distribution of savings in Analytics — no personal data,
@@ -20288,7 +20306,8 @@ export default function JerseyGroceryApp() {
                         { n:1, data:split1, save:null },
                         { n:2, data:split2, save:save2 },
                         { n:3, data:split3, save:save3 },
-                      ].filter(o=>o.data).map(({ n, data, save }) => {
+                        ...(splitFull ? [{ n:splitFull.n, data:splitFull.data, save:null, full:true }] : []),
+                      ].filter(o=>o.data).map(({ n, data, save, full }) => {
                         const isOpen = expandedSplit===n;
                         const allTotals = [split1,split2,split3].filter(Boolean).map(d=>d.total);
                         const isBest = n>1 && save!=null && save>0.01 && data.total===Math.min(...allTotals);
@@ -20302,7 +20321,7 @@ export default function JerseyGroceryApp() {
                               <div style={{ display:"flex",alignItems:"center",gap:9,minWidth:0 }}>
                                 <span style={{ fontSize:15,flexShrink:0 }}>{"🏬".repeat(n)}</span>
                                 <div style={{ minWidth:0 }}>
-                                  <div style={{ fontSize:12.5,fontWeight:700,color:lightMode?"#0f172a":"#f0f4f8" }}>{n} store{n>1?"s":""}{isBest?" 🏆":""}</div>
+                                  <div style={{ fontSize:12.5,fontWeight:700,color:lightMode?"#0f172a":"#f0f4f8" }}>{n} store{n>1?"s":""}{isBest?" 🏆":""}{full && data.uncovered.length===0 && <span style={{ fontSize:9.5,fontWeight:700,color:"#22c55e",marginLeft:6 }}>✅ gets everything</span>}</div>
                                   <div style={{ fontSize:9.5,color:lightMode?"#64748b":"#94a3b8",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>
                                     {data.byStore.map(b=>b.store.short).join(" + ")}
                                     {data.uncovered.length>0 && <span style={{ color:"#f87171",fontWeight:700 }}> · ⚠️ {data.uncovered.length===1 ? `not here: ${data.uncovered[0].product.name}` : `${data.uncovered.length} not available here`}</span>}
@@ -20322,9 +20341,17 @@ export default function JerseyGroceryApp() {
                                 {data.uncovered.length>0 && (
                                   <div style={{ fontSize:9.5,color:"#f87171",marginTop:9 }}>
                                     ⚠️ {data.uncovered.length} item{data.uncovered.length>1?"s aren't":" isn't"} sold at {n>1?"any of these stores":"this store"} — not included in this total:
-                                    {data.uncovered.map(it=>(
-                                      <div key={it.key} style={{ fontWeight:700,padding:"2px 0 0 20px",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{it.qty>1?`${it.qty}× `:""}{it.product.name}</div>
-                                    ))}
+                                    {data.uncovered.map(it=>{
+                                      const at = whereSold(it.product);
+                                      return (
+                                        <div key={it.key} style={{ padding:"3px 0 0 20px" }}>
+                                          <div style={{ fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap" }}>{it.qty>1?`${it.qty}× `:""}{it.product.name}</div>
+                                          <div style={{ fontWeight:600,color:lightMode?"#475569":"#cbd5e1",lineHeight:1.5 }}>
+                                            {at.length ? <>🛒 Get it at: {at.map((w,i)=><span key={w.store.id}>{i>0?", ":""}{w.store.emoji} {w.store.short} £{w.price.toFixed(2)}{w.hidden?" (hidden store)":""}</span>)}</> : "No checked price at any store yet"}
+                                          </div>
+                                        </div>
+                                      );
+                                    })}
                                   </div>
                                 )}
                                 {data.byStore.map(b=>(
