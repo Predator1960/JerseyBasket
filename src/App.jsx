@@ -20390,7 +20390,21 @@ export default function JerseyGroceryApp() {
 
                 {/* line items */}
                 <div style={{ display:"flex",flexDirection:"column",gap:6,marginBottom:14 }}>
-                  {basketItems.map(item=>{
+                  {/* grouped by the store each item is set to: most items first, a header per store */}
+                  {Object.values(basketItems.reduce((g,item)=>{
+                    const sid=item.store?.id||"none";
+                    (g[sid]=g[sid]||{ store:item.store, items:[], count:0, subtotal:0 });
+                    g[sid].items.push(item); g[sid].count+=item.qty; g[sid].subtotal+=(item.price||0)*item.qty;
+                    return g;
+                  },{})).sort((a,b)=>b.count-a.count||b.subtotal-a.subtotal).map(grp=>(
+                  <React.Fragment key={grp.store?.id||"none"}>
+                  <div style={{ display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,marginTop:6,padding:"7px 11px",borderRadius:10,
+                    background:lightMode?"rgba(0,0,0,.05)":"rgba(255,255,255,.06)",
+                    borderLeft:`4px solid ${grp.store?.color||"#64748b"}` }}>
+                    <span style={{ fontSize:12.5,fontWeight:800,color:lightMode?"#0f172a":"#f0f4f8" }}>{grp.store?.emoji||"🛒"} {grp.store?.name||"No store"}</span>
+                    <span style={{ fontSize:11,fontWeight:700,color:lightMode?"#475569":"#94a3b8",flexShrink:0 }}>{grp.count} item{grp.count!==1?"s":""} · £{grp.subtotal.toFixed(2)}</span>
+                  </div>
+                  {grp.items.map(item=>{
                     const overPay=item.price-getBestPrice(item.product,disabledStores);
                     return(
                       <BasketItem
@@ -20406,6 +20420,8 @@ export default function JerseyGroceryApp() {
                       />
                     );
                   })}
+                  </React.Fragment>
+                  ))}
                 </div>
 
                 {/* totals */}
