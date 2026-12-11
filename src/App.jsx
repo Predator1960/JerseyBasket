@@ -21520,6 +21520,10 @@ const matchRecipeLine = (line, products, priceOf, opts = {}) => {
   const tries = [];
   for (let i = 0; i < stems.length; i++) tries.push(stems.slice(i));   // drop describing words from the front, keep the main word
   if (stems.length > 1) tries.push(stems.slice(0, -1).slice(-1));        // e.g. "chicken breast" -> "chicken" as a last resort
+  // Shopping lists: pet and baby aisles only when the line asks for them ("tuna" must not give cat food)
+  const petAsk = words.some(w => /^(cat|cats|dog|dogs|pet|pets|kitten|kittens|puppy|puppies|bird|birds|felix|whiskas|pedigree|bakers|dreamies|sheba|purina|winalot|cesar|gourmet|webbox|litter|catnip)$/.test(w));
+  const babyAsk = words.some(w => /^(baby|babies|nappy|nappies|toddler|toddlers|infant|wipes|formula|aptamil|ella|ellas|pampers|huggies|cow|gate)$/.test(w));
+  const listCost = (cat) => /Pet/.test(cat) ? (petAsk ? 0 : 10) : /Baby/.test(cat) ? (babyAsk ? 0 : 10) : RECIPE_FOOD_OUT.test(cat) ? 0 : RECIPE_CAT_COST(cat) * 2;
   const pool = new Map();   // opts.allTries (shopping lists): weigh every try, later (looser) tries cost a little more
   for (let ti = 0; ti < tries.length; ti++) {
     const want = tries[ti];
@@ -21534,7 +21538,7 @@ const matchRecipeLine = (line, products, priceOf, opts = {}) => {
       const fuzzy = want.filter(s => !toks.some(k => near(k, s))).length;   // only matched as the start of a longer word (butter -> butternut)
       const extra = toks.filter(k => k.length > 2 && !want.some(s => k.startsWith(s)));
       const other = extra.filter(k => RECIPE_OTHER.has(k)).length;
-      hits.push({ p, score: extra.length + other * 4 + fuzzy * 4 + (opts.allCats && RECIPE_FOOD_OUT.test(p.cat || "") ? 0 : RECIPE_CAT_COST(p.cat || "")) * 2 - (opts.boost && ti === 0 && opts.boost.has(p.id) ? 4 : 0), price });
+      hits.push({ p, score: extra.length + other * 4 + fuzzy * 4 + (opts.allCats ? listCost(p.cat || "") : RECIPE_CAT_COST(p.cat || "") * 2) - (opts.boost && ti === 0 && opts.boost.has(p.id) ? 4 : 0), price });
     }
     if (opts.allTries) { for (const h of hits) { const sc = h.score + ti * 3, o = pool.get(h.p.id); if (!o || sc < o.score) pool.set(h.p.id, { ...h, score: sc }); } continue; }
     if (hits.length) {
