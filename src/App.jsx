@@ -20259,6 +20259,8 @@ export default function JerseyGroceryApp() {
               )}
             </div>
 
+            <PasteListBox products={allProducts} disabledStores={disabledStores} setBasket={setBasket} lightMode={lightMode} showToast={showToast} />
+
             {basketItems.length===0?(
               <div style={{ textAlign:"center",padding:"55px 20px",background:lightMode?"rgba(0,0,0,.03)":"rgba(255,255,255,.03)",borderRadius:18,border:lightMode?"1px dashed rgba(0,0,0,.12)":"1px dashed rgba(255,255,255,.09)" }}>
                 <div style={{ fontSize:44,marginBottom:12 }}>🛒</div>
@@ -21497,7 +21499,7 @@ const RECIPE_UNITS = new Set("g kg gram grams ml l litre litres liter cl oz lb l
 const RECIPE_DROP = new Set("a an the of and or to for with into in on at from plus extra optional taste serve serving garnish needed roughly finely thinly thickly chopped diced sliced grated peeled crushed halved quartered trimmed drained rinsed cubed shredded beaten softened melted cooked uncooked boiled fresh freshly large small medium big good quality heaped level rounded generous whole cut cored skinless boneless deseeded seeded torn squeezed juiced zested room temperature cold warm hot ripe dried roughly lightly well into pieces chunks strips rings wedges florets".split(" "));
 const RECIPE_STAPLES = ["salt","pepper","black pepper","ground black pepper","salt pepper","sea salt","water","boiling water","ice","oil","olive oil","vegetable oil","sunflower oil","rapeseed oil","cooking oil"];   // left unticked: most kitchens have them
 // Words that make a product a different thing from the ingredient (ask for "eggs", don't get "egg noodles")
-const RECIPE_OTHER = new Set("noodle noodles soup ketchup crisps crisp flavour flavoured bites wafers wafer bar bars drink juice protein pot pots sauce seasoning dusted pie pies sandwich wrap wraps pizza cake cakes biscuit biscuits cereal hoops houmous hummus dip dressing chicken beef pork lamb salmon basa tuna dog yogurt yoghurt ice cream mousse spread slice slices bake bakes kiev burger burgers nugget nuggets ready meal stir mix pasta rice bread roll rolls muffin muffins cookie cookies chocolate sweets jelly squash smoothie milkshake fries chips quiche tart lasagne curry kit roast roasted breaded battered coated cooked mintoes toffee toffees fudge popcorn caramel cheerios granola bisks shortbread".split(" "));
+const RECIPE_OTHER = new Set("naan naans coleslaw crackers cracker bag bags noodle noodles soup ketchup crisps crisp flavour flavoured bites wafers wafer bar bars drink juice protein pot pots sauce seasoning dusted pie pies sandwich wrap wraps pizza cake cakes biscuit biscuits cereal hoops houmous hummus dip dressing chicken beef pork lamb salmon basa tuna dog yogurt yoghurt ice cream mousse spread slice slices bake bakes kiev burger burgers nugget nuggets ready meal stir mix pasta rice bread roll rolls muffin muffins cookie cookies chocolate sweets jelly squash smoothie milkshake fries chips quiche tart lasagne curry kit roast roasted breaded battered coated cooked mintoes toffee toffees fudge popcorn caramel cheerios granola bisks shortbread".split(" "));
 const RECIPE_FOOD_OUT = /Health|Toiletries|Household|Laundry|Pet|Baby|Flowers|Sports/;
 const RECIPE_CAT_COST = (cat) => /Fruit & Veg|Meat & Fish|Dairy|Pantry|Local Jersey|Tins/.test(cat) ? 0 : /Frozen|Bread|Deli|Chilled/.test(cat) ? 1 : 3;
 const recipeStem = (w) => w.length > 4 && w.endsWith("oes") ? w.slice(0,-2) : w.length > 4 && w.endsWith("ies") ? w.slice(0,-3) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0,-1) : w;
@@ -21509,7 +21511,7 @@ const recipeWords = (line) => {
   return t.split(/[\s-]+/).filter(w => w.length > 1 && !RECIPE_UNITS.has(w) && !RECIPE_DROP.has(w)).flatMap(w => w === "choppedtomato" || w === "choppedtomatoes" ? ["chopped","tomato"] : [w]);
 };
 // Returns { text, words, staple, picks:[product,...] } — picks best first, up to 6
-const matchRecipeLine = (line, products, priceOf) => {
+const matchRecipeLine = (line, products, priceOf, opts = {}) => {
   const words = recipeWords(line);
   const plain = words.join(" ");
   const res = { text: String(line).trim(), words, staple: RECIPE_STAPLES.includes(plain), picks: [] };
@@ -21518,10 +21520,12 @@ const matchRecipeLine = (line, products, priceOf) => {
   const tries = [];
   for (let i = 0; i < stems.length; i++) tries.push(stems.slice(i));   // drop describing words from the front, keep the main word
   if (stems.length > 1) tries.push(stems.slice(0, -1).slice(-1));        // e.g. "chicken breast" -> "chicken" as a last resort
-  for (const want of tries) {
+  const pool = new Map();   // opts.allTries (shopping lists): weigh every try, later (looser) tries cost a little more
+  for (let ti = 0; ti < tries.length; ti++) {
+    const want = tries[ti];
     const hits = [];
     for (const p of products) {
-      if (RECIPE_FOOD_OUT.test(p.cat || "")) continue;
+      if (!opts.allCats && RECIPE_FOOD_OUT.test(p.cat || "")) continue;
       const toks = p.name.toLowerCase().replace(/\([^)]*\)/g," ").split(/[^a-z]+/).filter(Boolean);
       if (!want.every(s => toks.some(k => k === s || (s.length >= 3 && k.startsWith(s) && k.length - s.length <= 3)))) continue;
       const price = priceOf(p);
@@ -21530,17 +21534,103 @@ const matchRecipeLine = (line, products, priceOf) => {
       const fuzzy = want.filter(s => !toks.some(k => near(k, s))).length;   // only matched as the start of a longer word (butter -> butternut)
       const extra = toks.filter(k => k.length > 2 && !want.some(s => k.startsWith(s)));
       const other = extra.filter(k => RECIPE_OTHER.has(k)).length;
-      hits.push({ p, score: extra.length + other * 4 + fuzzy * 4 + RECIPE_CAT_COST(p.cat || "") * 2, price });
+      hits.push({ p, score: extra.length + other * 4 + fuzzy * 4 + (opts.allCats && RECIPE_FOOD_OUT.test(p.cat || "") ? 0 : RECIPE_CAT_COST(p.cat || "")) * 2 - (opts.boost && ti === 0 && opts.boost.has(p.id) ? 4 : 0), price });
     }
+    if (opts.allTries) { for (const h of hits) { const sc = h.score + ti * 3, o = pool.get(h.p.id); if (!o || sc < o.score) pool.set(h.p.id, { ...h, score: sc }); } continue; }
     if (hits.length) {
       hits.sort((a,b) => a.score - b.score || a.price - b.price);
       res.picks = hits.slice(0, 6).map(h => h.p);
       return res;
     }
   }
+  if (opts.allTries && pool.size) res.picks = [...pool.values()].sort((a,b) => a.score - b.score || a.price - b.price).slice(0, 6).map(h => h.p);
   return res;
 };
 /* RECIPE-PASTE-END */
+
+/* Paste a shopping list into the basket (11 Dec 2026): each line is matched with the recipe matcher (every aisle allowed),
+   the shopper sees what we list and what we don't, checks the picks, then adds them at the cheapest shop. */
+function PasteListBox({ products, disabledStores, setBasket, lightMode = false, showToast }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [rows, setRows] = useState(null);
+  const txt = lightMode ? "#0f172a" : "#f0f4f8", sub = lightMode ? "#64748b" : "#94a3b8";
+  const teal = lightMode ? "#0e7490" : "#7dd3fc";
+  const btn = (on) => ({ padding:"7px 14px", borderRadius:20, border:"none", fontSize:11.5, fontWeight:700, color:"#fff", cursor:on?"pointer":"default", background:on?"linear-gradient(180deg,#38bdf8 0%,#0e7490 100%)":"rgba(148,163,184,.3)" });
+  const find = () => {
+    const r = text.split(/\r?\n/).map(l=>l.replace(/^[\s•\-*▢☐□✓✔●·▪◦]+/,"").trim()).filter(Boolean).slice(0,60)
+      .map(l=>matchRecipeLine(l, products, p=>getBestPrice(p,disabledStores), { allCats:true, allTries:true, boost:ESSENTIALS_IDS })).filter(x=>x.words.length)
+      .map(x=>({ ...x, sel: x.picks.length ? 0 : -1, last: 0 }));
+    setRows(r);
+  };
+  const close = () => { setOpen(false); setText(""); setRows(null); };
+  const add = () => {
+    const a = {};
+    rows.forEach(r=>{ if (r.sel<0) return; const p = r.picks[r.sel]; const sid = getBestStoreId(p,disabledStores); if (sid) { const k=`${p.id}-${sid}`; a[k]=(a[k]||0)+1; } });
+    const n = Object.values(a).reduce((s,q)=>s+q,0);
+    setBasket(b=>{ const nb={...b}; for (const [k,q] of Object.entries(a)) nb[k]=(nb[k]||0)+q; return nb; });
+    close();
+    showToast(`📋 ${n} item${n!==1?"s":""} added to your basket`);
+  };
+  if (!open) return (
+    <button onClick={()=>setOpen(true)} style={{ display:"block", width:"100%", marginBottom:14, padding:"10px 12px", borderRadius:12, cursor:"pointer", textAlign:"left", fontSize:12.5, fontWeight:700, color:teal, background:lightMode?"rgba(14,116,144,.08)":"rgba(56,189,248,.08)", border:lightMode?"1px dashed rgba(14,116,144,.45)":"1px dashed rgba(56,189,248,.4)" }}>
+      📋 Paste a shopping list <span style={{ fontWeight:400, color:sub, fontSize:11 }}>and see which items we list</span>
+    </button>
+  );
+  const found = rows ? rows.filter(r=>r.picks.length).length : 0;
+  const missing = rows ? rows.filter(r=>!r.picks.length) : [];
+  const n = rows ? rows.filter(r=>r.sel>=0).length : 0;
+  return (
+    <div style={{ marginBottom:14, padding:12, borderRadius:12, background:lightMode?"rgba(14,116,144,.06)":"rgba(56,189,248,.06)", border:lightMode?"1px solid rgba(14,116,144,.35)":"1px solid rgba(56,189,248,.35)" }}>
+      {!rows ? (
+        <>
+          <div style={{ fontSize:12.5, fontWeight:700, color:teal, marginBottom:4 }}>📋 Paste a shopping list</div>
+          <div style={{ fontSize:11, color:sub, lineHeight:1.5, marginBottom:7 }}>Paste or type your list, one item per line (from your notes, a text or an email). We'll show which items we list and the cheapest price for each.</div>
+          <textarea autoFocus value={text} onChange={e=>setText(e.target.value)} rows={8}
+            placeholder={"e.g.\nmilk\nbread\n6 eggs\nbananas\ntoilet roll"}
+            style={{ width:"100%", boxSizing:"border-box", padding:"8px 10px", borderRadius:9, fontSize:14, lineHeight:1.45, resize:"vertical", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
+          <div style={{ display:"flex", gap:8, marginTop:7 }}>
+            <button onClick={find} disabled={!text.trim()} style={btn(!!text.trim())}>🔎 Check my list</button>
+            <button onClick={close} style={{ background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11 }}>Cancel</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div style={{ fontSize:12.5, fontWeight:700, color:teal, marginBottom:3 }}>📋 Your list</div>
+          <div style={{ fontSize:11.5, color:txt, marginBottom:4 }}>✅ <strong>{found}</strong> found · ❌ <strong>{missing.length}</strong> no listing yet</div>
+          <div style={{ fontSize:10.5, color:sub, lineHeight:1.5, marginBottom:7 }}>Untick anything you don't want. Tap a product to pick a different one. We add 1 of each at the cheapest shop, so check the sizes and amounts in your basket.</div>
+          {rows.map((r,i)=>{
+            const on = r.sel>=0;
+            const setSel = (v) => setRows(rs=>rs.map((x,j)=>j===i?{ ...x, sel:v, last:v>=0?v:x.last }:x));
+            return (
+              <div key={i} style={{ display:"flex", alignItems:"flex-start", gap:8, padding:"6px 0", borderTop:i?(lightMode?"1px solid rgba(0,0,0,.07)":"1px solid rgba(255,255,255,.07)"):"none" }}>
+                {r.picks.length
+                  ? <input type="checkbox" checked={on} onChange={()=>setSel(on?-1:(r.last||0))} aria-label={`Use ${r.text}`} style={{ marginTop:3, width:16, height:16, flexShrink:0, accentColor:"#0e7490" }} />
+                  : <span style={{ width:16, flexShrink:0, fontSize:12, marginTop:1 }}>❌</span>}
+                <div style={{ flex:1, minWidth:0 }}>
+                  <div style={{ fontSize:11, color:r.picks.length?sub:txt, fontWeight:r.picks.length?400:600, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{r.text}</div>
+                  {r.picks.length ? (
+                    <select value={on?r.sel:(r.last||0)} onChange={e=>setSel(parseInt(e.target.value))}
+                      style={{ width:"100%", marginTop:3, padding:"5px 6px", borderRadius:7, fontSize:12, opacity:on?1:.55, border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"#1e293b", color:txt, fontFamily:"inherit" }}>
+                      {r.picks.map((p,k)=>{ const sid = getBestStoreId(p,disabledStores); return <option key={p.id} value={k}>{p.name} · {STORES.find(s=>s.id===sid)?.short} £{(p.prices[sid]||0).toFixed(2)}</option>; })}
+                    </select>
+                  ) : (
+                    <div style={{ fontSize:10.5, color:sub, marginTop:2 }}>No listing yet. Try a shorter word, or search for it in Shop.</div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+          <div style={{ display:"flex", gap:8, alignItems:"center", marginTop:9, flexWrap:"wrap" }}>
+            <button onClick={add} disabled={!n} style={btn(!!n)}>➕ Add {n} item{n!==1?"s":""} to my basket</button>
+            <button onClick={()=>setRows(null)} style={{ background:"none", border:"none", color:teal, cursor:"pointer", fontSize:11, fontWeight:600 }}>◂ Edit the list</button>
+            <button onClick={close} style={{ background:"none", border:"none", color:sub, cursor:"pointer", fontSize:11 }}>Cancel</button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 function MealsPanel({ meals, setMeals, products, addToBasket, disabledStores, lightMode = false, showToast, setView, onShare, onChoosing }) {
   const [openId, setOpenId] = useState(null);
