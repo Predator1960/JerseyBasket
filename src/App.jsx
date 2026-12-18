@@ -20426,6 +20426,7 @@ export default function JerseyGroceryApp() {
                                                 {w.store.emoji} {w.store.short} £{w.price.toFixed(2)}{w.hidden?" (hidden store)":""}
                                               </button>))}</span></> : "No checked price at any store yet"}
                                           </div>
+                                          <button onClick={()=>{ unpick(it); setBasket(p=>{ const m={ ...p }; delete m[it.key]; return m; }); showToast(`🗑️ ${it.product.name} removed from your basket`); }} style={{ marginTop:3,background:"none",border:"1px solid rgba(248,113,113,.5)",borderRadius:7,padding:"1px 8px",fontSize:9.5,fontWeight:700,color:"#f87171",cursor:"pointer" }}>🗑️ Don&apos;t need it, remove</button>
                                         </div>
                                       );
                                     })}
