@@ -12,11 +12,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFilter
 import glossy as g
 
-N = 13                      # 1 in N households
-USERS = "3,433"
-WAS = "1 in 15"             # previous marker
-WAS_WHEN = "15 Nov"
-SINCE = "in just 3 weeks"
+N = 12                      # 1 in N households
+USERS = "3,721"
+WAS = "1 in 13"             # previous marker
+WAS_WHEN = "7 Dec"
+SINCE = "in under 2 weeks"
+WORDS = {10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen"}
 out = sys.argv[1] if len(sys.argv) > 1 else f"C:/Users/eamon/Downloads/JerseyBasket 1 in {N} households.png"
 
 g.init()
@@ -184,7 +185,7 @@ for i, x in enumerate(xs):
         house(x, y, s * 1.12, *g.GOLD, lift=1.4)
     else:
         house(x, y, s, (70, 170, 132), (18, 92, 70), lift=0.7, alpha=150)
-d.text((540, 834), "One home in every thirteen across the island!", font=font("georgiai.ttf", 30), fill=GOLD_T, anchor="mm")
+d.text((540, 834), f"One home in every {WORDS.get(N, N)} across the island!", font=font("georgiai.ttf", 30), fill=GOLD_T, anchor="mm")
 
 # ---- Two glassy stat cards
 for x in (70, 550):
