@@ -21749,8 +21749,10 @@ function PasteListBox({ products, disabledStores, setBasket, lightMode = false, 
   const check = idx.filter(([r]) => r.picks.length && !r.sure && !r.searched);
   const none = idx.filter(([r]) => !r.picks.length);
   const n = rows ? rows.filter(r => r.sel >= 0).length : 0;
-  return (
-    <div data-kb-input="1" style={{ marginBottom:14, padding:12, borderRadius:12, background:lightMode?"rgba(14,116,144,.06)":"rgba(56,189,248,.06)", border:lightMode?"1px solid rgba(14,116,144,.35)":"1px solid rgba(56,189,248,.35)" }}>
+  // open = its own full-screen panel (21 Dec 2026), portalled to <body> so no transformed ancestor traps position:fixed; the page behind can't be scrolled away from the box
+  return createPortal(
+    <div data-kb-input="1" className={lightMode ? "jb-light" : undefined} style={{ position:"fixed", top:0, left:0, right:0, height:"var(--app-height, 100%)", zIndex:650, overflowY:"auto", WebkitOverflowScrolling:"touch", overscrollBehavior:"contain", boxSizing:"border-box", fontFamily:"'Georgia',serif", color:lightMode?"#0f172a":"#f0f4f8", padding:"calc(env(safe-area-inset-top, 0px) + 12px) 12px calc(env(safe-area-inset-bottom, 0px) + 24px)", background:lightMode?"#e8edf2":"#061220" }}>
+    <div style={{ maxWidth:580, margin:"0 auto", padding:12, borderRadius:12, background:lightMode?"rgba(14,116,144,.06)":"rgba(56,189,248,.06)", border:lightMode?"1px solid rgba(14,116,144,.35)":"1px solid rgba(56,189,248,.35)" }}>
       {!rows ? (
         <>
           <div style={{ fontSize:12.5, fontWeight:700, color:teal, marginBottom:4 }}>📋 Paste a shopping list</div>
@@ -21779,6 +21781,8 @@ function PasteListBox({ products, disabledStores, setBasket, lightMode = false, 
         </>
       )}
     </div>
+    </div>,
+    document.body
   );
 }
 
