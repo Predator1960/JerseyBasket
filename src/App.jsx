@@ -21676,7 +21676,12 @@ function PasteListBox({ products, disabledStores, setBasket, lightMode = false, 
   const link = (c) => ({ background:"none", border:"none", padding:0, color:c, cursor:"pointer", fontSize:10.5, fontWeight:600, fontFamily:"inherit" });
   const priceOf = (p) => getBestPrice(p, disabledStores);
   const match = (l) => { const r = matchListLine(l, products, priceOf, ESSENTIALS_IDS); return { ...r, sel: r.sure ? 0 : -1, pick: 0 }; };
-  const find = () => { setRows(splitListText(text).slice(0, 80).map(match).filter(r => r.words.length)); setEdit(null); };
+  const ga = (ev, params) => { try { window.gtag && window.gtag("event", ev, params || {}); } catch {} };   // usage counts, reviewed end of Jan 2027
+  const find = () => {
+    const rs = splitListText(text).slice(0, 80).map(match).filter(r => r.words.length);
+    setRows(rs); setEdit(null);
+    ga("list_paste_check", { lines: rs.length, good: rs.filter(r => r.picks.length && r.sure).length, unsure: rs.filter(r => r.picks.length && !r.sure).length, not_found: rs.filter(r => !r.picks.length).length });
+  };
   const close = () => { setOpen(false); setText(""); setRows(null); setEdit(null); };
   const upd = (i, f) => setRows(rs => rs.map((x, j) => j === i ? { ...x, ...f(x) } : x));
   const research = () => {
@@ -21684,17 +21689,19 @@ function PasteListBox({ products, disabledStores, setBasket, lightMode = false, 
     const r = matchListLine(q, products, priceOf, ESSENTIALS_IDS);
     upd(edit.i, x => ({ picks: r.picks, sure: r.sure, sel: r.picks.length ? 0 : -1, pick: 0, searched: q }));   // your own words: tick the best
     setEdit(null);
+    ga("list_paste_search", { found: r.picks.length ? 1 : 0 });
   };
   const add = () => {
     const a = {};
     rows.forEach(r => { if (r.sel < 0) return; const p = r.picks[r.sel]; const sid = getBestStoreId(p, disabledStores); if (sid) { const k = `${p.id}-${sid}`; a[k] = (a[k] || 0) + 1; } });
     const n = Object.values(a).reduce((s, q) => s + q, 0);
     setBasket(b => { const nb = { ...b }; for (const [k, q] of Object.entries(a)) nb[k] = (nb[k] || 0) + q; return nb; });
+    ga("list_paste_add", { items: n, lines: rows.length });
     close();
     showToast(`📋 ${n} item${n !== 1 ? "s" : ""} added to your basket`);
   };
   if (!open) return (
-    <button onClick={() => setOpen(true)} style={{ display:"block", width:"100%", marginBottom:14, padding:"10px 12px", borderRadius:12, cursor:"pointer", textAlign:"left", fontSize:12.5, fontWeight:700, color:teal, background:lightMode?"rgba(14,116,144,.08)":"rgba(56,189,248,.08)", border:lightMode?"1px dashed rgba(14,116,144,.45)":"1px dashed rgba(56,189,248,.4)" }}>
+    <button onClick={() => { setOpen(true); ga("list_paste_open"); }} style={{ display:"block", width:"100%", marginBottom:14, padding:"10px 12px", borderRadius:12, cursor:"pointer", textAlign:"left", fontSize:12.5, fontWeight:700, color:teal, background:lightMode?"rgba(14,116,144,.08)":"rgba(56,189,248,.08)", border:lightMode?"1px dashed rgba(14,116,144,.45)":"1px dashed rgba(56,189,248,.4)" }}>
       📋 Paste a shopping list <span style={{ fontWeight:400, color:sub, fontSize:11 }}>and check each item before it's added</span>
     </button>
   );
