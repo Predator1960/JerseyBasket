@@ -87,6 +87,21 @@
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', setAppHeight);
     }
+    // iPhone keyboard (21 Dec 2026): when it opens, iOS shrinks the visible area AND scrolls the
+    // whole page up, so the app (already shrunk to fit) slides up and leaves a big dark gap above
+    // the keyboard. The main app never scrolls the page itself (it scrolls inside its own pane),
+    // so put the page back at the top. Easy view scrolls the page normally, so leave it alone,
+    // and skip while pinch-zoomed.
+    function pinTop() {
+      if (!window.scrollY || !document.querySelector('.jb-app-root')) return;
+      if (window.visualViewport && Math.abs(window.visualViewport.scale - 1) > 0.01) return;
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('scroll', pinTop, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', function () { setTimeout(pinTop, 50); });
+      window.visualViewport.addEventListener('scroll', pinTop);
+    }
 
     function isIos() {
       return /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
