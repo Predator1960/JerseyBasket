@@ -172,6 +172,7 @@
  */
 import React, { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { liveOffers, offersFor, offerText, offerEnds } from "./offers";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    STORES
@@ -19222,6 +19223,13 @@ function ProductCard({ product, onAddToBasket, pinnedStore, isFavourite, onToggl
           </div>
         </div>
 
+        {/* special offers: information only, the price above stays the normal one */}
+        {offersFor(product.id).filter(o=>!disabledStores.has(o.store)).map(o=>(
+          <div key={o.store} style={{ marginBottom:8, padding:"5px 9px", borderRadius:8, fontSize:11, lineHeight:1.35, color:lightMode?"#9f1239":"#fecdd3", background:lightMode?"rgba(225,29,72,.08)":"rgba(225,29,72,.16)", border:lightMode?"1px solid rgba(225,29,72,.3)":"1px solid rgba(251,113,133,.35)" }}>
+            🏷️ <b>{STORES.find(s=>s.id===o.store)?.short}: {offerText(o)}</b>{o.card ? ` with ${o.card === "Co-op members" ? "Co-op membership" : o.card}` : ""}, {offerEnds(o)}
+          </div>
+        ))}
+
         {/* store pill + add */}
         <div style={{ display:"flex", alignItems:"center", gap:6, paddingBottom:11, overflow:"hidden" }}>
           {(() => {
@@ -19315,6 +19323,67 @@ function ProductCard({ product, onAddToBasket, pinnedStore, isFavourite, onToggl
 }
 
 // ── Formspree form ID ───────────────────────────────────────────────────────
+/* ── SPECIAL OFFERS (21 Dec 2026): full-screen list, opened from the Shop screen. Data: src/offersAuto.js + src/offersManual.js ── */
+function OffersPanel({ products, disabledStores, lightMode=false, onAdd, onClose }) {
+  const [store, setStore] = useState(null);
+  const [added, setAdded] = useState({});   // shown on the button: the usual toast sits behind this screen
+  const rows = useMemo(()=>{
+    const byId = new Map(products.map(p=>[p.id, p]));
+    return liveOffers().filter(o=>!disabledStores.has(o.store)).map(o=>{
+      const p = o.id ? byId.get(o.id) : null;
+      if (o.id && !p) return null;
+      const normal = p ? p.prices[o.store] || 0 : 0;
+      const pct = o.price && normal > o.price ? Math.round((1 - o.price/normal)*100) : 0;
+      return { o, p, normal, pct, name: o.title || p.name.replace(/ \((as printed|size not confirmed)[^)]*\)/,""), icon: o.icon || p.icon };
+    }).filter(Boolean).sort((a,b)=>(a.p?1:0)-(b.p?1:0) || (a.o.text?0:1)-(b.o.text?0:1) || b.pct-a.pct || a.name.localeCompare(b.name));
+  },[products, disabledStores]);
+  const shops = STORES.filter(s=>rows.some(r=>r.o.store===s.id));
+  const shown = store ? rows.filter(r=>r.o.store===store) : rows;
+  const ink = lightMode?"#0f172a":"#f0f4f8", sub = lightMode?"#475569":"#94a3b8", red = lightMode?"#be123c":"#fda4af";
+  useEffect(()=>{
+    const esc = e => { if (e.key==="Escape") onClose(); };
+    document.addEventListener("keydown", esc);
+    return ()=>document.removeEventListener("keydown", esc);
+  },[onClose]);
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label="Special offers" style={{ position:"fixed", top:0, left:0, right:0, height:"var(--app-height, 100%)", zIndex:650, overflowY:"auto", WebkitOverflowScrolling:"touch", overscrollBehavior:"contain", boxSizing:"border-box", fontFamily:"'Georgia',serif", color:ink, background:lightMode?"#e8edf2":"#061220" }}>
+      <div style={{ position:"sticky", top:0, zIndex:2, padding:"calc(env(safe-area-inset-top, 0px) + 12px) 14px 10px", background:lightMode?"#e8edf2":"#061220", borderBottom:lightMode?"1px solid rgba(0,0,0,.12)":"1px solid rgba(255,255,255,.1)" }}>
+        <div style={{ maxWidth:640, margin:"0 auto" }}>
+          <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 }}>
+            <div style={{ fontSize:19, fontWeight:800 }}>🏷️ Special Offers</div>
+            <button onClick={onClose} style={{ padding:"8px 14px", borderRadius:20, fontSize:12.5, fontWeight:700, cursor:"pointer", color:ink, background:lightMode?"rgba(0,0,0,.07)":"rgba(255,255,255,.1)", border:lightMode?"1px solid rgba(0,0,0,.15)":"1px solid rgba(255,255,255,.2)" }}>✕ Close</button>
+          </div>
+          {shops.length>1 && (
+            <div style={{ display:"flex", gap:6, flexWrap:"wrap", marginTop:10 }}>
+              <Chip active={!store} onClick={()=>setStore(null)} color="#be123c" lightMode={lightMode}>All ({rows.length})</Chip>
+              {shops.map(s=><Chip key={s.id} active={store===s.id} onClick={()=>setStore(store===s.id?null:s.id)} color={s.color} lightMode={lightMode}>{s.emoji} {s.short} ({rows.filter(r=>r.o.store===s.id).length})</Chip>)}
+            </div>
+          )}
+        </div>
+      </div>
+      <div style={{ maxWidth:640, margin:"0 auto", padding:"12px 14px calc(env(safe-area-inset-bottom, 0px) + 28px)" }}>
+        <div style={{ fontSize:12, lineHeight:1.5, color:sub, marginBottom:12 }}>Offers can change or sell out, so check in store. Your basket total uses the normal price, as some offers need a loyalty card or more than one item.</div>
+        {shown.map(({ o, p, normal, pct, name, icon })=>{
+          const s = STORES.find(x=>x.id===o.store);
+          return (
+            <div key={`${o.id||o.title}-${o.store}`} style={{ display:"flex", alignItems:"center", gap:10, padding:"11px 12px", marginBottom:8, borderRadius:13, background:lightMode?"rgba(255,255,255,.8)":"rgba(255,255,255,.05)", border:lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.1)" }}>
+              <span style={{ fontSize:24, flexShrink:0 }}>{icon}</span>
+              <div style={{ flex:1, minWidth:0 }}>
+                <div style={{ fontSize:13.5, fontWeight:700, lineHeight:1.3 }}>{name}</div>
+                <div style={{ fontSize:14.5, fontWeight:800, color:red, marginTop:3 }}>{offerText(o)}{pct>=5 && <span style={{ fontSize:11, marginLeft:7 }}>{pct}% off</span>}{normal>0 && <span style={{ fontSize:11.5, fontWeight:400, color:sub, marginLeft:7 }}>normally £{normal.toFixed(2)}{o.text?" each":""}</span>}</div>
+                <div style={{ fontSize:11.5, color:sub, marginTop:2, lineHeight:1.4 }}>{s.emoji} {s.short}{o.card ? ` · ${o.card === "Co-op members" ? "members only" : `with ${o.card}`}` : ""} · {offerEnds(o)}{o.note ? <><br/>{o.note}</> : null}</div>
+              </div>
+              {p && <button onClick={()=>{ onAdd(p.id, o.store); const k = `${p.id}-${o.store}`; setAdded(a=>({ ...a, [k]:(a[k]||0)+1 })); }} aria-label={`Add ${name} to basket`} style={{ flexShrink:0, padding:"9px 11px", borderRadius:9, border:"none", fontSize:12, fontWeight:700, cursor:"pointer", color:"#052e16", background:"linear-gradient(180deg,#4ade80 0%,#15803d 100%)" }}>{added[`${p.id}-${o.store}`] ? `✓ Added ${added[`${p.id}-${o.store}`]}` : "+ Add"}</button>}
+            </div>
+          );
+        })}
+        {!shown.length && <div style={{ textAlign:"center", padding:"40px 20px", fontSize:13, color:sub }}>No current offers for the shops you have switched on.</div>}
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 const FORMSPREE_ID = "mvzyrgqj";
 
 // ── Receipt photos go straight to a Google Drive folder via a small Apps
@@ -19429,6 +19498,8 @@ export default function JerseyGroceryApp() {
   const [sortBy, setSortBy]                 = useState("essentials");
   const [visibleCount, setVisibleCount]     = useState(60);
   const [view, setView]                     = useState("shop");
+  const [showOffers, setShowOffers]         = useState(false);
+  const closeOffers = useCallback(()=>setShowOffers(false), []);
   const [showEnquiry,    setShowEnquiry]    = useState(false);
   const [showAddModal,   setShowAddModal]   = useState(false);
   const [showHelp,       setShowHelp]       = useState(false);
@@ -20136,6 +20207,18 @@ export default function JerseyGroceryApp() {
                 <option value="cat" style={{ background:lightMode?"#d7dee5":"#0b1526",color:lightMode?"#0f172a":"#fff" }}>Sort: Category</option>
               </select>
             </div>
+
+            {/* special offers button */}
+            {(()=>{
+              const n = liveOffers().filter(o=>!disabledStores.has(o.store)).length;
+              return n > 0 && (
+                <button onClick={()=>{ setShowOffers(true); try { window.gtag && window.gtag("event","offers_open"); } catch {} }} style={{ position:"relative",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center",gap:8,width:"100%",marginBottom:11,padding:"11px 14px",borderRadius:12,cursor:"pointer",fontSize:14,fontWeight:800,color:"#fff",textShadow:"0 1px 2px rgba(0,0,0,.45)",background:"linear-gradient(180deg,#f43f5e 0%,#9f1239 100%)",border:"1px solid rgba(255,255,255,.3)",boxShadow:"0 3px 10px rgba(159,18,57,.45),inset 0 1px 0 rgba(255,255,255,.3)" }}>
+                  <span style={{ position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.04) 100%)",pointerEvents:"none" }}/>
+                  <span>🏷️ Special Offers</span><span style={{ fontSize:11.5,padding:"1px 8px",borderRadius:20,background:"rgba(0,0,0,.28)" }}>{n}</span><span>›</span>
+                </button>
+              );
+            })()}
+            {showOffers && <OffersPanel products={allProducts} disabledStores={disabledStores} lightMode={lightMode} onAdd={addToBasket} onClose={closeOffers} />}
 
             {/* store filter */}
             <div style={{ display:"flex",gap:6,flexWrap:"wrap",paddingBottom:7,marginBottom:4 }}>

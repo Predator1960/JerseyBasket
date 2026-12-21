@@ -38,3 +38,4 @@ const rows = [['ID','Product Name','Category','Co-op Price','Morrisons Price','M
 for (const p of P) rows.push([p.id, p.name, p.cat, p.prices.coop, p.prices.morrisons, p.prices.ms, p.prices.waitrose, p.prices.iceland, p.prices.alliance].map(f).join(','));
 fs.writeFileSync('product-full-export.csv', rows.join('\n') + '\n', 'utf8');
 console.log('Wrote', P.length);
+require('./build_offers.js');   // refresh src/offersAuto.js (special offers)
