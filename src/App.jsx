@@ -19475,7 +19475,7 @@ export default function JerseyGroceryApp() {
   const [mealTyping, setMealTyping] = useState(false);
   const [mealsOnScreen, setMealsOnScreen] = useState(false);   // phones: My meals on screen, so footer + ad banner step aside (6 Dec 2026)
   useEffect(()=>{
-    const isMeal = el => !!(el && el.closest && el.closest("[data-meal-input]"));
+    const isMeal = el => !!(el && el.closest && el.closest("[data-meal-input],[data-kb-input]"));   // data-kb-input: Basket paste-a-list box (21 Dec 2026)
     const onIn  = e => { if (isMeal(e.target)) setMealTyping(true); };
     const onOut = e => { if (isMeal(e.target) && !isMeal(e.relatedTarget)) setMealTyping(false); };
     document.addEventListener("focusin", onIn);
@@ -21750,12 +21750,13 @@ function PasteListBox({ products, disabledStores, setBasket, lightMode = false, 
   const none = idx.filter(([r]) => !r.picks.length);
   const n = rows ? rows.filter(r => r.sel >= 0).length : 0;
   return (
-    <div style={{ marginBottom:14, padding:12, borderRadius:12, background:lightMode?"rgba(14,116,144,.06)":"rgba(56,189,248,.06)", border:lightMode?"1px solid rgba(14,116,144,.35)":"1px solid rgba(56,189,248,.35)" }}>
+    <div data-kb-input="1" style={{ marginBottom:14, padding:12, borderRadius:12, background:lightMode?"rgba(14,116,144,.06)":"rgba(56,189,248,.06)", border:lightMode?"1px solid rgba(14,116,144,.35)":"1px solid rgba(56,189,248,.35)" }}>
       {!rows ? (
         <>
           <div style={{ fontSize:12.5, fontWeight:700, color:teal, marginBottom:4 }}>📋 Paste a shopping list</div>
           <div style={{ fontSize:11, color:sub, lineHeight:1.5, marginBottom:7 }}>One item per line, from your notes, a meal planner, a text or an email. You'll check every match before anything goes in your basket.</div>
           <textarea autoFocus value={text} onChange={e => setText(e.target.value)} rows={8}
+            onFocus={e => { const el = e.currentTarget; setTimeout(() => { try { el.scrollIntoView({ block:"center", behavior:"smooth" }); } catch {} }, 350); }}
             placeholder={"e.g.\nmilk\nchicken breast\n6 eggs\ntinned tomatoes\ntoilet roll"}
             style={{ width:"100%", boxSizing:"border-box", padding:"8px 10px", borderRadius:9, fontSize:14, lineHeight:1.45, resize:"vertical", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.2)", background:lightMode?"#fff":"rgba(255,255,255,.06)", color:txt, fontFamily:"inherit" }} />
           <div style={{ display:"flex", gap:8, marginTop:7 }}>
