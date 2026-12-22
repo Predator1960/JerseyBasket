@@ -98,7 +98,7 @@ for (const f of feed) {
   const c = mapCat(f);
   if (SKIP.test(c.raw)) { stats.skippedCat++; continue; }
   if (BUNDLE.test(c.raw)) { stats.skippedBundle++; continue; }
-  const price = f.price, oos = !!f.outOfStock;
+  const price = require('./shelf_price.js')(STORE_KEY, f.price), oos = !!f.outOfStock;
   const seen = new Set(), targets = [];
   for (const k of [key(toks(f.name))]) for (const p of (catIndex.get(k) || [])) if (!seen.has(p.id)) { seen.add(p.id); targets.push(p); }
   if (targets.length) {

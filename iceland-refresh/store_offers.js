@@ -17,7 +17,7 @@ const at = new Map(); lines.forEach((l, i) => { const m = l.match(/^\s*\{id:(\d+
 const ORDER = ['coop', 'morrisons', 'ms', 'waitrose', 'iceland', 'alliance'];
 const out = [], seen = new Set(), fixed = [], capped = []; let small = 0, unmatched = 0;
 for (const l of fs.readFileSync(process.argv[2], 'utf8').split('\n').filter(Boolean)) {
-  const [k, name, pr, w] = l.split('|'), store = k === 'A' ? 'alliance' : 'iceland', price = +pr; let was = +w;
+  const [k, name, pr, w] = l.split('|'), store = k === 'A' ? 'alliance' : 'iceland', price = require('./shelf_price.js')(store, +pr); let was = +w;
   const p = (idx.get(key(toks(name))) || []).find(x => x.prices[store] > 0);
   if (!p) { unmatched++; continue; }
   if (seen.has(p.id + store)) continue; seen.add(p.id + store);
