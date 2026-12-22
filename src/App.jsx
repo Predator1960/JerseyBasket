@@ -23305,7 +23305,7 @@ function WelcomeModal({ onDismiss, onEasy, onLight, lightMode=false }) {
       emoji: "🛍️",
       title: "Welcome to JerseyBasket.je",
       subtitle: `Join 3,700+ Jersey shoppers saving money every week`,
-      body: `Compare prices across all ${BASE_PRODUCTS.length} products and growing — find the cheapest price on every item and build your shopping list before you leave the house.`,
+      body: `${BASE_PRODUCTS.length.toLocaleString('en-GB')} products listed and growing. See which shop is cheapest where more than one sells it, and build your shopping list before you leave the house.`,
       bodyJsx: true,
       bg: "linear-gradient(135deg,#052e16 0%,#14532d 50%,#16a34a 100%)",
       bottomBg: "#052e16",
@@ -23324,8 +23324,8 @@ function WelcomeModal({ onDismiss, onEasy, onLight, lightMode=false }) {
     {
       emoji: "🏆",
       title: "Always the Cheapest Price First",
-      subtitle: `${BASE_PRODUCTS.length}+ products across ${STORES.length} stores`,
-      body: "Every product shows you the lowest price available in Jersey right now. Tap the store pill to compare all stores — or pin one store to see all their prices at once.",
+      subtitle: `${BASE_PRODUCTS.length.toLocaleString('en-GB')} products listed across ${STORES.length} stores`,
+      body: "Every product shows you the lowest price we have for it. Tap the store pill to see every shop we have a price for — or pin one store to see all their prices at once.",
       bg: "linear-gradient(135deg,#0c1445 0%,#1e3a8a 100%)",
       bottomBg: "#0c1445",
       accent: "#93c5fd",
@@ -23422,9 +23422,9 @@ function WelcomeModal({ onDismiss, onEasy, onLight, lightMode=false }) {
               <>
                 Compare prices across all{" "}
                 <span style={{ fontFamily:"'DM Serif Display',Georgia,serif", fontSize:16, fontWeight:700, color:"#ffffff" }}>6</span>
-                {" "}Jersey supermarkets instantly. Over{" "}
-                <span style={{ fontFamily:"'DM Serif Display',Georgia,serif", fontSize:16, fontWeight:700, color:"#ffffff" }}>{BASE_PRODUCTS.length}</span>
-                {" "}products and growing — find the cheapest price on every item and build your shopping list before you leave the house.
+                {" "}Jersey supermarkets instantly, with{" "}
+                <span style={{ fontFamily:"'DM Serif Display',Georgia,serif", fontSize:16, fontWeight:700, color:"#ffffff" }}>{BASE_PRODUCTS.length.toLocaleString("en-GB")}</span>
+                {" "}products listed and growing. See which shop is cheapest where more than one sells it, and build your shopping list before you leave the house.
               </>
             ) : s.body}
           </div>
@@ -23605,8 +23605,8 @@ function TipsModal({ onClose, lightMode=false }) {
     {
       emoji: "🏆",
       title: "Always See the Cheapest Price",
-      subtitle: `${BASE_PRODUCTS.length}+ products, 6 stores, one price shown first`,
-      body: "Every product automatically shows you the lowest price in Jersey right now. Tap the store pill on any item to see how all 6 stores compare, ranked cheapest to most expensive.",
+      subtitle: `${BASE_PRODUCTS.length.toLocaleString('en-GB')} products listed, 6 stores, one price shown first`,
+      body: "Every product automatically shows you the lowest price we have for it. Tap the store pill on any item to see every shop we have a price for, ranked cheapest to most expensive.",
       bg: "linear-gradient(135deg,#0c1445 0%,#1e3a8a 100%)",
       bottomBg: "#0c1445",
       accent: "#93c5fd",
@@ -23759,7 +23759,7 @@ const FEATURES = [
   },
   {
     icon:"🔍", title:"Search & Sort",
-    desc:`Search across all ${BASE_PRODUCTS.length}+ products instantly. Sort by cheapest price, biggest saving, A–Z, or category.`
+    desc:`Search across all ${BASE_PRODUCTS.length.toLocaleString('en-GB')} products instantly. Sort by cheapest price, biggest saving, A–Z, or category.`
   },
   {
     icon:"➕", title:"Add Your Own Items",
