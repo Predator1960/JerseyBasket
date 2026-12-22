@@ -165,6 +165,22 @@ console.log(JSON.stringify(stats));
 const byCat = {}; newRows.forEach(r => byCat[r.cat] = (byCat[r.cat] || 0) + 1); console.log('new by app category', JSON.stringify(byCat));
 console.log('PROTECTED (receipt-sourced, kept) '+protectedLog.length);protectedLog.forEach(x=>console.log('  '+x));console.log('\nBIG MOVES (>1.6x or <0.6x) ' + bigMoves.length); bigMoves.slice(0, 60).forEach(x => console.log('  ' + x));
 if (process.argv.includes('--list')) { console.log('\nNEW:'); newRows.forEach(r => console.log(`  [${r.cat}] ${r.name} £${r.price}${r.comment ? ' // ' + r.comment : ''}`)); }
+// Reworded names: Co-op renames products between captures, and a plain name match then adds them twice (22 Dec 2026: 223 of 581 "new" ones).
+// List every new product that looks like a Co-op row this feed did NOT match (same words + a shared size, or same price). Real repeats go in aliases.json.
+const STOP = new Set('the a of and in with pack multipack x each co op coop cans can bottle adult from standard flavour'.split(' '));
+const words = n => new Set(norm(n).replace(/[^a-z0-9.% ]/g, ' ').split(/\s+/).filter(t => t.length > 1 && !/^\d/.test(t) && !STOP.has(t)));
+const sizes = n => (norm(n).match(/\d+(\.\d+)?/g) || []).map(Number).filter(v => v > 9);
+const leftIx = new Map();
+P.filter(p => !touched.has(p.id)).map(p => ({ p, w: words(p.name), k: sizes(p.name) })).forEach(o => o.w.forEach(t => { const a = leftIx.get(t) || []; a.push(o); leftIx.set(t, a); }));
+const reworded = [];
+for (const r of newRows) {
+  const a = words(r.name), k = sizes(r.name), n = new Map(); let best = null, bs = 0;
+  a.forEach(t => (leftIx.get(t) || []).forEach(o => n.set(o, (n.get(o) || 0) + 1)));
+  for (const [o, c] of n) { const j = c / (a.size + o.w.size - c), sz = k.some(v => o.k.includes(v)), pr = Math.abs((o.p.prices.coop || 0) - r.price) < 0.005; const s = j + (pr ? 0.2 : 0); if (((sz && j >= 0.55) || (pr && j >= 0.38)) && s > bs) { bs = s; best = o.p; } }
+  if (best) reworded.push(`  "${r.name}": ${best.id},   // £${r.price}  <=>  ${best.name} £${best.prices.coop || 0}`);
+}
+console.log('\nREWORDED? ' + reworded.length + ' new products look like rows we already have:'); reworded.forEach(x => console.log(x));
+if (APPLY && reworded.length && !process.argv.includes('--reviewed')) { console.log('\nSTOPPED, nothing written. Put the true repeats in aliases.json, then run again with --apply --reviewed.'); process.exit(1); }
 if (APPLY) {
   const s = lines.findIndex(l => l.startsWith('const BASE_PRODUCTS = ['));
   const c = lines.findIndex((l, i) => i > s && l.startsWith('];'));

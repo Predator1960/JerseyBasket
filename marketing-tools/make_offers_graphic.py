@@ -73,7 +73,7 @@ p1, p2 = "Tap Special Offers at  ", "jerseybasket.je"
 w1, w2 = d.textlength(p1, font=f), d.textlength(p2, font=f)
 d.text((540 - (w1 + w2) / 2, 1186), p1, font=f, fill=(50, 30, 0), anchor="lm")
 d.text((540 - (w1 + w2) / 2 + w1, 1186), p2, font=f, fill=(140, 40, 10), anchor="lm")
-d.text((540, 1276), "Free  ·  no sign-up  ·  19,000+ products", font=font("segoeuib.ttf", 27), fill="white", anchor="mm")
+d.text((540, 1276), "Free  ·  no sign-up  ·  18,500+ products", font=font("segoeuib.ttf", 27), fill="white", anchor="mm")
 d.text((540, 1314), "Offers seen 22 December 2026. They can change or sell out, so check in store.", font=font("segoeui.ttf", 22), fill=(215, 232, 224), anchor="mm")
 g.img.save(out)
 print("saved", out)

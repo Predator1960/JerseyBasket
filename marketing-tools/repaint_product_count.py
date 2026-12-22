@@ -4,9 +4,9 @@ Edit NEW and the output names, then: python marketing-tools/repaint_product_coun
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = "C:/JerseyBasket/JERSEYBASKET/"
-NEW = "19,000+"
+NEW = "18,500+"
 JOBS = [  # source, output, box to clear, box for the number, clean background sample point
-    ("Facebook Cover Photo - 17000 products + 3000 users.jpg", "Facebook Cover Photo - 19000 products + 3000 users.jpg",
+    ("Facebook Cover Photo - 17000 products + 3000 users.jpg", "Facebook Cover Photo - 18500 products + 3000 users.jpg",
      (155, 122, 200, 138), (156.7, 124.2, 197.3, 136.6), (208, 130)),
     ("Advert fb instagram Tracy Lee 15-11-26.jpg", "Advert fb instagram Tracy Lee 22-12-26.jpg",
      (114, 203, 226, 239), (116.9, 206.3, 221.3, 237.2), (232, 220)),

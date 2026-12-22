@@ -2793,7 +2793,7 @@ const BASE_PRODUCTS = [
   {id:1408,name:"Echo Falls White Wine 75cl",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(7.35,[-7.35,-7.35,-7.35,-7.35,-0.35,-7.35]), upd:"11 Nov"},
   {id:1409,name:"Hardys VR Chardonnay 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-0.45,-8.95]), upd:"11 Nov"},
   {id:1410,name:"Hardys VR Pinot Grigio 750ml",                    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-0.45,-8.95]), upd:"11 Nov"},
-  {id:1411,name:"Hardys Voyage Chardonnay 750ml",                  cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:7,alliance:9.99}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // alliance offer £7.70 seen 22 Dec, normal price 9.99
+  {id:1411,name:"Hardys Voyage Chardonnay 750ml",                  cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:7,alliance:9.99}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // alliance offer £7.70 seen 22 Dec, normal price 9.99 | members £5.50 until 05/01/27
   {id:1412,name:"Kumala Cape Classic White Wine 750ml",             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(7.35,[-7.35,-7.35,-7.35,-7.35,-1.35,-7.35]), upd:"11 Nov", oos:["iceland"]},
   {id:1413,name:"Kumala Chenin Blanc 750ml",                       cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.49,alliance:0}, upd:"11 Nov"}, // iceland offer £7.35 seen 22 Dec, normal price 8.49
   {id:1414,name:"Jack Rabbit Chardonnay 750ml",                    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-0.45,-0.45]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
@@ -2826,7 +2826,7 @@ const BASE_PRODUCTS = [
   {id:1442,name:"McGuigan Black Label Malbec 75cl",                cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.79,alliance:8.79}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £7.70 seen 22 Dec, normal price 8.79 | iceland offer £7.35 seen 22 Dec, normal price 8.79
   {id:1443,name:"KWV Classic Collection Shiraz 750ml",             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-6.85,-6.85,-6.85,-6.85,0.4,0.5]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland"]},
   {id:1444,name:"Mad Fish Shiraz 750ml",                           cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(10.00,[-10,-10,-10,-10,-3,-3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
-  {id:1446,name:"Campo Viejo Tempranillo 187ml",                   cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(3.45,[-0.95,-3.45,-3.45,-3.45,-0.2,-0.2]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["coop","iceland"]},
+  {id:1446,name:"Campo Viejo Tempranillo 187ml",                   cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(3.45,[-0.95,-3.45,-3.45,-3.45,-0.2,-0.2]), upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:1447,name:"KWV Classic Merlot 75cl",                         cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-6.85,-6.85,-6.85,-6.85,0.4,0.5]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:1448,name:"KWV Classic Collection Cabernet Sauvignon 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-6.85,-6.85,-6.85,-6.85,0.4,0.5]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland"]},
   {id:1449,name:"Terre Di Faiano Primitivo Organic Wine 75cl",     cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(11.10,[-11.10,-11.10,-11.10,-11.10,-0.55,-0.6]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
@@ -2847,7 +2847,7 @@ const BASE_PRODUCTS = [
   {id:1464,name:"McGuigan Gold Label Shiraz 75cl",                 cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(9.45,[-9.45,-9.45,-9.45,-9.45,-2.45,-9.45]), upd:"11 Nov", oos:["iceland"]},
   {id:1465,name:"Hardys Varietal Range Shiraz 750ml",              cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-0.45,-8.95]), upd:"11 Nov"},
   {id:1466,name:"Kumala Pinotage 750ml",                           cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-2.45,-8.95]), upd:"11 Nov"},
-  {id:1467,name:"Hardys Voyage Shiraz 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:9.99,alliance:9.99}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £7.70 seen 22 Dec, normal price 9.99 | iceland offer £7.35 seen 22 Dec, normal price 9.99
+  {id:1467,name:"Hardys Voyage Shiraz 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:9.99,alliance:9.99}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £7.70 seen 22 Dec, normal price 9.99 | iceland offer £7.35 seen 22 Dec, normal price 9.99 | members £5.50 until 05/01/27
   {id:1468, name:"De Vina Non-Alcoholic Sparkling Red Grape 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 2.65 from Snappy Shopper (De Vina Non-Alcoholic Sparkling Red Grape Drink 75cl); was guessed 2.65
   {id:1471,name:"Oyster Bay Hawkes Bay Merlot 75cl",               cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(12.10,[-12.10,-12.10,-12.10,-12.10,-0.6,-0.6]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1472,name:"Echo Falls Shiraz 750ml",                         cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-0.45,-8.95]), upd:"11 Nov"},
@@ -3298,7 +3298,7 @@ const BASE_PRODUCTS = [
   {id:2011,name:"Heinz Beanz Tikka Creamy 390g",                    cat:"🍝 Pantry",     icon:"🫘", prices:sp(1.40,[-1.40,-1.40,-1.40,-1.40,0.45,-1.40]), upd:"21 Sep"},
   {id:2012,name:"Heinz Beanz Cheesy 390g",                          cat:"🍝 Pantry",     icon:"🫘", prices:sp(2.55,[-2.55,-2.55,-2.55,-2.55,0,-2.55]), upd:"11 Nov"},
   {id:2013, name:"Heinz Beanz with Richmond Pork Sausages 415g", cat:"🍝 Pantry", icon:"🫘", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.55,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 2.70 from Snappy Shopper (Heinz Beanz in A Rich Tomato Sauce with Richmond Pork Sausages 415g); was guessed 2.65
-  {id:2014, name:"Heinz Beanz Barbecue 390g", cat:"🍝 Pantry", icon:"🫘", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:1.8,alliance:0}, upd:"11 Nov", upds:{iceland:"11 Nov",coop:"11 Nov"}}, // 4 Dec: Co-op 1.90 from feed 11 Nov (Heinz Baked Beans Barbecue 390g); was guessed 1.90
+  {id:2014, name:"Heinz Beanz Barbecue 390g", cat:"🍝 Pantry", icon:"🫘", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:1.8,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // 4 Dec: Co-op 1.90 from feed 11 Nov (Heinz Baked Beans Barbecue 390g); was guessed 1.90
   {id:2015,name:"Branston Baked Beans with Sausages 405g",          cat:"🍝 Pantry",     icon:"🫘", prices:{coop:1.69,morrisons:0,ms:0,waitrose:0,iceland:1.65,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:2016, name:"Heinz Beanz Family Pack 6x415g", cat:"🍝 Pantry", icon:"🫘", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.75,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 7.10 from Snappy Shopper (Heinz Beanz in a Rich Tomato Sauce Family Pack 6 x 415g); was guessed 5.95
   {id:2018, name:"Heinz Baked Beans 3x200g", cat:"🍝 Pantry", icon:"🫘", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.2,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 3.40 from Snappy Shopper (Heinz Baked Tinned Beans in Tomato Sauce 3 x 200g); was guessed 3.35
@@ -4171,7 +4171,7 @@ const BASE_PRODUCTS = [
   {id:2986, name:"Co-op Served Slow Cooked BBQ Pulled Pork 425g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:2987, name:"Shaken Udder Strawberry Dream Milkshake 750ml", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // special offer £2.10 until 29/12/26
   {id:2988, name:"Co-op Space to Thrive British Chicken Drumsticks 750g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:3.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.75 until 29/12/26
-  {id:2989, name:"Co-op Honest Value 4 British Beef Sizzle Steaks 300g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:2989, name:"Co-op 4 Beef Sizzle Steaks 300g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £4.95 until 29/12/26
   {id:2990, name:"Co-op 2 Breaded Haddock 270g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:3.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 12 Dec 10:19): Cp 2 Brd Hdk Fillets 3.55
   {id:2991, name:"Co-op Plant Based Southern Fried No-Chicken Tenders 190g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:2992, name:"Cathedral City Our Mature Cheddar 550g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:6.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 12 Dec 10:19): Cath City Mat Chd 6.55 | members £4.99 until 03/01/27
@@ -4188,7 +4188,7 @@ const BASE_PRODUCTS = [
   {id:3003, name:"The Laughing Cow 8 Light Creamy Spreadable Cheese Triangles 120g 0.12KG", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3004, name:"Bertolli 450g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:3.45,morrisons:0,ms:0,waitrose:2.9,iceland:3.55,alliance:3.75}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"28 Nov",iceland:"11 Nov",alliance:"15 Oct"}, oos:["alliance","iceland"]}, // Waitrose branch: St Helier 334 (Jason L receipt 16 Nov 12:27): BERTOLLI OLIVE SPR 3.66 (size assumed 450g) | Waitrose branch: St Helier 334 (Jason L receipt 21 Nov 09:57): BERTOLLI OLIVE SPR 2.90 at the till (size not printed) | Waitrose branch: St Helier 334 (Jason L receipt 28 Nov 10:19): BERTOLLI OLIVE SPR 2.90 (tub size not printed) | special offer £2.65 until 29/12/26
   {id:3005, name:"Onken Cherry 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.15 seen 22 Dec, normal price 2.45 | iceland offer £2.10 seen 22 Dec, normal price 2.45
-  {id:3006, name:"Dairylea Dunkers Jumbo Tubes Cheese Snack 3 pack Multipack (3 x 41g) 123 g 123G", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", upds:{coop:"10 Oct"}}, // 5 Dec: guessed Iceland price 2.25 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
+  {id:3006, name:"Dairylea Dunkers Jumbo Tubes Cheese Snack 3 pack Multipack 123 g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // 5 Dec: guessed Iceland price 2.25 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
   {id:3007, name:"Activia Strawberry Gut Health Fruit Yoghurt Multipack 4x115g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:3.35,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"5 Dec"}, oos:["iceland"]}, // 5 Dec: Iceland 3.55 from Snappy Shopper (Activia Strawberry Gut Health Yoghurt Multipack 4x115g); was guessed 3.55
   {id:3008, name:"Activia Rhubarb Gut Health Fruit Yoghurt Multipack 4x115g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:3.35,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"5 Dec"}, oos:["iceland"]}, // Co-op branch: Five Oaks (Jason L receipt 10 Nov 12:02): D Act Rhub 4X115g 3.10 | Co-op branch: Five Oaks (Jason L receipt 21 Nov 10:31): D Act Rhub 4X115g 2 @ 1.85 (offer) | 5 Dec: Iceland 3.55 from Snappy Shopper (Activia Rhubarb Gut Health Yoghurt Multipack 4x115g); was guessed 3.55 | Co-op Millennium Park (receipt 12 Dec 10:19): D Act Rhub 4X115g 3.10
   {id:3009, name:"Activia Cherry Fat Free No Added Sugar Gut Health Fruit Yoghurt Multipack 4x115g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:3.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // iceland offer £2.3 seen 10 Oct
@@ -4197,7 +4197,7 @@ const BASE_PRODUCTS = [
   {id:3012, name:"Frubes Kids Strawberry, Red Berry & Peach Flavour Yoghurt Tubes 9 x 37g 9X37G", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.8}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]},
   {id:3013, name:"Co-op Irresistible Triple Cook Thick Cut Chunky Chips 360g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:3.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3014, name:"Co-op Tenderstem Broccoli & Fine Beans 200g", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
-  {id:3015, name:"Dairylea Cheese Slices 8 Slices Multipack (8 x 18.75g) 150 g 150G", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // Co-op branch: Five Oaks (Jason L receipt 21 Nov 10:31): Dairylea Slices 1.85
+  {id:3015, name:"Dairylea Cheese Slices 8 Slices Multipack 150 g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Five Oaks (Jason L receipt 21 Nov 10:31): Dairylea Slices 1.85
   {id:3016, name:"Philadelphia Light Soft Cheese Mini Tubs 140g (4 x 35g)", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:3017, name:"Tofoo & Co. Naked Tofu 280g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3018, name:"Richmond 12 Skinless Pork Sausages 319g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (receipt 4 Dec 16:48): RCHMND S/LESS SAUS 2.85
@@ -4241,7 +4241,7 @@ const BASE_PRODUCTS = [
   {id:3056, name:"Co-op Irresistible Nocellara Olives 130g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3057, name:"Co-op Tangy Tomato & Basil Pasta Salad 225g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:2.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3058, name:"Co-op Green Vegetable Medley 250g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.75 until 29/12/26
-  {id:3059, name:"Philadelphia Light Soft Cream Cheese The same great taste with 40% Less Fat Tub 165 g 165G", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:2}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:3059, name:"Philadelphia Light Soft Cream Cheese The same great taste with 40% Less Fat Tub 165 g 165G", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:2}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:3060, name:"Co-op Fat Free Natural Yogurt 500g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3061, name:"Co-op Irresistible Rhubarb & Custard West Country Yogurt 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:3062, name:"Ginsters Smoked Ham & Cheddar Pastry Toastie 130g", cat:"🥗 Deli & Salads", icon:"🥧", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -4356,7 +4356,7 @@ const BASE_PRODUCTS = [
   {id:3171, name:"Co-op Spinach Rocket & Watercress 80g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.25 until 29/12/26
   {id:3172, name:"Co-op 4 Hand Picked Unwaxed Lemons 4S", cat:"🥦 Fruit & Veg", icon:"🍏", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: St Peter's Village (Sandra B receipt 15 Nov 11:22): Cp Unwaxed Lemon 2.60 (members 1.95) | members 1.95 (15 Nov 2026) | members £1.95 until 29/12/26
   {id:3173, name:"Co-op Baby Leaf with Rocket Salad 100g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.25 until 29/12/26
-  {id:3174, name:"Co-op Mashed Potato 400g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // Co-op branch: Don Street (receipt 10 Nov 13:37, Mary C): Cp Mashed Potato 2 x 1.60; members 1.40 (seen 10 Nov, expiry date unknown) | members £1.40 until 17/11/26
+  {id:3174, name:"Co-op British Mashed Potato 400g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Don Street (receipt 10 Nov 13:37, Mary C): Cp Mashed Potato 2 x 1.60; members 1.40 (seen 10 Nov, expiry date unknown) | members £1.40 until 29/12/26
   {id:3175, name:"Co-op Tenderstem Broccoli 180g", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.10 until 29/12/26
   {id:3176, name:"Co-op Pineapple Chunks 300g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3177, name:"Co-op Baking Potatoes EACH", cat:"🥦 Fruit & Veg", icon:"🥕", prices:{coop:0.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: St Peter's Village (Sandra B receipt 15 Nov 11:22): Cp Loose B Potato 0.55 (members 0.35) | members 0.35 (15 Nov 2026) | Co-op branch: St Peter's Village (Sandra B receipt 19 Nov 09:05): Cp Loose B Potato 0.55 (members 0.35) | members £0.35 until 29/12/26
@@ -4435,7 +4435,7 @@ const BASE_PRODUCTS = [
   {id:3249, name:"Co-op Irresistible 9 Month Matured Queso Manchego P.D.O. 175g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:5.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3250, name:"Pilgrims Choice Mature Cheddar 550g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3251, name:"Co-op Ricotta 250g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:3252, name:"Müller Myprotein Salted Caramel Flavor Mousse 200g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2.95,alliance:2.5}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:3252, name:"Müller Myprotein Salted Caramel Flavor Mousse 200g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2.95,alliance:2.5}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:3253, name:"Co-op British Chicken Biryani 400g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:4.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3254, name:"Co-op Three Cheese Pasta Melt 750g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:5.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3255, name:"Philadelphia Original Soft Cheese Family Pack 280g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:3.79,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
@@ -4717,7 +4717,7 @@ const BASE_PRODUCTS = [
   {id:3535, name:"Co-op Italian Menu Carbonara Sauce 300g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3536, name:"Co-op Hunters Chicken with Paprika Spiced Potatoes 350g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:4.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3537, name:"Co-op British Beef Cottage Pie 400g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:4.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:3538, name:"Cо-ор Garlic Bread Slices 220g", cat:"🥗 Deli & Salads", icon:"🍕", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:3538, name:"Co-op Garlic Bread Slices 220g", cat:"🥗 Deli & Salads", icon:"🍕", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3539, name:"Co-op Meatballs & Spaghetti in a Tomato Sauce 400g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:4.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3540, name:"Co-op Irresistible Rich & Tender Luxury Lasagne Al Forno 700g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:8.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:3541, name:"Co-op Irresistible King Prawn Chicken & Chorizo Paella 400g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -4986,7 +4986,7 @@ const BASE_PRODUCTS = [
   {id:3672, name:"Warburtons Original Seeded Batch 400g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.20 until 29/12/26
   {id:3673, name:"Warburtons Farmhouse 400g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"8 Oct"},
   {id:3674, name:"Warburtons Baker's White Bloomer 800g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"14 Nov"}, // members £1.80 until 01/12/26 | Co-op branch: Five Oaks (Laura receipt 14 Nov 18:12): Warburtons Wht Blmr 2.10; members £1.80
-  {id:3675, name:"Warburtons Mega Thick Toastie Soft & Sliced White Loaf 800g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £1.50 until 01/12/26
+  {id:3675, name:"Warburtons Mega Thick Toastie 800g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.50 until 29/12/26
   {id:3676, name:"Bolands Jam Mallows 250g", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:3677, name:"Co-op Bakery 4 All Butter Croissants 194G", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3678, name:"Co-op Bakery 4 Pains Au Chocolat 250G", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (Claire E receipt 16 Nov 18:48): Cp Bttr Pain Au Chc 2.69 | Co-op branch: Five Oaks (receipt 8 Dec 10:55): CP BTTR PAIN AU CHC 2.69
@@ -5114,7 +5114,7 @@ const BASE_PRODUCTS = [
   {id:7110, name:"No.1 2 Brioche Rolls 2S", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:1.60,iceland:0,alliance:0}, upd:"30 Jul"},
   {id:7111, name:"Warburtons Crumpets 6S", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:1.38,ms:0,waitrose:1.28,iceland:0,alliance:0}, upd:"26 Nov", upds:{waitrose:"13 Nov",morrisons:"26 Nov"}}, // Waitrose St Helier shopper receipt 6 Nov (Katrina B, staff card, pre-discount prices): WARBURTONS CRUMPETS 1.28 (size not confirmed) | Waitrose branch: St Saviour 332 (Katrina B receipt 13 Nov): WARBURTONS CRUMPETS 1.28 | Morrisons branch: Daily St Ouen (Katrina B receipt 26 Nov 12:57): WARBURTONS CRUMPETS 1.38
   {id:7112, name:"Jason's White Sourdough 580g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.3,morrisons:0,ms:0,waitrose:2.35,iceland:0,alliance:2.85}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"30 Jul",alliance:"11 Nov"}, oos:["coop"]},
-  {id:7113, name:"Jason's Sourdough The Great White 450g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:2.73,iceland:0,alliance:0}, upd:"14 Nov"}, // Waitrose branch: Red Houses 336 (Sandra B receipt 14 Nov 13:28): JASONS SDGH GREAT WH 2.73 (was 2.35)
+  {id:7113, name:"Jason's Sourdough The Great White 450g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.3,morrisons:0,ms:0,waitrose:2.73,iceland:0,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"14 Nov"}, oos:["coop"]}, // Waitrose branch: Red Houses 336 (Sandra B receipt 14 Nov 13:28): JASONS SDGH GREAT WH 2.73 (was 2.35)
   {id:7114, name:"No.1 2 Butter Croissants 2S", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:0,morrisons:0,ms:0,waitrose:2.50,iceland:0,alliance:0}, upd:"30 Jul"},
   {id:7115, name:"Waitrose 4 Milk Buns 4S", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:1.60,iceland:0,alliance:0}, upd:"30 Jul"},
   {id:7116, name:"Hovis Seed Sensations Multiseeded Sliced Bread 400g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:1.00,iceland:0,alliance:0}, upd:"30 Jul"},
@@ -5538,7 +5538,7 @@ const BASE_PRODUCTS = [
   {id:3788, name:"Birds Eye 8 Wonderful Cod Breaded Fish Fingers 240g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £3.65 until 29/12/26
   {id:3789, name:"Whitby Seafoods Jumbo Wholetail Scampi 200g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3790, name:"Young's 4 Cod Fish Cakes 200g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:3791, name:"Young's 4 Chip Shop Omega 3 Fish Fillets 400g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:6.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:3791, name:"Young's Chip Shop 4 Omega 3 Fish 100% Fillets 400g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:6.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3792, name:"Co-op Irresistible Jumbo King Prawns 200g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:5.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3793, name:"Birds Eye 2 Battered Alaska Pollock Fish Fillets 200g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3794, name:"Co-op Frozen Lightly Dusted Salt and Black Pepper Sole Fillets 225g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -5720,8 +5720,8 @@ const BASE_PRODUCTS = [
   {id:3975, name:"Wagamama Teriyaki Noodles 74g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 01/12/26
   {id:3976, name:"Itsu Noodles & Broth Chicken Ramen 64g 64EACH", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3977, name:"Itsu Noodles & Broth Spicy Chicken 64g 64EACH", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:3978, name:"Dolmio Classics Rigatoni Bolognese 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.63 until 01/12/26
-  {id:3979, name:"Dolmio Classics Meatballs Fusilli 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.63 until 01/12/26
+  {id:3978, name:"Dolmio Classics Rigatoni Bolognese Microwave Instant Pasta Meal 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:3979, name:"Dolmio Classics Meatballs Fusilli Microwave Instant Pasta Meal 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:3980, name:"Ben's Original Street Food Chow Mein Style 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:3981, name:"Ben's Original Street Food Japanese Teriyaki Style 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:3982, name:"MAGGI 3 Minute Instant Noodles Chicken Flavour 4 x 59g 4X59.2G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2.2,alliance:2.2}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
@@ -5921,7 +5921,7 @@ const BASE_PRODUCTS = [
   {id:4185, name:"Branston Piccalilli 360g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.89,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:3.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
   {id:4187, name:"Branston Original Pickle 520g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.95,morrisons:0,ms:0,waitrose:2.85,iceland:3.25,alliance:3.25}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"30 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // Waitrose branch: Red Houses 336 (Sandra B receipt 30 Nov 14:35): BRANSTON ORIG PICKLE 2.85
   {id:4189, name:"Branston Small Chunk Pickle 360g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // 5 Dec: guessed Waitrose 2.40 removed (no Jersey price source) | Co-op Millennium Park (receipt 13 Dec 09:34): Cb Brn Sml Chnk Pick 2.49
-  {id:4191, name:"Cooks&Co Duck Fat 200g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
+  {id:4191, name:"Cooks&Co Duck Fat 200g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:4.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
   {id:4192, name:"Nando's Medium Peri-Peri Sauce 125g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.95}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // members £2.00 until 29/12/26
   {id:4193, name:"Nando's Mild Peri-Peri Mayo 265g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:3,alliance:3.05}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:4194, name:"Nando's Perinaise Peri-Peri Mayo Hot 265g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -5949,7 +5949,7 @@ const BASE_PRODUCTS = [
   {id:4216, name:"Nando's Perinaise Peri-Peri Mayo Mild 465g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.99,morrisons:0,ms:0,waitrose:0,iceland:4.85,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:4217, name:"Cholula Original Hot Sauce 150ml", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4218, name:"Filippo Berio Classico 250ml", cat:"🍝 Pantry", icon:"🍝", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:4219, name:"Hellmann's Chunky Burger Sauce 250ml 258G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4219, name:"Hellmann's Chunky Burger Sauce Squeeze 250ml", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4220, name:"Nutella B-Ready 6 Ferrero 132g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.89,morrisons:0,ms:0,waitrose:0,iceland:3.2,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"5 Dec"}}, // 5 Dec: Iceland 3.40 from Snappy Shopper (Nutella B-Ready 6 Ferrero Piece 132g); was guessed 3.35
   {id:4221, name:"Jacob's TUC Original Snack Crackers 150g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2,morrisons:0,ms:0,waitrose:1.9,iceland:1.85,alliance:1.9}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"14 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // Waitrose branch: St Helier 334 (Lucy D receipt 14 Nov 14:00): TUC ORIGINAL CRACKER 1.90 (size assumed 150g) | Waitrose branch: St Helier 334 (Jason L receipt 14 Nov 10:11): TUC ORIGINAL CRACKER 1.90 | Co-op Millennium Park (receipt 12 Dec 10:19): Jcbs Tuc Cr 150G 1.30 (was £2.00) | special offer £1.30 until 29/12/26
   {id:4222, name:"McVitie's 18 Jaffa Cakes The Original Twin Pack 18S", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.94 until 29/12/26
@@ -6009,9 +6009,9 @@ const BASE_PRODUCTS = [
   {id:4276, name:"Ritz Original Crackers Box 150 g 150G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.69,morrisons:0,ms:0,waitrose:1.56,iceland:1.85,alliance:1.9}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"28 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // Waitrose branch: St Helier 334 (Lucy D receipt 28 Nov 16:58): RITZ CRACKERS 1.56 (box size not printed)
   {id:4277, name:"Barny 5 pack Chocolate Soft Baked Bears 125g (5 X 25g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:2.3,alliance:2.3}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:4278, name:"LU Le Petit Beurre Butter & Salt Biscuits Tray 167 g 167G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Five Oaks (Jason L receipt 21 Nov 10:31): Lu Pet Beurr 167G 1.31 at the till | Co-op branch: Five Oaks (Jason L receipt 25 Nov 12:32): Lu Pet Beurr 167G 1.31 at the till (offer, regular price kept)
-  {id:4279, name:"Belvita Milk & Cereal Biscuit Snack Bars Multipack 125g (5 x 45g) 225G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.55}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
-  {id:4280, name:"Belvita Honey & Nut with Chocolate Chips Cereal Snack Bars Multipack 225g (5 x 45g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.55,alliance:2.55}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:4281, name:"Belvita Soft Bakes Chocolate Chip Cereal Snack Bars Multipack 250g (5 x 50g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4279, name:"Belvita Milk & Cereal Biscuit Snack Bars Multipack 125g (5 x 45g) 225G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.55}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // special offer £1.58 until 29/12/26
+  {id:4280, name:"Belvita Honey & Nut with Chocolate Chips Cereal Snack Bars Multipack 225g (5 x 45g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.55,alliance:2.55}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.58 until 29/12/26
+  {id:4281, name:"Belvita Soft Bakes Chocolate Chip Cereal Snack 5 Bar Pack 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4282, name:"OREO Double Creme Cocoa Sandwich Cookies 11 cookies 154 g 157G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:4283, name:"OREO Original Vanilla Sandwich Cookies 14 cookies 154 g 154G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:4284, name:"Nutella 12 Biscuits 166g 173G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -6045,7 +6045,7 @@ const BASE_PRODUCTS = [
   {id:4312, name:"Co-op Irresistible All Butter Triple Chocolate Cookies 200g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4313, name:"Co-op Sea Salt & Black Pepper Cracker 185g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4314, name:"Co-op a Cracking Sea Salt Cracker 185g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:4315, name:"Co-op Delighfully Dunkable Malted Milk 200g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4315, name:"Co-op Delightfully Dunkable Malted Milk 200g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4316, name:"Jacob's Smoked Paprika Flavour Bites 125g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:4317, name:"McVitie's 7 Gold Bars 124g 7PACK", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.6}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
   {id:4318, name:"McVitie's Digestives Milk Chocolate the Caramel One 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:2.95,alliance:0}, upd:"11 Nov", upds:{iceland:"11 Nov",coop:"11 Nov"}}, // 4 Dec: Co-op 2.95 from feed 11 Nov (McVitie's Digestives The Caramel One with a Milk Chocolate Flavour Coating 250g); was guessed 1.85
@@ -6064,8 +6064,8 @@ const BASE_PRODUCTS = [
   {id:4331, name:"Nature Valley Crunchy Dipped Milk Chocolate Flavour 8 x 20g (160g) 8X20G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:4332, name:"Crosta Mollica Black Olive Grissini Breadsticks 140g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4333, name:"Crosta Mollica Classic Torinesi Breadsticks 120g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.95}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]},
-  {id:4334, name:"Cadbury Brunch Oats Chocolate Chip Cereal Bars, 4 Pack Multipack 112g (4 x 28g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", upds:{coop:"10 Oct"}}, // special offer £1.05 until 01/12/26 | 5 Dec: guessed Iceland price 2.00 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
-  {id:4335, name:"Cadbury Brunch Oats Raisin Chocolate Cereal Bars, 4 Pack Multipack 112g (4 x 28g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4334, name:"Cadbury Brunch Oats Chocolate Chip Cereal Bars 4 Pack 112g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // 5 Dec: guessed Iceland price 2.00 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
+  {id:4335, name:"Cadbury Brunch Oats Raisin Chocolate Cereal Bars 4 Pack 112g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4336, name:"Cadbury Brunch Light Orange Chocolate Cereal Bars 4 Pack Multipack 104g (4 x 26g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:4337, name:"Cadbury Timeout 5-pack Milk Chocolate Wafer Biscuit Bars Multipack (5x 18g bars) 90 g 90G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:1.9}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:4338, name:"Cadbury Biscuits 125g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.58 until 29/12/26
@@ -6125,7 +6125,7 @@ const BASE_PRODUCTS = [
   {id:4393, name:"Fuel10K Cocoa Crunchy Hoops 350g (10 x 35g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.63,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:4394, name:"Fuel10K Chocolate Porridge 210g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.31,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:4395, name:"Fuel10K Golden Syrup Flavour Porridge 210g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.31,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
-  {id:4396, name:"Jordans Protein Boost Granola Chocolate & Hazelnut 400g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.90 until 01/12/26
+  {id:4396, name:"Jordans Protein Granola Chocolate & Hazelnut 400g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4397, name:"Kellogg's Choco Hazelnut Flavour High Protein Bites 400g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:4.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4398, name:"Huel Chocolate Fudge Brownie Complete Nutrition Bar 55g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2.65,alliance:2.65}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // 4 Dec: guessed Co-op price 2.65 removed (no same-size match in Co-op feed 11 Nov)
   {id:4399, name:"Kellogg's Bluey Multigrain Cereal 350g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:4.4,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]},
@@ -6176,7 +6176,7 @@ const BASE_PRODUCTS = [
   {id:4444, name:"Co-op Swiss Style Muesli 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:4445, name:"Co-op Golden Syrup Flavour Porridge 60g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park receipt 29 Oct: matches
   {id:4446, name:"Huel Chocolate Caramel Complete Nutrition Bar 55g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
-  {id:4447, name:"Cadbury Wispa Chocolate Bar 4 Pack Multipack (4x27.75g) 111 g 111.6G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4447, name:"Cadbury Wispa Chocolate Bar 4 Pack Multipack 111.6g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
   {id:4448, name:"Cadbury Dairy Milk Chocolate Bar 4 Pack Multipack 134 g 134G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
   {id:4449, name:"Smint 30 Peppermint Cleanbreath 21g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4450, name:"NUTELLA® & Go! Hazelnut Spread with Cocoa + Breadsticks 48g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.5}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"15 Oct"}},
@@ -6216,7 +6216,7 @@ const BASE_PRODUCTS = [
   {id:4484, name:"HARIBO Zingfest 150g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4485, name:"HARIBO Nostalgix 160g 175G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:1.55,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]}, // // iceland offer £0.85 seen 11 Nov
   {id:4486, name:"Polo Original The Mint with The Hole 4 x 34g (136g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
-  {id:4487, name:"Trebor Extra Strong Peppermint Mints Rolls 4 Pack 145g (4 x 36.4g) 146G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4487, name:"Trebor Extra Strong Peppermint Multipack 4 pack Multipack 145g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4488, name:"Cadbury Twirl Milk Chocolate 3 Pack Multipack 129 g 129G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:4489, name:"Cadbury Dairy Milk Caramel Nibbles Chocolate Large Sharing Bag 175 g 175G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:3.8,alliance:0}, upd:"11 Nov", upds:{iceland:"11 Nov",coop:"11 Nov"}}, // 4 Dec: Co-op 2.90 from feed 11 Nov (Cadbury Dairy Milk Caramel Nibbles Chocolate Sharing Bag 175 g); was guessed 4.00
   {id:4490, name:"Cadbury Dairy Milk Buttons Chocolate Large Sharing Bag 175 g 175G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:3.8,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
@@ -6284,9 +6284,9 @@ const BASE_PRODUCTS = [
   {id:4553, name:"Milky Way Magic Stars Milk Chocolate Bag 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: St Peter's Village (Sandra B receipt 19 Nov 09:05): Mlky Way Magic Stars 1.84 (special offer)
   {id:4554, name:"Cadbury Dairy Milk Chocolate Bar 180 g 180G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4555, name:"Cadbury Dairy Milk Wholenut Chocolate Bar 180 g 180G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:3.75,alliance:3.75}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:4556, name:"Cadbury Marvellous Creation Jelly Popping Candy Shells Chocolate Bar 160 g 160G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.10 until 01/12/26
+  {id:4556, name:"Cadbury Marvellous Creations Jelly Pop Candy Chocolate Bar 160g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4557, name:"After Eight Mint Dark Chocolate 300g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): After Eight Mnts 3.15 (special offer, regular price kept) | special offer £3.15 until 29/12/26
-  {id:4558, name:"Cadbury Oreo Chocolate 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:2.8}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:4558, name:"Cadbury Oreo Chocolate 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:2.8}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.84 until 29/12/26
   {id:4559, name:"Cadbury Curly Wurly Squirlies Chocolate Bag 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:2.8}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // special offer £1.84 until 29/12/26
   {id:4560, name:"Cadbury Dairy Milk Daim Chocolate Bar 120g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:2.3,alliance:1.9}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Millennium Park (Laura receipt 12 Nov 12:06): Cdm Daim # 2.50 (120g row) (price matched) | Co-op branch: Millennium Park (receipt 4 Dec 16:48): CDM DAIM # 2.50 | special offer £1.84 until 29/12/26
   {id:4561, name:"Cadbury Crunchie Chocolate Bar 4 Pack Multipack (4x32g) 128 g 128G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (Laura receipt 12 Nov 12:06): Cad Crunch 4Pk 1.84 on the receipt (row says 2.80), not changed | Co-op branch: Millennium Park (Laura receipt 12 Nov 12:06): Cad Crunch 4Pk 1.84 = members price (regular 2.80) | Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): Cad Crunch 4Pk 1.84 (special offer, regular price kept)
@@ -6311,9 +6311,9 @@ const BASE_PRODUCTS = [
   {id:4580, name:"Cadbury Crunchie Milk Chocolate Bar 40 g 40G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4581, name:"Cadbury Twirl Milk Chocolate Bar 43 g 43G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // Co-op Millennium Park Laura receipt 6 Nov: Cad Twirl 1.20 (43g bar assumed from price)
   {id:4582, name:"Milky Way Milk Chocolate Crispy Rolls 22.5g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:4583, name:"Sour Patch Kids Original Candy 120g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:4584, name:"Maynards Bassetts Jelly Babies Candy 130g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 01/12/26
-  {id:4585, name:"Maynards Bassetts Wine Gums Candy 130g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 01/12/26
+  {id:4583, name:"Sour Patch Kids Original Candy Bag 120G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
+  {id:4584, name:"Maynards Bassetts Fruit Flavoured Jelly Babies 130G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:4585, name:"Maynards Bassetts Wine Gums Sweets Bag 130g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4586, name:"Cadbury Dairy Milk Oreo Chocolate Bar 120 g 120G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
   {id:4587, name:"Mars Caramel & Milk Chocolate Bar 40g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4588, name:"Mars Duo Caramel & Milk Chocolate Bar 69g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park Laura receipt 6 Nov: Mars Duo 69G 1.60 | Co-op branch: Millennium Park (receipt 4 Dec 16:48): MARS DUO 69G 1.60 | Co-op branch: Millennium Park (receipt 11 Dec 11:33): Mars Duo 69G 1.60
@@ -6325,7 +6325,7 @@ const BASE_PRODUCTS = [
   {id:4594, name:"Snickers Peanut Multipack Chocolate Bars 4 x 40g 160G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park receipt 24 Oct: Snickers 4 Pack 1.84 per shopper (cheaper than the 2.55 regular price, treated as a special offer; end date not printed) | special offer £1.84 until 29/12/26
   {id:4595, name:"Cadbury Milk Tray Chocolate Pralines Gifting Box 312 g 312G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £4.73 until 29/12/26
   {id:4596, name:"KitKat Chunky 4 x 40g (160g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
-  {id:4597, name:"Toblerone Milk Chocolate Bar 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:2.55,alliance:2.55}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.90 until 20/10/26
+  {id:4597, name:"Toblerone Milk Chocolate Bar 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:2.55,alliance:2.55}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:4598, name:"Snickers Duo Peanut & Caramel Chocolate Bar 69g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.45}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // Co-op Millennium Park receipt 24 Oct matches | Co-op Millennium Park receipt 29 Oct: matches
   {id:4599, name:"M&M's Minis Milk Chocolate Bag 115g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4600, name:"Lindt Excellence Dark 70% Cocoa Chocolate Bar 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // 5 Dec: guessed Waitrose 3.50 removed (no Jersey price source)
@@ -6543,7 +6543,7 @@ const BASE_PRODUCTS = [
   {id:4821, name:"Kellogg's Fruit Winders Strawberry Flavour 5 x 17g 5X17G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:2.85,alliance:2.85}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:4822, name:"Co-op Home Baking Batter Mix 130g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4823, name:"Co Op Ready to Roll White Icing 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.09,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op St Brelade Laura receipt 6 Nov: Cp Rtr Icing 3.09 (was 2.99 on 10 Oct; size assumed unchanged)
-  {id:4824, name:"Co Op Dumpling Mix 150g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4824, name:"Co-op Home Baking Dumpling Mix 150g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4825, name:"Co-op Soft Pitted Dates 250g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4826, name:"Co Op Desiccated Coconut 200g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4827, name:"Co Op Ground Almonds 150g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -6582,7 +6582,7 @@ const BASE_PRODUCTS = [
   {id:4860, name:"Co-op Walnut Halves 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4861, name:"Taylor & Colledge Fairtrade Organic Vanilla Bean Extract 100ml", cat:"🍝 Pantry", icon:"🍝", prices:{coop:7.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:4862, name:"Co-op Vanilla Sponge Mix 400g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:4863, name:"Co Op Crumble Mix 227g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:4863, name:"Co-op Home Baking Crumble Mix 227g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4864, name:"Co Op Whole Almonds 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4865, name:"Co-Op Cashew Nuts 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4866, name:"Co-op Dark Chocolate Chunks 100g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -6621,11 +6621,11 @@ const BASE_PRODUCTS = [
   {id:4899, name:"Co Op Basmati Rice 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.79,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4900, name:"Co Op Long Grain Rice 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4901, name:"Ben's Original Sweet and Sour Extra Pineapple 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
-  {id:4902, name:"Dolmio Smooth Tomato Sauce for Bolognese 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.84,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"4 Dec", upds:{coop:"4 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Millennium Park (Claire E receipt 4 Dec 10:28): DLM BLGNS ST PST SCE 1.84 (was £2.85 on 11 Nov, may be a promo; smooth vs original not certain from till text)
-  {id:4903, name:"Dolmio Onion & Garlic Sauce for Bolognese 675g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £2.15 until 01/12/26
-  {id:4904, name:"Dolmio Sauce for Lasagne Tomato 675g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £2.15 until 01/12/26
-  {id:4905, name:"Dolmio Creamy Sauce for Lasagne 655g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £2.15 until 01/12/26
-  {id:4906, name:"Dolmio Sauce for Bolognese Original 675g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.25}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"15 Oct"}}, // members £2.15 until 01/12/26
+  {id:4902, name:"Dolmio Smooth Tomato Sauce for Bolognese 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Millennium Park (Claire E receipt 4 Dec 10:28): DLM BLGNS ST PST SCE 1.84 (was £2.85 on 11 Nov, may be a promo; smooth vs original not certain from till text) | special offer £1.84 until 29/12/26
+  {id:4903, name:"Dolmio Bolognese Onion and Garlic Pasta Sauce 675g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.15 until 29/12/26
+  {id:4904, name:"Dolmio Lasagne Red Tomato Pasta Sauce 675g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.15 until 29/12/26
+  {id:4905, name:"Dolmio Lasagne Creamy White Pasta Sauce 655g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.15 until 29/12/26
+  {id:4906, name:"Dolmio Sauce for Bolognese Original 675g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.25}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"15 Oct"}}, // members £2.15 until 29/12/26
   {id:4907, name:"Co-op Cook's Menu Cous Cous 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4908, name:"Co-op Mexican Menu Mild Salsa 280g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4909, name:"Co-op Italian Menu Tomato Sauce 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
@@ -6634,10 +6634,10 @@ const BASE_PRODUCTS = [
   {id:4912, name:"Co-op Mexican Menu Taco Seasoning Spice Mix 30g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park receipt 24 Oct matches
   {id:4913, name:"Ben's Original Sauce for Chilli Con Carne Medium 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:3.6,alliance:3.6}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:4914, name:"Ben's Original Sweet & Sour Tangy 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £2.10 until 01/12/26
-  {id:4915, name:"Dolmio Sauce for Lasagne Tomato 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:4915, name:"Dolmio Sauce for Lasagne Tomato 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.84 until 29/12/26
   {id:4916, name:"Co-op Italian Menu Wholewheat Fusilli 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4917, name:"Dolmio Creamy Sauce for Lasagne 440g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Millennium Park (Claire E receipt 4 Dec 10:28): DLM LSGN CWP SCE 440 1.84 (was £2.85 on 11 Nov, may be a promo) | special offer £1.84 until 29/12/26
-  {id:4918, name:"Dolmio Tomato & Basil Sauce for Meatballs 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:4918, name:"Dolmio Tomato & Basil Sauce for Meatballs 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.84 until 29/12/26
   {id:4919, name:"Co-op Italian Menu Macaroni 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £0.75 until 03/01/27
   {id:4920, name:"Co-op Italian Menu Lasagne Sheets 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £0.75 until 03/01/27
   {id:4921, name:"Co-op Italian Menu White Sauce 460g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -6681,8 +6681,8 @@ const BASE_PRODUCTS = [
   {id:4959, name:"Patak's The Original Butter Chicken Cooking Sauce 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.09,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4960, name:"Patak's The Original Jalfrezi Cooking Sauce 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.09,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:4961, name:"Sacla' Pesto Classic Basil 190g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:4962, name:"Dolmio Onion & Garlic Sauce for Bolognese 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:3.25,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // merged dup 13017 "Dolmio Bolognese Onion & Garlic Sauce for Bolognese 450g" 3 Dec
-  {id:4963, name:"Dolmio Original Sauce for Bolognese 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:4962, name:"Dolmio Onion & Garlic Sauce for Bolognese 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:3.25,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // merged dup 13017 "Dolmio Bolognese Onion & Garlic Sauce for Bolognese 450g" 3 Dec | special offer £1.84 until 29/12/26
+  {id:4963, name:"Dolmio Original Sauce for Bolognese 450g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.84 until 29/12/26
   {id:4964, name:"Co-op Italian Menu Fusilli 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 13 Dec 09:34): Cp Fusill Pasta Twst 0.95 | members £0.75 until 03/01/27
   {id:4965, name:"Co-op Italian Menu Penne 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £0.75 until 03/01/27
   {id:4966, name:"Co-op Italian Spaghetti 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £0.75 until 03/01/27
@@ -6747,7 +6747,7 @@ const BASE_PRODUCTS = [
   {id:5025, name:"Loyd Grossman 2 Flame Baked Pizza Bases 220g 2X110G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (Lucy D receipt 12-13 Nov): Lyd Gressn Pizza Base 2.80 (13 Nov 08:53) | Co-op branch: Millennium Park (Lucy D receipt 19 Nov 08:51): Lyd Grssmn Pzza Base 2.80 | Co-op branch: Millennium Park (Lucy D receipt 25 Nov 08:46): Lyd Grssmn Pzza Base 2.80
   {id:5026, name:"Napolina Penne 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
   {id:5027, name:"Napolina Spaghetti 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
-  {id:5028, name:"Dolmio Intensify Creamy Garlic & Black Pepper Pasta Sauce 390g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.84 until 01/12/26
+  {id:5028, name:"Dolmio Intensify Pasta Sauce Mild Creamy Garlic & Black Pepper 390g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:5029, name:"Co-op Italian Conchiglie 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (Laura receipt 26 Nov 17:02): Cp Conchiglie Pasta 0.95 | members £0.75 until 03/01/27
   {id:5030, name:"Co-op Italian Menu Tagliatelle 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £0.75 until 03/01/27
   {id:5031, name:"Co-op Mexican Menu Sliced Green Jalapeños 225g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -6756,7 +6756,7 @@ const BASE_PRODUCTS = [
   {id:5034, name:"Loyd Grossman Tomato & Basil 350g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:3.85}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:5035, name:"Loyd Grossman Bolognese Original Pasta Sauce 350g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // 5 Dec: guessed Iceland price 3.95 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
   {id:5036, name:"Loyd Grossman Tomato & Mascarpone 350g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.85}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
-  {id:5037, name:"Dolmio Stir In Smoked Bacon and Tomato Pasta Sauce 150g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.84 until 01/12/26
+  {id:5037, name:"Dolmio Stir In Bacon and Tomato Pasta Sauce 150g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5038, name:"Old El Paso Soft Taco Street Vibes Kit Barbacoa 255g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5039, name:"Old El Paso Original Tortilla Nachips 185g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5040, name:"Co-op Risotto Rice 500g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7103,7 +7103,7 @@ const BASE_PRODUCTS = [
   {id:5390, name:"Energizer Max AAA Batteries, Alkaline, 4 Pack", cat:"🧹 Household", icon:"🔋", prices:{coop:5.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5391, name:"Andrex Ultimate Quilts 9 Rolls", cat:"🧹 Household", icon:"🧻", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £4.75 until 29/12/26
   {id:5392, name:"Kleenex The Original", cat:"🧹 Household", icon:"🧻", prices:{coop:3.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.10 until 29/12/26
-  {id:5393, name:"Co-op Ultra Soft Tissues 3 Ply 72S", cat:"🧹 Household", icon:"🧻", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:5393, name:"Co-op Ultra Soft Tissues 72SHTS 3 Ply 1PK", cat:"🧹 Household", icon:"🧻", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5394, name:"Kleenex® Mansize Tissues Single Box", cat:"🧹 Household", icon:"🧻", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.80 until 01/12/26
   {id:5395, name:"Regina Blitz Household Towel", cat:"🧹 Household", icon:"🧻", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // Co-op Millennium Park Laura receipt 7 Nov: Regina Kit Towel 3.70 // members £1.85 (seen 7 Nov, expiry date unknown) | special offer £2.78 until 29/12/26
   {id:5396, name:"Co-op Super Soft White Bathroom Tissue 4 Rolls", cat:"🧹 Household", icon:"🧻", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7112,7 +7112,7 @@ const BASE_PRODUCTS = [
   {id:5399, name:"Co-op Pioneer Lite White Bathroom Tissue 4EACH", cat:"🧹 Household", icon:"🧻", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:5400, name:"Co-op Super Soft Quilted Bathroom Tissue 6 Longer Rolls", cat:"🧹 Household", icon:"🧻", prices:{coop:4.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:5401, name:"Andrex Ultimate Quilts 4 Rolls", cat:"🧹 Household", icon:"🧻", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (receipt 4 Dec 16:48): ULTMT QLTS 4 620SHTS 3.40
-  {id:5402, name:"Co-op Ultra Soft Balm Tissues 3 Ply 72S", cat:"🧹 Household", icon:"🧻", prices:{coop:1.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:5402, name:"Co-op Ultra Soft Balm Tissues 72SHTS 3 Ply 1PK", cat:"🧹 Household", icon:"🧻", prices:{coop:1.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5403, name:"Co-op 2 Super Soft Large Tissues", cat:"🧹 Household", icon:"🧻", prices:{coop:2.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5404, name:"Andrex Complete Clean 4 Rolls", cat:"🧹 Household", icon:"🧻", prices:{coop:3.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (receipt 11 Dec 11:33): Cmplt Cln 4 760Shts 2.65 (Andrex Complete Clean 4 rolls assumed; was £3.29, may be a promo) | Co-op Millennium Park (receipt 18 Dec 14:50): Cmplt Cln 4 760Shts 2.65 | special offer £2.65 until 29/12/26
   {id:5405, name:"Andrex Complete Clean 9 Rolls", cat:"🧹 Household", icon:"🧻", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.95}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
@@ -7157,7 +7157,7 @@ const BASE_PRODUCTS = [
   {id:5444, name:"Innocent Mangoes, Apples & Passion Fruits Fruit Smoothie 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.63 until 29/12/26
   {id:5445, name:"Co-op Irresistible Smooth Orange Juice 1L 1LTR", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5446, name:"Vita Coco The Original Coconut Water 1L 1LTR", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:5447, name:"Vita Coco The Original Coconut Water 4 x 330ml 4X330ML", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.40 until 17/11/26
+  {id:5447, name:"Vita Coco Coconut Water 4 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5448, name:"Co-op Pineapple and Coconut Smoothie 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5449, name:"Co-op Mango & Passion Fruit Smoothie 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5450, name:"Co-op Strawberry & Banana Smoothie 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7243,7 +7243,7 @@ const BASE_PRODUCTS = [
   {id:5531, name:"Azera Decaff Americano 90g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:8.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £4.17 until 29/12/26
   {id:5532, name:"Azera Americano Intense 90g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:8.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £4.17 until 29/12/26
   {id:5533, name:"Twinings Pure Camomile 30g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:5534, name:"Twinings Pure Peppermint 40g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:5534, name:"Twinings 20 Pure Peppermint Tea Bags 40g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5535, name:"Starbucks Blonde Espresso Roast 53g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.15 until 29/12/26
   {id:5536, name:"Nescafe Espresso 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5537, name:"Twinings Lemon & Ginger 30g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7308,7 +7308,7 @@ const BASE_PRODUCTS = [
   {id:5596, name:"PG Tips 160 Original Tea Bags 464g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £4.75 until 01/12/26
   {id:5597, name:"Tassimo Costa Americano 12 x 19g (108g)", cat:"🥤 Drinks", icon:"🥤", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:7.1,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:5598, name:"Twinings 20 Mint Green Tea 40g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // 5 Dec: guessed Waitrose 3.45 removed (no Jersey price source)
-  {id:5599, name:"Costa Coffee Smooth Medium Roast 100g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:7.95,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // members £3.15 until 01/12/26 | iceland offer £4.15 seen 11 Nov
+  {id:5599, name:"Costa Coffee Smooth Medium Roast 100g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:7.95,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // iceland offer £4.15 seen 11 Nov
   {id:5600, name:"Teapigs Chamomile Flowers Tea Temples 15 x 1.5g (22.5g) 15PACK", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.94 until 29/12/26
   {id:5601, name:"Co-op Fairtrade Italian Style Coffee Beans 200g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5602, name:"Co-op Fairtrade French Style Ground Coffee 200g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7495,7 +7495,7 @@ const BASE_PRODUCTS = [
   {id:5800, name:"Johnson's Baby Cotton Buds 200 Pieces 200S", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:2}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:5801, name:"Huggies Natural Care 48 Baby Wipes 48S", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5802, name:"Pampers 99% Water Baby Wipes Plastic Free, 1 Pack of 60 Wipes = 60 Baby Wet Wipes 60S", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:3.15,morrisons:0,ms:0,waitrose:2.27,iceland:0,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"24 Oct"}}, // Waitrose St Helier shopper receipt 24 Oct 16:33 (Lucy D): PAMPERS 99% WATER 2.27 (60 wipes assumed) | special offer £2.10 until 29/12/26
-  {id:5803, name:"Organix Raspberry & Apple Oaty Bars 12+ Months 138g (6 x 23g) 6X23G", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:5803, name:"Organix Raspberry & Apple Oaty Bars 3+ Years 138g (6 x 23g)", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5804, name:"Organix Melty Puffs Carrot 6+ Months 72g (4 x 18g) 4X18G", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: St Peter's Village (Sandra B receipt 15 Nov 11:22): Organix Carrot Stick 2.75
   {id:5805, name:"Organix Apple Rice Cake Clouds 7+ Months 40g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:5806, name:"Organix Melty Carrot Puffs Organic Baby Finger Food Snack 20g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
@@ -7525,7 +7525,7 @@ const BASE_PRODUCTS = [
   {id:5830, name:"Aptamil First Infant Milk from Birth 800g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:15.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:14}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}, oos:["alliance"]},
   {id:5831, name:"Aptamil 2 Follow On Baby Milk Formula Powder, 6-12 Months, 800g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:15.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5832, name:"Cow & Gate 1 First Infant Baby Milk Formula Powder, From Birth, 800g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:12.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:5833, name:"Cow & Gate Creamy Porridge Baby Cereal From, 4-6+ Months, 125 g 125G", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:5833, name:"Cow & Gate Creamy Porridge Baby Cereal From, 6+ Months, 125 g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5834, name:"Organix Apple Rice Cake Clouds 7+ Months 4 x 18g (72g)", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:4.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:5835, name:"Aptamil 1 First Infant Baby Milk Liquid Formula, Ready to Feed, From Birth, 200ml", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5836, name:"Aptamil 2 Follow On Baby Milk Liquid Formula, Ready to Drink, 6-12 Months, 200ml", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7589,7 +7589,7 @@ const BASE_PRODUCTS = [
   {id:5894, name:"Radox Mineral Therapy Feel Awake 2-in-1 Shower Gel & Shampoo 225 ml 225ML", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:1.25,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]},
   {id:5895, name:"Lynx Limited Edition FIFA Africa 3-in-1 Body Wash 225 ml 225ML", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:2.25}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // 4 Dec: guessed Co-op price 1.60 removed (no same-size match in Co-op feed 11 Nov)
   {id:5896, name:"Original Source Tropical Coconut & Shea Butter Shower 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:5897, name:"Original Source Mint & Tea Tree Shower Gel 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:5897, name:"Original Source Tingly Mint & Tea Tree Shower 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5898, name:"Dove Nourishing Body Wash 450 ml 450ML", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.95}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // special offer £2.10 until 29/12/26
   {id:5899, name:"Carex The Original Antibacterial Hand Wash 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.95}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // special offer £1.05 until 29/12/26
   {id:5900, name:"Carex Moisture Antibacterial Hand Wash 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
@@ -7665,7 +7665,7 @@ const BASE_PRODUCTS = [
   {id:5971, name:"BIC Flex 3 Men's 3 Blade Disposable Razors x4 4PACK", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:2.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
   {id:5972, name:"Gillette Sensor3 Comfort, Disposable Razors For Men, 6-Pack Razors 6PACK", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5973, name:"Gillette BlueII Plus Slalom Men's Disposable Razors x8 8S", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
-  {id:5974, name:"NIVEA Rich Nourishing Body Lotion Dry Skin 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:5974, name:"NIVEA Rich Nourishing Body Lotion 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5975, name:"NIVEA Double Effect Eye Make-Up Remover. 125ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:5976, name:"Tampax Compak Super Tampons With Applicator x18 18S", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:3.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
   {id:5977, name:"Wilkinson Sword MyIntuition Xtreme 3 Comfort Women's Disposable Razors 4 Pack 4S", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7880,7 +7880,7 @@ const BASE_PRODUCTS = [
   {id:6188, name:"Peroni Nastro Azzurro 10 x 330ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:17.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £14.00 until 29/12/26
   {id:6189, name:"Peroni Nastro Azzurro Lager Beer Bottle 620ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:3.6,alliance:3.55}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:6190, name:"Peroni Nastro Azzurro 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:9,morrisons:0,ms:0,waitrose:6.2,iceland:8,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"7 Nov",iceland:"11 Nov"}, oos:["iceland"]}, // merged dup 16099 "Peroni Nastro Azzurro 4 x 440ml Cans" (its note: Waitrose St Helier shopper receipt 7 Nov 10:29 (Jason L): PERONI 4X440ML CAN 6.20) 3 Dec
-  {id:6191, name:"Menabrea Premium Lager 660ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:6191, name:"Menabrea Birra Bionda Premium Lager 660ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6192, name:"McEwan's Champion Premium Beer 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6193, name:"Captain Morgan Original Spiced Gold and Pepsi MAX® Premix 250ml 5% vol can", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.0,morrisons:0,ms:0,waitrose:0,iceland:3.25,alliance:3.25}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:6194, name:"Gordon's London Dry Gin & Tonic 5% vol 250ml Can", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.0,morrisons:0,ms:0,waitrose:0,iceland:3.25,alliance:3.25}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
@@ -7912,10 +7912,10 @@ const BASE_PRODUCTS = [
   {id:6221, name:"Tyskie Gronie Beer 650ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6222, name:"Old Speckled Hen Distinctive English Pale Ale 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:6.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6223, name:"Rekorderlig Strawberry-Lime Premium Swedish Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:6224, name:"Old Speckled Hen English Pale Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:6224, name:"Old Speckled Hen Distinctive English Pale Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6225, name:"Rekorderlig Strawberry-Lime Premium Swedish Cider 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:7.5,alliance:7.5}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op Millennium Park (receipt 13 Dec 09:34): Rekorderlig Strawber 8.00 (2 x; members £6.50)
   {id:6226, name:"Greene King Abbot Reserve 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:6227, name:"Morland Old Crafty Hen Oak-Aged Strong Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:6227, name:"Old Crafty Hen Oak-Aged Strong Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6228, name:"Rekorderlig Mango-Raspberry Premium Swedish Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6229, name:"Absolut Cocktails Espresso Martini 200ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6230, name:"Kopparberg Premium Cider With Strawberry & Lime 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -7963,7 +7963,7 @@ const BASE_PRODUCTS = [
   {id:6272, name:"Taylor's Select Ruby Port 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 13 Dec 09:34): Taylors Port 11.00 (members £9) | members £9.00 until 05/01/27
   {id:6273, name:"Croft Original Sherry 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £9.00 until 05/01/27
   {id:6274, name:"Harveys The Bristol Cream Solera Sherry 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £10.00 until 05/01/27
-  {id:6275, name:"Stone's Original Green Ginger Wine 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.5}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}, oos:["alliance"]}, // alliance offer £6.6 seen 11 Nov
+  {id:6275, name:"Stone's Original Green Ginger Wine 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.5}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]}, // alliance offer £6.6 seen 11 Nov | special offer £6.00 until 05/01/27
   {id:6276, name:"Taylor's Late Bottled Vintage Port 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £11.00 until 05/01/27
   {id:6277, name:"Cruzcampo Sevilla Orange Flavoured Beer 6 x 4 x 440ml Cans", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6278, name:"Butcombe Brewing Co Goram IPA Zero 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -8128,7 +8128,7 @@ const BASE_PRODUCTS = [
   {id:6439, name:"Co Op Special London Dry Gin 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:20.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6440, name:"BACARDÍ Carta Blanca Superior White Rum, 100cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:34.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6441, name:"Gordon’s Special Dry London Gin 37.5% vol 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:24,morrisons:0,ms:0,waitrose:0,iceland:23.5,alliance:23.5}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // members £20.00 until 05/01/27
-  {id:6442, name:"Jack Daniel's Old No.7 Brand Tennessee Sour Mash Whiskey 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £25.00 until 24/11/26
+  {id:6442, name:"Jack Daniel's Tennessee Whiskey 70cL 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £26.00 until 05/01/27
   {id:6443, name:"Baileys Original Irish Cream Liqueur 17% vol 70cl", cat:"🍷 Wine & Beer", icon:"🍸", prices:{coop:20,morrisons:0,ms:0,waitrose:0,iceland:21,alliance:21}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Georgetown (Frankie D receipt 29 Nov 17:47): Baileys I/Cream 20.00 (member price -7.00, not stored) | members £13.00 until 05/01/27
   {id:6444, name:"Smirnoff No. 21 Vodka 37.5% vol 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:24.0,morrisons:0,ms:0,waitrose:0,iceland:23,alliance:23}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // members £20.00 until 05/01/27
   {id:6445, name:"Gordon's Spritz Edition Mediterranean Orange Gin 37.5% vol 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:26.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:25.5}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]},
@@ -8153,7 +8153,7 @@ const BASE_PRODUCTS = [
   {id:6464, name:"Glayva Tangerine & Honeyspiced Whisky Liqueur 70cl", cat:"🍷 Wine & Beer", icon:"🍸", prices:{coop:36.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6465, name:"Campari 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:28.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6466, name:"Three Barrels 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:32.0,morrisons:0,ms:0,waitrose:0,iceland:27.5,alliance:0}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov"}, oos:["iceland"]},
-  {id:6467, name:"Antica Sambuca Classic 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:25.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:6467, name:"Antica Sambuca Classic 70cl (38% ABV) 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £19.00 until 05/01/27
   {id:6468, name:"Co Op Blended Scotch Whisky Oak Aged 3 Years 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:22.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6469, name:"Co-op Napoleon Brandy 70cl", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:20.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6470, name:"Co-op Triple Distilled Imperial Vodka 1.5L", cat:"🍷 Wine & Beer", icon:"🥃", prices:{coop:37.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -8206,7 +8206,7 @@ const BASE_PRODUCTS = [
   {id:6521, name:"Viña Sol Original 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6522, name:"Rock & Roots Organic Verdejo Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6523, name:"Vavasour Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.50 until 05/01/27
-  {id:6524, name:"The Ned Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:10.99,alliance:10.99}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £8.80 seen 22 Dec, normal price 10.99 | iceland offer £8.40 seen 22 Dec, normal price 10.99
+  {id:6524, name:"The Ned Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:10.99,alliance:10.99}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £8.80 seen 22 Dec, normal price 10.99 | iceland offer £8.40 seen 22 Dec, normal price 10.99 | members £6.50 until 05/01/27
   {id:6525, name:"McGuigan Single Batch Project Dry Rosé 75cl", cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:8.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6526, name:"Co-op Orvieto Classico 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6527, name:"McGuigan Pinot Grigio 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -8214,7 +8214,7 @@ const BASE_PRODUCTS = [
   {id:6529, name:"Paul Mas Picpoul De Pinet 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6530, name:"19 Crimes Chard 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6531, name:"Grove Mill Sauvignon Blanc, Marlborough 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:6532, name:"Co-op Fairtrade Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:6532, name:"Co-op South Africa Fairtrade Sauvignon Blanc 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £6.83 until 05/01/27
   {id:6533, name:"Cantine Stella Trebbiano Pinot Grigio 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6534, name:"Shoredrift Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £5.50 until 05/01/27
   {id:6535, name:"Angel's Vine Mediterranean Rose 750 ml", cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £6.00 until 05/01/27
@@ -8712,20 +8712,20 @@ const BASE_PRODUCTS = [
   {id:7030, name:"GO-CAT Chicken and Turkey Dry Cat Food 750g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7031, name:"Encore Treat Whole Tuna Loin 30g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:7032, name:"DREAMIES Cat Treat Biscuits with Chicken 60g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.95}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
-  {id:7033, name:"SHEBA® Select Slices Adult Wet Cat Food with Chicken in Gravy 85g Tray", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:7033, name:"Sheba Select Slices Adult Wet Cat Food with Chicken in Gravy 85g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7034, name:"Dreamies Creamy Snack Cat & Kitten Treat with Chicken 4 x 10g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:1.6,alliance:0}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov"}}, // merged duplicate rows 1925
   {id:7035, name:"WHISKAS 1+ DUO Surf & Turf Wet Cat Food Pouches in Jelly 12 x 85g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.75}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]},
-  {id:7036, name:"SHEBA® Classics Adult Cat Food with Chicken in Terrine 85g Tray", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:7036, name:"Sheba Classics Adult Cat Food with Chicken in Terrine 85g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7038, name:"Co-op Ocean Selection in Jelly for Adult Cats +1 Year 12 x 100g (1.2kg)", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:3.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7039, name:"Co-op Complete & Balanced Nutrition with Salmon in Jelly for Adult Cats +1 Year 400g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7040, name:"Co-op Poultry Selection in Gravy for Adult Cats +1 Year 12 x 100g (1.2kg)", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:3.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7041, name:"Co-op Complete & Balanced Nutrition Dry Cat Food with Chicken +1 Year 2kg", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:3.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7042, name:"Purina ONE Bifensis Sensitive 750g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:7.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"12 Jul"},
-  {id:7043, name:"SHEBA® Fresh & Fine Adult Wet Cat Food Chicken &Turkey Gravy 6x50g Pouches", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
+  {id:7043, name:"SHEBA® Fresh & Fine Adult Wet Cat Food Chicken &Turkey Gravy 6x50g Pouches", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // special offer £2.05 until 29/12/26
   {id:7044, name:"Co-op Sticks Rich in Chicken & Liver Treats for Adult Cats 6 x 5g (30g)", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7045, name:"Co-op In Jelly Tasty Chunks for Adult Cats +1 Year 6 x 400g (2.4kg)", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:4.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7046, name:"Co-op Treats Tasty Sticks Rich in Salmon & Trout for Adult Cats 6 x 5g (30g)", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:7047, name:"SHEBA Filets Adult Cat Food Tray with Chicken in Gravy 60g", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:7047, name:"SHEBA Filets Adult Wet Cat Food With Chicken in gravy 60g Tray", cat:"🐾 Pet Care", icon:"🐱", prices:{coop:1.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:7048, name:"Poubelle pou bags 8 roll", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:6.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:7049, name:"Optimum Nutrition 100% Gold Standard Whey Banana Cream 450g", cat:"💪 Sports Nutrition", icon:"💪", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £20.00 until 01/12/26
   {id:7050, name:"Optimum Nutrition Clear Protein Juicy Peach 280g", cat:"💪 Sports Nutrition", icon:"💪", prices:{coop:25.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £20.00 until 01/12/26
@@ -9858,7 +9858,7 @@ const BASE_PRODUCTS = [
   {id:8774, name:"Mornflake Mighty Oats Wholegrain Traditional Oats 1kg", cat:"🍝 Pantry", icon:"🥣", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:0}, upd:"11 Nov"},
   {id:8775, name:"Golden Nuggets 375g", cat:"🍝 Pantry", icon:"🥣", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:3,alliance:3}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8776, name:"Quaker Oat So Simple Apple & Blueberry Porridge Sachets 10x36g", cat:"🍝 Pantry", icon:"🥣", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:4.85,alliance:4.8}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:8777, name:"Quaker Oat So Simple Apple & Blueberry Pot 57g", cat:"🍝 Pantry", icon:"🥣", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.65,alliance:1.65}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:8777, name:"Quaker Oat So Simple Apple & Blueberry Pot 57g", cat:"🍝 Pantry", icon:"🥣", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:1.65,alliance:1.65}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8778, name:"Quaker Oat So Simple Golden Syrup Family Pack Porridge Sachets 20x36g", cat:"🍝 Pantry", icon:"🥣", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.95,alliance:0}, upd:"11 Nov"},
   {id:8779, name:"Quaker Oat So Simple Sultanas & Raisins Porridge Sachets 10x38.5g", cat:"🍝 Pantry", icon:"🥣", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.85,alliance:4.8}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8780, name:"Slimming World Triple Choc Hifi Bars 120g", cat:"🍝 Pantry", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.4,alliance:0}, upd:"11 Nov"},
@@ -9943,7 +9943,7 @@ const BASE_PRODUCTS = [
   {id:8860, name:"Mayflower Chinese Style Extra Hot Curry Sauce Mix 255g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:0}, upd:"11 Nov"},
   {id:8861, name:"Mayflower Southern Style Gravy Mix 255g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:0}, upd:"11 Nov"},
   {id:8862, name:"Colman's Weekend Wonders Meal Maker recipe mix Salt & Pepper Chicken 20 g", cat:"🍝 Pantry", icon:"🧂", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:1.3,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
-  {id:8863, name:"Maggi Air Fryer Fajita 27g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:1.3,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
+  {id:8863, name:"Maggi Air Fryer Fajita 27g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:1.3,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:8864, name:"Batchelors Smash The Original Instant Mashed Potato 176g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.3,alliance:2.3}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8865, name:"Maggi Mexican 38g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.3,alliance:0}, upd:"11 Nov"},
   {id:8866, name:"Heera Jaggery Unrefined 900g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.3,alliance:0}, upd:"11 Nov"},
@@ -10104,7 +10104,7 @@ const BASE_PRODUCTS = [
   {id:9020, name:"Young's Gastro Signature Breaded 2 Lemon & Pepper Fish Fillets 270g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.4,alliance:0}, upd:"11 Nov"},
   {id:9021, name:"Young's Gastro Tempura Battered 2 Light & Crispy Fish Fillets 270g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.25,alliance:0}, upd:"11 Nov"},
   {id:9022, name:"Young's Golden Scampi in Our Crispy Breadcrumb 220g", cat:"🧊 Frozen", icon:"🍤", prices:{coop:0,morrisons:0,ms:0,waitrose:3.45,iceland:5.8,alliance:5.75}, upd:"11 Nov", upds:{waitrose:"31 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // Waitrose St Saviour shopper receipt 31 Oct: YOUNGS SCAMPI 3.45 (Young's Formed Golden Scampi 220g inferred)
-  {id:9023, name:"Young's Chip Shop 4 Cod Fillets 400g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:8.65,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
+  {id:9023, name:"Young's Chip Shop 4 Cod Fillets 400g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:8.65,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:9024, name:"Iceland Made with 100% Fish Fillet Strips Salt & Vinegar 400g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.05,alliance:0}, upd:"11 Nov"},
   {id:9025, name:"Iceland Made With 100% Fish Fillet Strips Crispy 400g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.05,alliance:0}, upd:"11 Nov"},
   {id:9026, name:"Iceland Breaded 4 Cod Skinless Boneless Fillets 440g", cat:"🧊 Frozen", icon:"🐟", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.65,alliance:0}, upd:"11 Nov"},
@@ -10439,7 +10439,7 @@ const BASE_PRODUCTS = [
   {id:9354, name:"Bounty Fruit & Nut Coconut & Milk Chocolate Bar 40g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1,alliance:1}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9355, name:"Cadbury Dairy Milk Biscoff Chocolate Bar 95g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:0}, upd:"11 Nov"},
   {id:9356, name:"Bebeto Fruity Twists Fruit Mix Soft Sweets 180g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.3,alliance:0}, upd:"11 Nov"},
-  {id:9357, name:"Cadbury Crunchie Chocolate Bar 7 Pack Multipack 182.7g (7 x 26.1g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:3.95,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
+  {id:9357, name:"Cadbury Crunchie Chocolate Bar 7 Pack Multipack 182.7g (7 x 26.1g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:3.95,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:9358, name:"Cadbury Dairy Milk Chocolate Bar 7 Pack Multipack 190.4g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // 5 Dec: guessed Iceland price 4.15 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
   {id:9359, name:"Cadbury Wispa Milk Chocolate 175g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.8,alliance:0}, upd:"11 Nov"},
   {id:9360, name:"Cadbury Curly Wurly Chocolate Bar 4 Pack Multipack 86g (4 x 21.5g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // special offer £1.31 until 29/12/26
@@ -10498,7 +10498,7 @@ const BASE_PRODUCTS = [
   {id:9413, name:"Poppets Milk Choc Coated Chewy Toffee 100g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:0}, upd:"11 Nov"},
   {id:9414, name:"Milka Alpine Milk Chocolate Bar 90g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:0}, upd:"11 Nov"},
   {id:9415, name:"Terrys Chocolate Orange Dark 145g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:3.75}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.50 seen 22 Dec, normal price 3.75
-  {id:9416, name:"Cadbury Dairy Milk Little Bar Chocolate 4 Pack Multipack 72g (4 x 18g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:1.9}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:9416, name:"Cadbury Dairy Milk Little Bar Chocolate 4 Pack Multipack 72g (4 x 18g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:1.9}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9417, name:"Terrys Milk Choc Orange 175g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:2.25}, upd:"27 Nov", upds:{iceland:"11 Nov",alliance:"27 Nov"}}, // Alliance Sand Street (Michelle B receipt 27 Nov 10:43): TERRYS CHOC ORANGE BAL 2.25 (x2)
   {id:9418, name:"Cadbury Snack Chocolate Bar 100g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:0}, upd:"11 Nov"},
   {id:9419, name:"Maltesers White Chocolate & Honeycomb More to Share Pouch 126g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4,alliance:0}, upd:"11 Nov"},
@@ -10537,7 +10537,7 @@ const BASE_PRODUCTS = [
   {id:9452, name:"Fruit-tella Berries & Cherry 3 x 41g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.55,alliance:0}, upd:"11 Nov"},
   {id:9453, name:"Kinder Milk and Hazelnuts Bueno White Bars 5 x 39g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.35,alliance:0}, upd:"11 Nov"},
   {id:9454, name:"Cadbury Twirl Milk Chocolate 9 Pack Multipack 193.5g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
-  {id:9455, name:"Cadbury Dairy Milk Freddo Chocolate Bar 4 Pack Multipack 72g (4 x 18g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:1.9}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:9455, name:"Cadbury Dairy Milk Freddo Chocolate Bar 4 Pack Multipack 72g (4 x 18g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:1.9}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.31 until 29/12/26
   {id:9456, name:"Toffee Crisp Bars 4 x 31g (124g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.2,alliance:1.95}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9457, name:"Kinder Milk and 5 Cereals Country 4 x 23.5g (94g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:9458, name:"Cadbury Wispa Chocolate Bar 7 Pack Multipack 165.9g (7 x 23.7g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.95,alliance:0}, upd:"11 Nov"},
@@ -10580,7 +10580,7 @@ const BASE_PRODUCTS = [
   {id:9495, name:"After Eight Delightfully Minty Dark Chocolate Thins 300g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:2.98,iceland:4.5,alliance:4.5}, upd:"10 Dec", upds:{iceland:"11 Nov",alliance:"11 Nov",waitrose:"10 Dec"}}, // Waitrose branch: St Helier 334 (Claire E receipt 10 Dec 14:06): AFTER EIGHT 300G 2.98 | iceland offer £3.95 seen 22 Dec, normal price 4.50 | alliance offer £3.75 seen 22 Dec, normal price 4.50
   {id:9496, name:"Celebrations Milk Chocolate Gift Box 185g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.95,alliance:0}, upd:"11 Nov"},
   {id:9497, name:"Raffaello Coconut and Almond Pralines Gift Box 23 Pieces 230g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.95,alliance:6.95}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:9498, name:"Toblerone Truffles Chocolate Gifting Box 180g", cat:"🍫 Confectionery", icon:"🍬", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:6.25,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // special offer £5.25 until 01/12/26
+  {id:9498, name:"Toblerone Truffles Chocolate Gifting Box 180g", cat:"🍫 Confectionery", icon:"🍬", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:6.25,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["coop"]}, // special offer £5.25 until 29/12/26
   {id:9499, name:"Nestle Quality St Tub", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6,alliance:6}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9500, name:"Terry's Chocolate Orange Exploding Candy 147g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:2.25}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9501, name:"Maltesers Milk Chocolate & Honeycomb Gift Box of Chocolates Fairtrade 310g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:4.75}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
@@ -11007,7 +11007,7 @@ const BASE_PRODUCTS = [
   {id:9925, name:"Canderel Granular Low Calorie Sweetener 75g", cat:"🍝 Pantry", icon:"🍬", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.25}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]},
   {id:9926, name:"Canderel Granular Low Calorie Sweetener 40g", cat:"🍝 Pantry", icon:"🍬", prices:{coop:1.79,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:9927, name:"Canderel Sugarly Granulated Sweetener 275g", cat:"🍝 Pantry", icon:"🍬", prices:{coop:3.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:9928, name:"Pure Via Stevia 250g", cat:"🍝 Pantry", icon:"🍬", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:9928, name:"Pure Via Sweet Granules with Stevia Leaf 250g", cat:"🍝 Pantry", icon:"🍬", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:9929, name:"Silver Spoon Half Spoon 1kg", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:9930, name:"Tate & Lyle Fairtrade Cane Jam Sugar with Pectin 1kg", cat:"🍝 Pantry", icon:"🍬", prices:{coop:3.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:9931, name:"Tate & Lyle Fairtrade Pure Cane Caster Sugar 500g", cat:"🍝 Pantry", icon:"🍬", prices:{coop:2.09,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
@@ -11205,7 +11205,7 @@ const BASE_PRODUCTS = [
   {id:10118, name:"Cadbury Dairy Milk Mint Crisp Chocolate Bar 54g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:10119, name:"Erin Oxtail Soup 57g", cat:"🍝 Pantry", icon:"🍲", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10120, name:"KP Rancheros Bacon Flavour 100g", cat:"🥨 Snacks & Treats", icon:"🥓", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // Co-op Millennium Park Laura receipt 7 Nov: Kp Rancheros 100G 1.80 | Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): Kp Rancheros 100G 1.80 | Co-op branch: Millennium Park (Laura receipt 26 Nov 17:02): Kp Rancheros 100G 1.80 | Co-op branch: Millennium Park (receipt 4 Dec 16:48): KP RANCHEROS 100G 1.80 | Co-op Millennium Park (receipt 18 Dec 14:50): Kp Rancheros 100G 1.80
-  {id:10121, name:"KP Pickled Onion Flavour Meanies 100g", cat:"🥨 Snacks & Treats", icon:"🥔", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:10121, name:"KP Pickled Onion Flavour Meanies 110g", cat:"🥨 Snacks & Treats", icon:"🥔", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10122, name:"Flahavan's Irish Porridge Oats Original 500g", cat:"🍝 Pantry", icon:"🥣", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10123, name:"Barry's Tea Multi-Lingual Gold Blend 80 Tea Bags 250g", cat:"🥤 Drinks", icon:"☕", prices:{coop:4.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:10124, name:"Barry's Tea Multi-Lingual Master Blend 80 Tea Bags 250g", cat:"🥤 Drinks", icon:"☕", prices:{coop:4.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £4.45 until 29/12/26
@@ -11402,7 +11402,7 @@ const BASE_PRODUCTS = [
   {id:10313, name:"Aptamil 1 First Infant Milk Ready to Feed Milk, from Birth, 4 x 200ml", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:10314, name:"Birrificio Angelo Poretti 4 x 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10315, name:"Dolmio Stir in Roasted Garlic and Tomato Pasta Sauce 150g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:10316, name:"Oxo Chicken Bone Broth 500ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.63 until 01/12/26
+  {id:10316, name:"Oxo Nourishing Chicken Bone Broth 500ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10317, name:"Fox's Rocky Caramel 7 x 19.5g (136.5g)", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.6}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
   {id:10318, name:"Fox's Chocolatey Rounds Milk Chocolate 117g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10319, name:"Colman's Original English Mustard 170 g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -11418,7 +11418,7 @@ const BASE_PRODUCTS = [
   {id:10329, name:"Thatchers Zero% Somerset Cider 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:5.29,alliance:5.29}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 1580 | iceland offer £4.75 seen 22 Dec, normal price 5.29 | alliance offer £4.50 seen 22 Dec, normal price 5.29
   {id:10330, name:"Kellogg's Rice Krispies Squares Gooey Marshmallow Bars 4 x 28g (112g)", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]}, // special offer £1.94 until 29/12/26
   {id:10331, name:"Thorntons Classic 262g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.35 until 29/12/26
-  {id:10332, name:"Lindt Swiss Luxury Selection 193g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:12.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £9.98 until 01/12/26
+  {id:10332, name:"Lindt Swiss Luxury Selection Chocolate Box 193g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:12.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £9.98 until 29/12/26
   {id:10333, name:"BrewDog Wingman Buffalo Sauce 240ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10334, name:"Co-op British Cream Slices 2s", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10335, name:"Müller Light Strawberry 160g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.2}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // merged duplicate rows 8068
@@ -11462,7 +11462,7 @@ const BASE_PRODUCTS = [
   {id:10375, name:"Hildon Natural Mineral Water 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10376, name:"Highland Spring Still Spring Water 6 x 1.5L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:5.95,alliance:5.95}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 5633 | members £4.00 until 29/12/26
   {id:10377, name:"Colgate Total Active Prevention Fresh Mint Toothpaste 125ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:10378, name:"Wall's 4 Pork Sausage Rolls 220g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:10378, name:"Wall's 4 Tasty Sausage Rolls 220g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10379, name:"Co-op Champagne Rosé 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £21.00 until 05/01/27
   {id:10380, name:"Walkers 99 Calorie Mix 18 Pack 18x22g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:4.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10381, name:"Aptamil 1 From Birth First Infant Milk 500ml", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -11517,7 +11517,7 @@ const BASE_PRODUCTS = [
   {id:10431, name:"Co-op Irresistible Red Wine & Shallot Sauce 180g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10432, name:"FELIX Goody Bag Original Mix Cat Treats 200g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10433, name:"PEDIGREE DENTASTIX Daily Dental Chews Medium Dog Treats 28 Sticks 720g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:7.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:10434, name:"Tilimuqui Fairtrade Sparkling 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:10434, name:"Tilimuqui Sparkling Wine 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £7.00 until 05/01/27
   {id:10435, name:"CESAR® Fresh Bowl Adult Wet Dog Food with Chicken in Gravy 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10436, name:"Quaker Oat Cereal Bar with Raspberry & Almonds 40g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.31 until 29/12/26
   {id:10438, name:"Veetee Thai Jasmine Rice 2 x 140g (280g)", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.16 until 29/12/26
@@ -11728,7 +11728,7 @@ const BASE_PRODUCTS = [
   {id:10648, name:"Bonne Maman Bitter Orange Marmalade 370g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.42 until 29/12/26
   {id:10649, name:"Co-op Irresistible 4 Brioche Burger Buns 4pack", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10650, name:"Dove Anti-Perspirant Aerosol Powder Soft 200 ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:3.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:10651, name:"Hellmann's Chilli Charger Mayonnaise 250ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:10651, name:"Hellmann's Chilli Charger Mayonnaise 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10652, name:"Knorr Chicken Stock Pot 4x 28 g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.31 until 29/12/26
   {id:10653, name:"Hellmann's Real Mayonnaise 430ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.10 until 29/12/26
   {id:10654, name:"Pampers Baby-Dry Size 7, 17 Nappies, 15kg+", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -11747,7 +11747,7 @@ const BASE_PRODUCTS = [
   {id:10669, name:"Febreze Bathroom Continuous Air Freshener Blossom & Breeze 1 Unit, Fights Odour & Freshens 7.5ml", cat:"🧹 Household", icon:"🧹", prices:{coop:3.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10670, name:"Co-op 10 All Purpose Cloths 10s", cat:"🧹 Household", icon:"🧹", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (receipt 4 Dec 16:48): CP ALL PURPSE CLOTHS 1.75
   {id:10671, name:"Kelly's Cornish Clotted Cream 950ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:4.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £3.15 until 29/12/26
-  {id:10672, name:"Co-op Irr Smoked Treacle Back Bacon 230G", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:4.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
+  {id:10672, name:"Co-op Irresistible Black Treacle Smoked Back Bacon 230g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:4.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10673, name:"Dill 20g", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10674, name:"VIN BARWARE MUDDLER ea", cat:"🧹 Household", icon:"🏠", prices:{coop:6.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10675, name:"Arctic Coffee Caramel Latte 1 Litre 1ltr", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -11834,8 +11834,8 @@ const BASE_PRODUCTS = [
   {id:10763, name:"CK Chicken Pea & Bacon Risotto each", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:6.82,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10764, name:"Ben's Original Egg Fried Rice 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10765, name:"Ben's Original Pilau 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:10766, name:"Ben's Original Savoury Chicken Flavour 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:10767, name:"Ben's Original Classic Wholegrain 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:1.75,alliance:1.75}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // special offer £1.05 until 01/12/26
+  {id:10766, name:"Ben's Original Microwave Rice Pouch Savoury Chicken Flavour 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:10767, name:"Ben's Original Classic Wholegrain 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:1.75,alliance:1.75}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // special offer £1.05 until 29/12/26
   {id:10768, name:"Clay Oven Bakery 2 Plain Naan Breads 240g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10769, name:"Mammoth Refuse Sacks Xtr H/Dut 30s", cat:"🧹 Household", icon:"🧹", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10770, name:"CK Duck & Hoisin Puffs (12 can each", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:8.92,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -11889,7 +11889,7 @@ const BASE_PRODUCTS = [
   {id:10818, name:"CRF Peach Syrup 75Cl Can 750ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:10819, name:"PURINA ONE Sensitive Turkey Dry Cat Food 750g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10820, name:"Müller Myprotein Strawberries & Cream Flavour Mixers 140g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.6}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
-  {id:10822, name:"Andrex Complete Clean 16 Rolls 16roll", cat:"🧹 Household", icon:"🧹", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:10822, name:"Andrex Complete Clean 16 Rolls 3040shts", cat:"🧹 Household", icon:"🧹", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.35 until 29/12/26
   {id:10823, name:"Maltesers Milk Chocolate Bag 93g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: St Peter's Village (Sandra B receipt 12 Nov 14:45): Maltesers St Pouch 1.84 = special offer price (regular 2.49)
   {id:10824, name:"Mustard & Cress each", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:0.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10825, name:"CK Moroccan Spiced Lamb Tagine each", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -11912,7 +11912,7 @@ const BASE_PRODUCTS = [
   {id:10842, name:"Jsy Tomatoes 6s 6s", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"21 Nov"}, // members £1.40 until 17/11/26 | Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): Jsy Tomatoes 6S 1.60 // members £1.40 (seen 21 Nov, expiry date unknown)
   {id:10843, name:"Nuii 3 Peanut Butter & Canadian Maple Syrup 270ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:5.5,morrisons:0,ms:0,waitrose:4.97,iceland:0,alliance:5.65}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"28 Nov",alliance:"11 Nov"}}, // Waitrose branch: St Helier 334 (Lucy D receipt 28 Nov 16:58): NUII PEANUT BUTTER 4.97 | special offer £2.75 until 29/12/26
   {id:10844, name:"Kiddylicious Raspberry & Apple Fruity Drops 4x16g (64g)", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:10845, name:"Co-op 24 Super Soft White Bathroom Tissue 24roll", cat:"🧹 Household", icon:"🧹", prices:{coop:10.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:10845, name:"Co-op 24 Super Soft White Bathroom Tissue 4800shts", cat:"🧹 Household", icon:"🧹", prices:{coop:10.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10847, name:"Jsy Sweet. Pointed Peppers 2s 2s", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:2.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10848, name:"Co-op Currants 500g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:10849, name:"Co-op Sultanas 500g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -12080,8 +12080,8 @@ const BASE_PRODUCTS = [
   {id:11012, name:"Co-op Irresistible Bronze Die Orzo 500g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11013, name:"Co-op Quick Cook Mexican Style Rice 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £0.85 until 29/12/26
   {id:11014, name:"Co-op Quick Cook Pilau Rice 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £0.80 until 29/12/26
-  {id:11015, name:"Co-op Tropical Flowers Laundry Capsules 25X14.2G", cat:"🧹 Household", icon:"🧹", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:11016, name:"Co-op Non Bio Laundry Capsules 25X14.2G", cat:"🧹 Household", icon:"🧹", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11015, name:"Co-op Bio Tropical Flowers Laundry Capsules 355g (25 x 14.2g)", cat:"🧹 Household", icon:"🧹", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:11016, name:"Co-op Non-Bio Laundry Capsules 355g (25 x 14.2g)", cat:"🧹 Household", icon:"🧹", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11017, name:"Co-op Italian Menu Creamy Tomato Pasta Bake Sauce 480g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11018, name:"Co-op All in 1 Dishwasher Tablets Lemon EACH each", cat:"🧹 Household", icon:"🧹", prices:{coop:3.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11019, name:"Astonish Protect + Care Anti-Bacterial Laundry Cleanser 1L", cat:"🧹 Household", icon:"🧹", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -12174,7 +12174,7 @@ const BASE_PRODUCTS = [
   {id:11116, name:"Blanco Niño Smoky Chipotle 170g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:3.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.36 until 29/12/26
   {id:11117, name:"Ben & Jerry's  Ice Cream Tub Cookie Vermont-ster Sundae 427 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:6.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11118, name:"Ben & Jerry's Churrifically Churros-y Ice Cream Tub 465 ML", cat:"🧊 Frozen", icon:"🧊", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11119, name:"Ben & Jerry's Ice Cream Sandwich Cookie Dough Sandwich 4x 68ml 4MP", cat:"🧊 Frozen", icon:"🧊", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.65 until 17/11/26
+  {id:11119, name:"Ben & Jerry's Cookie Dough Ice Cream Sandwich 4x 68ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11120, name:"Electrolux 25l Combi Micro", cat:"🧹 Household", icon:"🏠", prices:{coop:129.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11121, name:"Batchelors Pasta 'N' Sauce Cheese, Leek & Ham Flavour 99g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.9}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
   {id:11122, name:"CRF Caramel Cream Desserts 4X1", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -12357,7 +12357,7 @@ const BASE_PRODUCTS = [
   {id:11303, name:"Ariel Washing Liquid, 26 Washes, Colour 858ml", cat:"🧹 Household", icon:"🧹", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11304, name:"Doritos Flamin' Hot Sharing Bag Crisps 163g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
   {id:11305, name:"Snickers Chocolate Peanut Ice Cream Bars 4pack (4 x 45.6g)", cat:"🧊 Frozen", icon:"🧊", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:3.6,alliance:3.6}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:11306, name:"Co-op Cosmetic Tissues Cube 3 Ply 56S 56s", cat:"🧹 Household", icon:"🧹", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11306, name:"Co-op Cosmetic Tissues Cube 56SHTS 3 Ply 1PK", cat:"🧹 Household", icon:"🧹", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11307, name:"Butcher's Nourishing Food for Dogs Tripe Loaf Recipes 12 x 400g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:11.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11308, name:"Catsan Hygiene Non-Clumping Odour Control Cat Litter 20L", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:16.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11309, name:"Sensations Californian Honey & Salt Roasted Peanuts Sharing Bag 170g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.25}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
@@ -12381,7 +12381,7 @@ const BASE_PRODUCTS = [
   {id:11327, name:"Tunnock's Dark Chocolate Tea Cakes 6 x 24g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11328, name:"Sprite Zero Sugar Lemon Lime 8 x 330ml Cans", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.95,morrisons:0,ms:0,waitrose:3.75,iceland:0,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"27 Oct"}}, // Waitrose St Saviour receipt 27 Oct: SPRITE NO SUGAR 3.75 (8 pack per shopper) | special offer £3.15 until 29/12/26
   {id:11329, name:"Capsicana Latin Flavour Maxican Style Smoky Chipotle Chilli Con Carne Sauce Kit 273g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11330, name:"Co-op British Fresh Beef Braising Steak 375g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:6.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11330, name:"Co-op Beef Braising Steak 375g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:6.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11331, name:"Co-op Soft & Fluffy Bao Buns 168g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11332, name:"Co-op Irresistible Slow Cooked Lamb Shank 356g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:6.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11333, name:"Co-op Irresistible 2 Rump Steaks with Garlic, Rosemary & Thyme Butter 362g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:10.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -12419,10 +12419,10 @@ const BASE_PRODUCTS = [
   {id:11366, name:"CK Sticky Toffee Apple Crumble 410g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11367, name:"CK Blackberry & Sloe Gin Panna Cotta 260g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11368, name:"CK Roasted Vegetable Tarte Tat 170g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:7.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11369, name:"CK Ham Hock & Broccoli Frittat 800g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:18.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:11370, name:"CK Butternut Squash & ROnion G 915g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:21,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11369, name:"CK Ham Hock & Broccoli Frittata (8) 800g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:18.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:11370, name:"CK Butternut Squash & Ronion Galette (6) 915g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:21,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11371, name:"CK Apple & Blackberry Crumble 1070g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:10.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11372, name:"CK Chocolate Meringue Parfait 1000g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:23.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11372, name:"CK Chocolate Meringue Parfait (10) 1000g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:23.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11373, name:"CK Winter Pudding (6) 780g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:12.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11374, name:"CK Winter Puddings (2) 2x150g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11375, name:"CK Three Cheese Fondant Souffl 160g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -12443,13 +12443,13 @@ const BASE_PRODUCTS = [
   {id:11390, name:"Knorr Ham Stock Cubes 8x 10 g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.31 until 29/12/26
   {id:11391, name:"Walkers Salt & Vinegar Grab Bag Crisps 45g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:1,alliance:1.25}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // merged dup 1722 "Walkers Salt & Vinegar Grab Bag 45g" 3 Dec
   {id:11392, name:"Buxton Still Natural Mineral Water 6 x 1.5L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // merged duplicate rows 5721
-  {id:11393, name:"Andrex Fresh & Sensitive Hygiene Wipes Multipack (4 x 30 sheets) 4x30shts", cat:"🧹 Household", icon:"🧹", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11393, name:"Andrex Fresh & Sensitive Hygiene Wipes Multipack (4 x 30 sheets) 120shts", cat:"🧹 Household", icon:"🧹", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11394, name:"Co-op 12 Super Soft Quilted Bathroom Tissue 12each", cat:"🧹 Household", icon:"🧹", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11395, name:"Co-op Irresistible Classic Recipe French Dressing 235ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11396, name:"SHEBA® Fine Flakes Adult Wet Cat Food Poultry Selection in Jelly 40 x 85g Pouch", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:18.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11396, name:"Sheba Fine Flakes Adult Wet Cat Food Poultry Selection in Jelly 40 x 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:18.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11397, name:"WHISKAS Senior 11+ POULTRY Feasts Wet Cat Food Pouches in Jelly 12 x 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11398, name:"Co-op Selection 6 Vanilla Sponge Cupcakes with a Selection of Icing and Decorations 6s", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
-  {id:11400, name:"Andrex Ultimate Quilts Toilet Tissue Standard Rolls, 16 Rolls, 155 sheets 16roll", cat:"🧹 Household", icon:"🧹", prices:{coop:11.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £8.40 until 01/12/26
+  {id:11400, name:"Andrex Ultimate Quilts Toilet Tissue Standard Rolls, 16 Rolls, 155 sheets 2480shts", cat:"🧹 Household", icon:"🧹", prices:{coop:11.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11401, name:"Shredded Wheat Raisin Wheats 450g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11402, name:"WHISKAS Senior 7+ POULTRY Feasts Wet Cat Food Pouches in Jelly 40 x 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:12.9,morrisons:0,ms:0,waitrose:0,iceland:15.1,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]},
   {id:11403, name:"Mr Kipling 4 Cookies & Cream Whirls 4each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:1.9,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
@@ -12523,7 +12523,7 @@ const BASE_PRODUCTS = [
   {id:11471, name:"Schwartz Chicken Casserole 36g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £0.79 until 29/12/26
   {id:11472, name:"Schwartz Chicken Chasseur Recipe Mix 40g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £0.79 until 29/12/26
   {id:11473, name:"Schwartz Star Anise Whole 10g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11474, name:"Cesar Age 8+Wet Dog Food Tray Poultry,Lamb,Beef Chunks in Jelly 8 x150g 8x150g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:7.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £5.78 until 01/12/26
+  {id:11474, name:"Cesar Age 8+ Wet Dog Food Tray Poultry, Lamb, Beef Chunks in Jelly 8 x 150g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:7.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11475, name:"FELIX Goody Bag Original Mix Cat Treats 60g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11476, name:"PURINA ONE Mini Fillets Chicken and Beef Wet Cat Food 8x85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:4.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11477, name:"ADVENTUROS Strips Venison Dog Treats 90g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -12698,7 +12698,7 @@ const BASE_PRODUCTS = [
   {id:11648, name:"7UP Zero Sugar 24 x 330ml (8.3kg)", cat:"🥤 Drinks", icon:"🥤", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:11649, name:"Petit Lu Lemon Soft Cake 140g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11650, name:"Co-op Cotton Fresh Air Freshener 300ml", cat:"🧹 Household", icon:"🧹", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): Cp Cotton Fresh Air 1.30 | Co-op branch: Millennium Park (Laura receipt 26 Nov 17:02): Cp Cotton Fresh Air 2 @ 1.30
-  {id:11651, name:"LU Le Petit Chocolat Chocolate Biscuits 100 g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11651, name:"LU Le Petit Chocolat Milk Chocolate Chocolate Biscuits 100 g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11652, name:"Capri-Sun Zero Jungle 4 x 200ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11653, name:"Co-op Anti-Bacterial Microfibre Pad 1pk", cat:"🧹 Household", icon:"🧹", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11654, name:"Co-op Naturally Fruity Lemon & Lime Flavour Still Spring Water 1 Litre 1ltr", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -12829,7 +12829,7 @@ const BASE_PRODUCTS = [
   {id:11781, name:"Ella's Kitchen Berry Yoghurt 6+ Months 90g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11782, name:"Co-op Mixed Grain Bread Mix 500g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11783, name:"Co-op Ready to Roll White Icing 1KG", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.09,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11784, name:"Ella's Kitchen Bananas + Coconuts From 4 Months 120g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.5}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}, oos:["alliance"]},
+  {id:11784, name:"Ella's Kitchen Bananas + Coconuts From 4 Months 120g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.5}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]},
   {id:11785, name:"Aptamil 3 Toddler Milk Powder Formula, for toddlers 1-2 Years 800g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:15.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11786, name:"Fever-Tree Mediterranean Tonic Water 8 x 150ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.95}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]}, // special offer £4.88 until 29/12/26
   {id:11787, name:"Aptamil Anti-Reflux From Birth to 12 Months 800g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:22.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -12863,7 +12863,7 @@ const BASE_PRODUCTS = [
   {id:11815, name:"Fairy Platinum Plus Dishwasher Tablets, Lemon,  54 Capsules,  Powerful Even In Quick Cycles each", cat:"🧹 Household", icon:"🧹", prices:{coop:15.75,morrisons:0,ms:0,waitrose:0,iceland:16.15,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]},
   {id:11816, name:"Co-op Chinese Menu Light Soy Sauce 150ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11817, name:"Fairy Platinum Dishwasher Tablets, Lemon,  45 Capsules,  Tackles Tough Challenges, Greasy Filter 45each", cat:"🧹 Household", icon:"🧹", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11818, name:"Daz Liquid Laundry Detergent Gel 875ML 25 Washes, Whites And Colours", cat:"🧹 Household", icon:"🧹", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct", oos:["coop"]},
+  {id:11818, name:"Daz Universal Whites & Colours Gel 875ml", cat:"🧹 Household", icon:"🧹", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11819, name:"Lenor Fabric Conditioner 48 Washes, Summer Breeze 1.488ltr", cat:"🧹 Household", icon:"🧹", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11820, name:"Dr.Oetker Dark Chocolate Chips 100g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11821, name:"Brecon Carreg Still Natural Mineral Water 6 x 1.5L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:0}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov"}, oos:["coop","iceland"]}, // special offer £3.00 until 20/10/26
@@ -12911,7 +12911,7 @@ const BASE_PRODUCTS = [
   {id:11863, name:"Blue Dragon Sweet Chilli Garlic Stir Fry Sauce 120g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.6}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
   {id:11864, name:"Co-op Chopped Vegetable Bag 200g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11866, name:"Old El Paso Squeezy Chunky Guacamole 240g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:11867, name:"Little Freddie Organic Strawberry Coconut Yogurt Stage 1 +6 Months Smooth 90g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:11867, name:"Little Freddie Organic Strawberry Coconut Yoghurt Stage 1 +6m Smooth 90g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:11868, name:"Pringles Hot Kickin Sour Cream Flavour 160g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2.95,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]},
   {id:11869, name:"Monster Energy Drink Bad Apple 4 x 500ml Cans", cat:"🥤 Drinks", icon:"🥤", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £5.25 until 01/12/26
   {id:11870, name:"Cheez-It Snap'd Cheese, Sour Cream & Onion Baked Snacks 4 x 30g (120g)", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.58 until 29/12/26
@@ -13064,7 +13064,7 @@ const BASE_PRODUCTS = [
   {id:12021, name:"Persil Ultimate Non Bio Ultra Stain Removal Laundry Capsules 44 washes 598g", cat:"🧹 Household", icon:"🧹", prices:{coop:11.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12022, name:"Persil Non Bio 4 in 1 fast-dissolving laundry capsules, 48 washes 652g", cat:"🧹 Household", icon:"🧹", prices:{coop:12.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £9.45 until 29/12/26
   {id:12023, name:"Cow & Gate Fruity Wholegrain Porridge Baby Cereal, 6+ Months, 125 g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:12024, name:"Cow & Gate Banana Porridge Baby Cereal, 4-6+ Months, 125 g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:12024, name:"Cow & Gate Banana Porridge Baby Cereal, 6+ Months, 125 g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12025, name:"Pepsi Max Caffeine Free 8 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12026, name:"Pepsi Max Lime 2 Litres 2ltr", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.40 until 29/12/26
   {id:12027, name:"Volvic Touch of Fruit Mango & Passion Fruit Sugar Free Still Flavoured Water 1.5L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
@@ -13170,7 +13170,7 @@ const BASE_PRODUCTS = [
   {id:12128, name:"Co-op Bakery Millionaire Mini Bites 18s", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:3.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:12130, name:"John West No Drain Tuna Steak with a Little Spring Water 110g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12131, name:"Co-op 4 Jam Ball Doughnut 4pack", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:12132, name:"Co-op 4 Custard Ball Doughnuts 4pack", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:12132, name:"Co-op From Our Bakery 4 Custard Doughnuts 4pack", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12133, name:"Co-op Bakery 4 Sugar Ring Doughnuts 4pack", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:12134, name:"Warburtons Gluten Free Soft Seeded 300g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12135, name:"Co-op Brussels Sprouts 450g", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: St Peter's Village (Sandra B receipt 19 Nov 09:05): Cp Sprouts 1.95 (reduced to clear on the day) | special offer £1.05 until 29/12/26
@@ -13317,7 +13317,7 @@ const BASE_PRODUCTS = [
   {id:12276, name:"Soreen Lift Bars Blueberry 4 x 42g (168g)", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12277, name:"GR012 Clares Choc Chip short B 135g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12278, name:"Mars Triple Treat Fruit & Nut Milk Chocolate Snack Bar with Fudge Pieces, 40g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
-  {id:12279, name:"Snickers Fruit & Nut Milk Chocolate Snack Bar, 40g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:12279, name:"Snickers Fruit & Nut bar 40g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12280, name:"The Estate Dairy Cottage Cheese 200g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12281, name:"Yorkshire Baking Company Classic Madeira Mega Loaf Cake each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12282, name:"Yorkshire Baking Company Double Choc Chunk Mega Loaf Cake each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -13379,7 +13379,7 @@ const BASE_PRODUCTS = [
   {id:12339, name:"Maynards Bassetts Classic Fruit Mix Jelly 115g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
   {id:12340, name:"Maynards Bassetts Fizzy Fish Jelly 110g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12341, name:"Sour Patch Kids Watermelon Candy 120g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
-  {id:12342, name:"Sour Patch Kids Blue Raspberry Candy 120g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:1.64,iceland:0,alliance:0}, upd:"11 Nov", upds:{coop:"10 Oct",waitrose:"7 Nov"}}, // Waitrose St Helier shopper receipt 7 Nov (Katrina B, staff card, pre-discount prices): SPK BLUE RASPBERRY 1.64 (Sour Patch Kids, confirmed by user)
+  {id:12342, name:"Sour Patch Kids Blue Raspberry Candy 120g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:1.64,iceland:0,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"7 Nov"}}, // Waitrose St Helier shopper receipt 7 Nov (Katrina B, staff card, pre-discount prices): SPK BLUE RASPBERRY 1.64 (Sour Patch Kids, confirmed by user) | special offer £1.05 until 29/12/26
   {id:12343, name:"Sour Patch Kids Monster Heads Candy 105g", cat:"🥨 Snacks & Treats", icon:"🎃", prices:{coop:1.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:12344, name:"Green & Black's 70% dark chocolate Organic block 90 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:12345, name:"Green & Black's Organic 85% Dark Chocolate Bar 90g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -13479,7 +13479,7 @@ const BASE_PRODUCTS = [
   {id:12440, name:"Aero Peppermint Chocolate 90g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.31 until 29/12/26
   {id:12441, name:"Aero Milk Chocolate 90g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12442, name:"Smarties 4 x 34g (136g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.58 until 29/12/26
-  {id:12443, name:"Cadbury Starbar Chocolate Bar 4 Pack Multipack (4x37g) 148 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:12443, name:"Cadbury Starbar Chocolate Peanut Ba 4 Pack Multipack 148g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
   {id:12444, name:"Cadbury &More Nutty Praline Crisp Chocolate Bar 180 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12445, name:"Cadbury &More Caramel Nut Crunch Chocolate Bar 200 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:12446, name:"Cadbury Double Decker Chocolate Bar 4 Pack Multipack (4x44.6g) 174.8 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
@@ -13552,7 +13552,7 @@ const BASE_PRODUCTS = [
   {id:12512, name:"Jersey Dairy Creme Fraiche 250ml", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:2}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:12513, name:"Jersey Milk Full Cream 1ltr", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.65,alliance:1.6}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:12514, name:"Dairylea Dunkers Ritz Cheese Snack 43g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.2,alliance:0}, upd:"11 Nov"},
-  {id:12515, name:"Dairylea Dunkers Jumbo Tubes Cheese Snacks 6 Pack 246g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.2,alliance:0}, upd:"11 Nov"},
+  {id:12515, name:"Dairylea Dunkers Jumbo Tubes Cheese Snacks 6 Pack 246g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:4.2,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:12516, name:"Babybel Mini Mix Pack 9 x 20g (180g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.2,alliance:4.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:12517, name:"Philadelphia Garlic & Herbs Soft Cheese Family Pack 280g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4,alliance:0}, upd:"11 Nov"},
   {id:12518, name:"Seriously Lighter 110g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:0}, upd:"11 Nov"},
@@ -13871,7 +13871,7 @@ const BASE_PRODUCTS = [
   {id:12835, name:"Vimto", cat:"🥤 Drinks", icon:"🥤", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:12836, name:"Diet Coke 8 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5,alliance:5.05}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:12837, name:"Capri-Sun Zero Apple and Blackcurrant 8 x 200ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.55,alliance:0}, upd:"11 Nov"},
-  {id:12838, name:"Fanta Orange Zero 8 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.95,morrisons:0,ms:0,waitrose:3.75,iceland:5,alliance:0}, upd:"18 Dec", upds:{coop:"18 Dec",waitrose:"27 Oct",iceland:"11 Nov"}}, // merged duplicate rows 2583, 9686 | Waitrose St Saviour receipt 27 Oct: FANTA ORANGE ZERO 3.75 matches | Co-op Millennium Park receipt 7 Nov (Laura): Fnta Or Z 8X330ml 3.15, probably an offer (the 11 Nov Co-op feed shows 4.95 regular) | Co-op branch: Millennium Park (Laura receipt 12 Nov 12:06): Fnta Or Z 8X330ml (price matched) | Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): Fnta Or Z 8X330ml 4.95 | Co-op branch: Millennium Park (Laura receipt 26 Nov 17:02): Fnta Or Z 8X330ml 4.95 | merged dup 16153 "Fanta Orange Zero 8 x 330ml Cans" 3 Dec | Co-op branch: Millennium Park (receipt 4 Dec 16:48): FNTA OR Z 8X330ML 4.95 | Co-op branch: Millennium Park (receipt 11 Dec 11:33): Fnta Or Z 8X330ml 4.95 | Co-op Millennium Park (receipt 18 Dec 14:50): Fnta Or Z 8X330ml 4.95
+  {id:12838, name:"Fanta Orange Zero 8 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.95,morrisons:0,ms:0,waitrose:3.75,iceland:5,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",waitrose:"27 Oct",iceland:"11 Nov"}}, // merged duplicate rows 2583, 9686 | Waitrose St Saviour receipt 27 Oct: FANTA ORANGE ZERO 3.75 matches | Co-op Millennium Park receipt 7 Nov (Laura): Fnta Or Z 8X330ml 3.15, probably an offer (the 11 Nov Co-op feed shows 4.95 regular) | Co-op branch: Millennium Park (Laura receipt 12 Nov 12:06): Fnta Or Z 8X330ml (price matched) | Co-op branch: Millennium Park (Laura receipt 21 Nov 10:13): Fnta Or Z 8X330ml 4.95 | Co-op branch: Millennium Park (Laura receipt 26 Nov 17:02): Fnta Or Z 8X330ml 4.95 | merged dup 16153 "Fanta Orange Zero 8 x 330ml Cans" 3 Dec | Co-op branch: Millennium Park (receipt 4 Dec 16:48): FNTA OR Z 8X330ML 4.95 | Co-op branch: Millennium Park (receipt 11 Dec 11:33): Fnta Or Z 8X330ml 4.95 | Co-op Millennium Park (receipt 18 Dec 14:50): Fnta Or Z 8X330ml 4.95
   {id:12839, name:"Fanta Orange Zero 24 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9,alliance:9}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}},
   {id:12840, name:"Fanta Lemon 24 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9,alliance:0}, upd:"11 Nov"},
   {id:12841, name:"Dr Pepper 24 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:9,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // merged duplicate rows 11865 | merged dup 16280 "Dr Pepper 24 x 330ml Cans" 3 Dec | special offer £7.35 until 29/12/26
@@ -15650,7 +15650,7 @@ const BASE_PRODUCTS = [
   {id:14649, name:"GOURMET Gold Pate Ocean Fish Wet Cat Food 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0.9}, upd:"11 Nov"},
   {id:14650, name:"GOURMET Gold Chunks in Gravy Chicken and Liver Wet Cat Food 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0.9}, upd:"11 Nov"},
   {id:14651, name:"Sheba Select Slices Cat Food Pouches Succulent Selection in Gravy 12 x 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:6.96,iceland:0,alliance:6.75}, upd:"27 Nov", upds:{alliance:"11 Nov",waitrose:"27 Nov"}}, // Waitrose branch: St Helier 334 (Katrina B receipt 17 Nov 09:21): SHEBA SUCCULENT CAT 6.96 (size assumed 12 x 85g) | Waitrose branch: St Saviour 332, scan & go (Katrina B receipt 27 Nov 11:38): SHEBA SUCCULENT CAT 6.96
-  {id:14652, name:"Webbox Tasty Sticks with Chicken & Liver 6 Semi-Moist Tasty Treats 30g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.6}, upd:"11 Nov"},
+  {id:14652, name:"Webbox Tasty Sticks with Chicken & Liver 6 Semi-Moist Tasty Treats 30g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.6}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["coop"]}, // special offer £1.05 until 29/12/26
   {id:14653, name:"Waitrose Complete Balance Chicken & 950g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.8}, upd:"15 Oct"},
   {id:14654, name:"Waitrose Chicken Duck Gravy Wet Cat 80g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.2}, upd:"11 Nov"},
   {id:14655, name:"Waitrose White Tuna Meat with Shrimp 80g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.2}, upd:"11 Nov"},
@@ -16679,7 +16679,7 @@ const BASE_PRODUCTS = [
   {id:15694, name:"Casillero del Diablo Malbec 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov"},
   {id:15695, name:"Casillero del Diablo Merlot 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov"},
   {id:15696, name:"Casillero del Diablo Shiraz 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov"},
-  {id:15697, name:"19 Crimes Red Wine 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov", upds:{coop:"12 Jul",alliance:"11 Nov"}, oos:["alliance"]}, // merged duplicate rows 6386
+  {id:15697, name:"19 Crimes Red Wine 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}, oos:["alliance"]}, // merged duplicate rows 6386
   {id:15698, name:"Integro Organic Wine Negroamaro 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.5}, upd:"11 Nov"},
   {id:15699, name:"Waitrose Tawny Port 19% 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"15 Oct"},
   {id:15700, name:"Waitrose Ruby Port 19% 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov", oos:["alliance"]},
@@ -16926,7 +16926,7 @@ const BASE_PRODUCTS = [
   {id:16238, name:"CK Venison Casserole (4) 1200g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:31.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16240, name:"Walkers MAX Jalapeno & Cheese Crisps 50g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16242, name:"Pepsi Max Cherry 18 x 330ml (6.2kg)", cat:"🥤 Drinks", icon:"🥤", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £6.30 until 29/12/26
-  {id:16243, name:"Smirnoff Crush Mango & Peach 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
+  {id:16243, name:"Smirnoff Crush Mango And Peach Vodka Mixed Drink 6% vol 440ml Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16244, name:"Co-op 4 Puff Pastry Mince Pies 4each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.57,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op branch: Don Street (Mary C receipt 30 Nov 13:35): Cp Mnce Pf Pstry Pie 1.58
   {id:16245, name:"Carex Aloe Vera Antibacterial Hand Wash 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 01/12/26
   {id:16246, name:"CK Trio of Greens (4) 340g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:5.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -16951,7 +16951,7 @@ const BASE_PRODUCTS = [
   {id:16265, name:"Allisons Kitchen Mini Coffee Sponge Cake each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16267, name:"Allisons Kitchen Sponge Cake Selection each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16269, name:"Allisons Kitchen Mini Victoria Sponge Cake each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16270, name:"Breezer Watermelon 275ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16270, name:"BREEZER Watermelon, 27.5cl 275ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16271, name:"Diet Coke Cola Soft Drink 8 x 330ml Cans", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.90 until 29/12/26
   {id:16272, name:"Coca-Cola Zero Sugar Soft Drink 8 x 330ml Cans", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.65 until 01/12/26
   {id:16273, name:"CRF Contrex Mineral Water 1L", cat:"🍝 Pantry", icon:"🥫", prices:{coop:0.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17133,7 +17133,7 @@ const BASE_PRODUCTS = [
   {id:16471, name:"De Cecco Fusilli No34 500g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16472, name:"Co-op Iced Fruit Bar 432G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.79,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16473, name:"Cadbury 5 Cake Bars White Chocolate Flavour 5s", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16474, name:"Cadbury Dairy Milk Christmas Winter Wonderland Chocolate Bar 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.73,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
+  {id:16474, name:"Cadbury Dairy Milk Christmas Winter Wonderland Chocolate Bar 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // special offer £1.42 until 29/12/26
   {id:16475, name:"Cadbury 4 Reindeer Cakes 4s", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16476, name:"Mr Kipling 6 Christmas Slices 6s", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:3.2,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:16477, name:"Cadbury 5 Mini Yule Logs Triple Chocolate 5pk", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.05,morrisons:0,ms:0,waitrose:0,iceland:3.45,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
@@ -17141,9 +17141,9 @@ const BASE_PRODUCTS = [
   {id:16479, name:"Mr Kipling Signature Collection 4 All Butter Mince Pies 4pk", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16480, name:"Mr Kipling 6 Mince Pie Whirls 6s", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16481, name:"Oreo Milk Chocolate Covered Cookies 246g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // special offer £2.10 until 29/12/26
-  {id:16482, name:"Cadbury Dairy Milk Chocolate Advent Calendar 90g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:3.15}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £2.85 until 01/12/26
+  {id:16482, name:"Cadbury Dairy Milk Chocolate Advent Calendar 90g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:3.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["coop"]},
   {id:16483, name:"Jacob's Crinklys Cheese & Onion Flavour 200g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["coop"]},
-  {id:16484, name:"Lindt Advent Calendar 160g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:7.5}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £7.88 until 01/12/26 | Co-op branch: Millennium Park (Lucy D receipt 22 Nov 13:00): Lindt Advent Calndr 7.88 at the till (special offer; regular 9.00 kept)
+  {id:16484, name:"Lindt Advent Calendar 160g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:7.5}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Millennium Park (Lucy D receipt 22 Nov 13:00): Lindt Advent Calndr 7.88 at the till (special offer; regular 9.00 kept)
   {id:16485, name:"KitKat Milk Chocolate Santa 29g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £0.74 until 29/12/26
   {id:16486, name:"Cadbury Dairy Milk Chocolate Christmas Puds 35g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16487, name:"Fox's Chocolatey Biscuit Selection 365g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:5.2,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["coop"]}, // special offer £5.25 until 29/12/26
@@ -17154,24 +17154,24 @@ const BASE_PRODUCTS = [
   {id:16492, name:"Maltesers Reindeer Gingerbread Chocolate Christmas Treat 29g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0.9,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:16493, name:"Maltesers Mini Reindeer Gingerbread Chocolate Christmas Treats Bag 59g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:1.85,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["coop"]},
   {id:16494, name:"Smarties 120g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.47 until 29/12/26
-  {id:16495, name:"Cadbury Dairy Milk Chocolate Puds Multipack 175g (5 x 35g)", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"11 Nov", upds:{coop:"11 Nov",alliance:"11 Nov"}}, // special offer £3.68 until 01/12/26
-  {id:16496, name:"Cadbury Dairy Milk Mini Snow Balls Chocolate Bar 110 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.73,morrisons:0,ms:0,waitrose:0,iceland:1.75,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
+  {id:16495, name:"Cadbury Dairy Milk Chocolate Puds Multipack 175g (5 x 35g)", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // special offer £3.65 until 29/12/26
+  {id:16496, name:"Cadbury Dairy Milk Mini Snow Balls Chocolate Bar 110 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:1.75,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // special offer £1.42 until 29/12/26
   {id:16497, name:"Cadbury 78g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.73,morrisons:0,ms:0,waitrose:0,iceland:1.75,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
   {id:16498, name:"Cadbury 125g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.26,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:2.8}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:16499, name:"Toblerone Chocolate with Honey & Almond Nougat Gift Bar 340 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £6.56 until 01/12/26
+  {id:16499, name:"Toblerone Milk Chocolate Gift Bar 340 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16500, name:"Galaxy 5 Cake Bars Salted Caramel 5pack", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16501, name:"Lindt Gold Reindeer Christmas Milk Chocolate 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:4.25}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £4.20 until 29/12/26
   {id:16502, name:"Lindt Teddy Milk Chocolate with Gift Tag 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:4.25}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["coop"]}, // special offer £4.20 until 29/12/26
-  {id:16503, name:"Lindt Snowballs Milk Chocolate 70g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]}, // special offer £2.63 until 01/12/26
+  {id:16503, name:"Lindt Snowdrops Milk Chocolate 70g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £2.30 until 29/12/26
   {id:16504, name:"Lindt Lindor Milk Chocolate Truffles Box 337g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.40 until 29/12/26
   {id:16505, name:"Garner's Sweet Pickled Baby Onions 454g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16506, name:"Garner's Pickled Shallots 300g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16507, name:"Taylors Hot Honey Pigs in Blankets Flavour Potato Crisps 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16508, name:"Taylors Beef Wellington and Port Gravy Flavour Pot 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
+  {id:16508, name:"Taylors Beef Wellington & Port Gravy Flavour Potato Crisps 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16509, name:"Taylors Peri Peri Crisps ea", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16510, name:"Guinness Chocolate Truffles 135g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16511, name:"Guinness Chocolates in Can 125g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16512, name:"Baileys Chocolate Truffles Original with a Hint of Baileys 205g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16512, name:"Baileys Original Chocolate Truffles 205g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16513, name:"Baileys Chocolate Caramel Whirls 3 x 24g (72g)", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:3.2,alliance:3.2}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:16514, name:"Kinder Chocolate Hollow Santa Figure 55g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.42 until 29/12/26
   {id:16515, name:"Kinder Joy Funko 20g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.5}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}}, // special offer £1.26 until 29/12/26
@@ -17219,10 +17219,10 @@ const BASE_PRODUCTS = [
   {id:16557, name:"Les Jamelles Viognier 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16558, name:"Quality Street Tin 1.936KG", cat:"🍝 Pantry", icon:"🛒", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]}, // special offer £26.25 until 01/12/26
   {id:16559, name:"Nestle Dairy Box Carton 160G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.68 until 01/12/26
-  {id:16560, name:"Jack Daniel's & Coca-Cola 6 x 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16561, name:"Jack Daniels & Cherry Coca Cola Sleek Can 330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16560, name:"Jack Daniel's & Coca-Cola 6 x 250ml Pre-Mixed Cans", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16561, name:"Jack Daniel's & Coca-Cola Cherry 330ml Pre-Mixed Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16562, name:"Tons de Duorum Tinto 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16563, name:"Nestle Quality Street Chocolate Tub 550G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16563, name:"Quality Street 550g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16564, name:"Vergelegen Cabernet Sauvignon Merlot 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16565, name:"Perola Duriense White Wine 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16566, name:"Perola Duriense Red Wine 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17231,18 +17231,18 @@ const BASE_PRODUCTS = [
   {id:16569, name:"Super Bock 33cl x 6 6x33cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16570, name:"Periquita Red JMF 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16571, name:"Nestle Kid's Medium Selection Box 116.4G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.20 until 01/12/26
-  {id:16572, name:"JP Azeitão Red Wine 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16572, name:"JP Azeitão Red 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16573, name:"Welmoed Rose Fairtrade 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16574, name:"Merwida Chenin Blanc 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16575, name:"Porta Da Ravessa Red 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16576, name:"Kleine Zalze Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.50 until 05/01/27
   {id:16577, name:"Cape Point Sauvignon Semillon 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16578, name:"Monte Velho Red 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16578, name:"Esporão Monte Velho Red 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16579, name:"La Folie Douce Rosé 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16580, name:"Quality Street Tin 700G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:13.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £12.60 until 01/12/26
   {id:16581, name:"Unknown Fairtrade Chenin Blanc 1.5LTR", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16582, name:"Unknown Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16583, name:"Quality Street Matchmakers Orange 110G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.58 until 01/12/26
+  {id:16583, name:"Quality Street Matchmakers Zingy Orange 110g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.68 until 29/12/26
   {id:16584, name:"Quality Street Coffee Creme Pouch 281G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]}, // special offer £3.41 until 01/12/26
   {id:16585, name:"Mount Rozier Reserve Rosé 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16586, name:"Kit Kat F1 Collection 230.5G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.15 until 01/12/26
@@ -17251,16 +17251,16 @@ const BASE_PRODUCTS = [
   {id:16589, name:"Rekorderlig Wild Berry Can 4X3", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"13 Dec"}, // Co-op Millennium Park (receipt 13 Dec 09:34): Rekorderlig Wild Ber 8.00 (2 x; members £6.50)
   {id:16590, name:"Absolut Original Swedish Vodka 35cl 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £13.00 until 05/01/27
   {id:16591, name:"Absolut Raspberri - Raspberry Flavoured Vodka 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £23.00 until 05/01/27
-  {id:16592, name:"Kopparberg Strawberry & Lime Vintage Can 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16592, name:"Kopparberg Sweet Vintage Strawberry & Lime Premium Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16593, name:"Domane Wachau Grüner Veltliner 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16594, name:"Kopparberg Premium Cider with Mixed Fruit 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16595, name:"Kopparberg Cider Variety Pack Cans 10X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16595, name:"Kopparberg Premium Cider Variety Pack 10 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16596, name:"Heggies Vineyard Cloudline Chardonnay 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16597, name:"Gen Organic Sauvignon blanc 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16598, name:"Yalumba Organic Viognier 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.00 until 05/01/27
   {id:16599, name:"Jim Barry the Lodge Hill Dry Riesling 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.50 until 05/01/27
   {id:16600, name:"Olmeca Altos Margarita Strawberry 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:16.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £14.50 until 05/01/27
-  {id:16601, name:"Breezer Zesty Orange Bottle 275ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16601, name:"BREEZER Orange, 27.5cl 275ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16602, name:"Bethany Gen 6 Old Vine Grenache 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16603, name:"Robert Oatley Signature Chardonnay 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16604, name:"Robert Oatley Semaphore Series Chardonnay 750cl 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £7.50 until 05/01/27
@@ -17271,28 +17271,28 @@ const BASE_PRODUCTS = [
   {id:16609, name:"Te Pā Rosé Marlborough 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16610, name:"Te Pā Signature Series Reserve Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16611, name:"Co-op Irresistible White Forest Truffle 160G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16612, name:"Co-op Irresistible Hot Chocolate Fudge 150G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16612, name:"Co-op Irresistible Marshmallow Swirl Hot Chocolate Fudge 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16613, name:"Co-op Irresistible Cranberry and Orange Chocolate each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16614, name:"Co-op Irresistible Amaretto Frangipane Mince Pie E each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Nov"}, // Co-op branch: Val Plaisant (Laura receipt 24 Nov 16:08): Cp Irr Am&Frang 3.00
   {id:16615, name:"Co-op Irresistible Chocolate & Orange Pies 4PACK", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16616, name:"Co-op Irresistible Blonde Chocolate Caramelised Pe 10x100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
-  {id:16617, name:"Co-op Irresistible Waygu Beef & Caramelised Onion 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.37 until 29/12/26
+  {id:16616, name:"Co-op Irresistible Blonde Chocolate Caramelised Pecans 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16617, name:"Co-op Irresistible Wagyu Beef & Caramelised Onion Flavour Crisps 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.37 until 29/12/26
   {id:16618, name:"Co-op All Butter Ginger Knots 150G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16619, name:"Co-op Lebkuchen Cookies 200G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16619, name:"Co-op Iced Lebkuchen Cookies 200g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16620, name:"Co-op Apple & Orange Toffee Popcorn 170G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16621, name:"Co-op Irresistible Savoury Selection 115G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16622, name:"Co-op Irresistible Belgium Chocolate Biscuit Selec 12x200g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.68 until 29/12/26
+  {id:16621, name:"Co-op Irresistible Savoury Nibbles Selection 115g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16622, name:"Co-op Irresistible Belgian Chocolate Biscuit Selection 200g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.68 until 29/12/26
   {id:16623, name:"Co-op Marshmallow Milk Hot Choc Spoon 40G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16624, name:"Maltesers & Friends Small Selection Pack 73G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16624, name:"Maltesers & Friends Small Christmas Chocolate Selection Pack 73g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.58 until 29/12/26
   {id:16625, name:"Maltesers Reindeer 5 Pack 145G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16626, name:"Celebrations Milk Chocolate Tub 500g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £6.30 until 29/12/26
   {id:16627, name:"Paulaner München 0.5L", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16628, name:"Nemiroff De Luxe 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £21.00 until 24/11/26
+  {id:16628, name:"Nemiroff De Luxe Premium Vodka 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £21.00 until 05/01/27
   {id:16629, name:"Casa Felina Sauvignon Blanc Feteasca Albă 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16630, name:"McVitie's Santa Snacks 5PACK", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16630, name:"McVitie's 5 Santa Snacks Chocolate Cake Bars 5pack", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16631, name:"McVitie's Family Circle 400G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.2,morrisons:0,ms:0,waitrose:0,iceland:2.85,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // special offer £2.63 until 29/12/26
   {id:16632, name:"McVitie's Victoria Assortment 490G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £4.73 until 29/12/26
-  {id:16633, name:"McVitie's Victoria Selection 245G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.68 until 29/12/26
+  {id:16633, name:"McVitie's Victoria Our Classic Biscuit Selection 245g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.68 until 29/12/26
   {id:16634, name:"McVitie's Jaffa Tree Novelty 239G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16635, name:"Co-op Classic Navy Rum 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:20,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16636, name:"Co-op Caribbean White Rum 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:18.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17316,9 +17316,9 @@ const BASE_PRODUCTS = [
   {id:16654, name:"Epicure Original Whole Pickles 970g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16655, name:"Lindt Lindor Milk Chocolate Mini Truffles Clip Str 80g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.30 until 29/12/26
   {id:16656, name:"Co-op Spanish White Wine 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16657, name:"Co-op Irresistible Premium Vodka 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16657, name:"Co Op Irresistible French Grain Vodka 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16658, name:"Riesling Kabinett 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16659, name:"Merci Milk Finest Selection 250g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16659, name:"Merci Milk Selection Assorted Milk Chocolates 250g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16660, name:"Co-op Irresistible Caribbean FT Rum 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16661, name:"Co-op Irresistible Richly Fruited Christmas Puddin 400g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16662, name:"Co-op Irresistible Pedro Ximénez Sherry 37.5cl 37.5cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17330,7 +17330,7 @@ const BASE_PRODUCTS = [
   {id:16668, name:"Co-op Best Bitter Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16669, name:"Co-op Passionfruit Martini Can 250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16670, name:"Co-op Pina Colada Can 250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16671, name:"Co-op Fairtrade Colombard 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16671, name:"Co-op South Africa Fairtrade Colombard 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16672, name:"Co-op 12 Year Old Single Highland Malt Whisky 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16673, name:"Co-op Irresistible Limited Edition Grenache Blanc 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16674, name:"Co-op Irresistible Classic Panettone 500g 500G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
@@ -17345,7 +17345,7 @@ const BASE_PRODUCTS = [
   {id:16683, name:"Co-op Irresistible Tillington Hills Premium British Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16684, name:"Co-op Fairtrade Chenin Blanc 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16685, name:"Co-op Irresistible Viognier 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £6.50 until 29/12/26
-  {id:16686, name:"Co-op Irresistible Claret 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16686, name:"Co-op Irresistible Claret Bordeaux 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16687, name:"Co-op Irresistible Languedoc 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16688, name:"Co-op Irresistible Vina Gala Rioja Blanco 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £6.50 until 29/12/26
   {id:16689, name:"Co-op Irresistible Zinfandel Lodi 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17361,26 +17361,26 @@ const BASE_PRODUCTS = [
   {id:16699, name:"Greenalls London Dry Wildberry Gin 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16700, name:"Tamnavulin Speyside Malt 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:34,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £28.00 until 24/11/26
   {id:16701, name:"Rowntrees Fruit Pastille Giant Tube 115G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.58 until 01/12/26
-  {id:16702, name:"Shackleton Blended Malt Whisky 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £25.00 until 24/11/26
-  {id:16703, name:"Woodsman Blended Scotch 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £25.00 until 24/11/26
-  {id:16704, name:"Camden Hells Can 4X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16702, name:"Shackleton Blended Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £26.00 until 05/01/27
+  {id:16703, name:"The Woodsman Blended Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £25.00 until 05/01/27
+  {id:16704, name:"Camden Hells Lager 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16705, name:"Jura Bourbon Cask 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:40,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16706, name:"Glenfiddich 12 Year Old Malt Whisky 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16706, name:"Glenfiddich 12 Year Old Single Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16707, name:"William Grants Monkey Shoulder Triple Malt 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:38,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16708, name:"The Famous Grouse Smoky Black Scotch Whisky 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16709, name:"The Famous Grouse Scotch Whisky 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16710, name:"Henry Westons Vintage Bottle 4X500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16711, name:"Bell's Original Blended Scotch Whisky 40% vol 35cl Bottle 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16712, name:"Stowford Press Cider Can 568ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16713, name:"Westons Old Rosie Still Cider Bag in Box 2.25LTR", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16712, name:"Westons Stowford Press Crisp Apple Cider 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16713, name:"Westons Cider Old Rosie The Original Cloudy Cider 2.25 Litre", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16714, name:"Henry Westons 1880 Vintage Cider Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16715, name:"Budweiser Bottle 12X300ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:16,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16716, name:"Corona Extra Premium Lager Beer Bottle 620ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16717, name:"Baileys Christmas Brownie Slice 5PACK", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16718, name:"Timothy Taylor Landlord Ale Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16719, name:"Gwynt y Ddraig Cider Orchard Gold Cider Bottle 500 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16720, name:"Glamorgan Brewery Welsh Pale Ale Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16721, name:"Glamorgan Brewing CWRW Gorslas Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16720, name:"Glamorgan Brewing Co. Welsh Pale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16721, name:"Glamorgan Brewing Co. Cwrw Gorslas 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16722, name:"Leffe Blonde Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16723, name:"San Miguel Bottles 12X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16724, name:"The Lakes Gin Classic Gin 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:42,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £32.00 until 05/01/27
@@ -17389,11 +17389,11 @@ const BASE_PRODUCTS = [
   {id:16727, name:"Cadbury Mini Puds Clipstrip 73G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.73,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16728, name:"Artisan Biscuits - Millers Toa each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16729, name:"Drambuie 50CL 50cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16730, name:"Glen Grant Appleton Estate Signature Rum 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16730, name:"Appleton Estate Signature Jamaica Rum 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £23.00 until 05/01/27
   {id:16731, name:"Magnum Tonic Wine 200ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16732, name:"Black Sheep Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
+  {id:16732, name:"Black Sheep The Original Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16733, name:"WKD Cheeky V Cocktail Can 330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16734, name:"Wrexham Lager Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16734, name:"Wrexham Lager Export 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16735, name:"Full Circle Brew Co Full Circle 5.2% Can 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16736, name:"Gower Brewery Gower Power Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16737, name:"Gower Brewery Lighthouse Bottle 550ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -17402,74 +17402,74 @@ const BASE_PRODUCTS = [
   {id:16740, name:"Laphroaig Oak Select Islay Single Malt Scotch Whisky 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £27.00 until 05/01/27
   {id:16741, name:"Thorntons Continental 264g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £8.40 until 29/12/26
   {id:16742, name:"Cadbury Heroes Pouch 270G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.68 until 01/12/26
-  {id:16743, name:"Cadbury Roses Pouch 270G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.68 until 01/12/26
-  {id:16744, name:"Cadbury Mini Snowballs Clipstrip 74G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.73,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16745, name:"Cadbury Milk Button Smash EACH each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.36 until 01/12/26
+  {id:16743, name:"Cadbury Roses Chocolate Pouch 270 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.65 until 29/12/26
+  {id:16744, name:"Cadbury Christmas Mini Snowballs Clipstrip Bag 74 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.42 until 29/12/26
+  {id:16745, name:"Cadbury Dairy Milk Buttons Smash Bauble 90 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.10 until 29/12/26
   {id:16746, name:"Adnams Southwold Ghost Ship Pale Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16747, name:"Madagascan Vanilla Beans each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:9.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16748, name:"Cadbury HEROES TUB 475G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"18 Dec"}, // Co-op Millennium Park (receipt 18 Dec 14:50): Cdbry Heroes Tub 7.35 (was £8.40)
+  {id:16747, name:"Epicure Madagascan Vanilla 5g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:9.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16748, name:"Cadbury Heroes Chocolate Assortment Tub 475 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 18 Dec 14:50): Cdbry Heroes Tub 7.35 (was £8.40) | special offer £7.35 until 29/12/26
   {id:16749, name:"Swizzels Sweet Shop Favourites 650G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16750, name:"Red Stripe Bottle 660ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16751, name:"Cadbury ROSES TUB 475G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16750, name:"Red Stripe Jamaican Lager Beer Bottle 660ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16751, name:"Cadbury Roses Chocolate Assortment Tub 475 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.35 until 29/12/26
   {id:16752, name:"Cadbury BISCOFF POUCH 230G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:4.5,alliance:4.5}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £3.68 until 01/12/26
-  {id:16753, name:"Glen Moray Speyside Single Malt Whisky 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:28,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
-  {id:16754, name:"Glenmorangie 12 Year Old Original Single Malt Scot 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16753, name:"Glen Moray Speyside Single Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:28,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £24.00 until 05/01/27
+  {id:16754, name:"Glenmorangie The Original Highland Single Malt Scotch Whiskey 35cl 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £20.00 until 05/01/27
   {id:16755, name:"Beavertown Neck Oil Session IPA 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.00 until 05/01/27
-  {id:16756, name:"Luxury Christmas Pudding 100gm", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16756, name:"Matthew Walker Luxury Christmas Pudding 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16757, name:"Cadbury CHUNKS TIN 600G 1CA EACH", cat:"🍝 Pantry", icon:"🛒", prices:{coop:15.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]}, // special offer £12.60 until 01/12/26
-  {id:16758, name:"Gluten Free Christmas Pudding 100gm", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16759, name:"Beavertown Gamma Ray APA Cans 4X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16758, name:"Matthew Walker The Original Gluten Free Christmas Pudding 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16759, name:"Beavertown Gamma Ray American Pale Ale 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16760, name:"John Smith's Extra Smooth Ale Beer Cans 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16761, name:"Beavertown Neck Oil IPA 4.3% Can 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16762, name:"Cadbury ROSES TIN 600G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:15.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]}, // special offer £12.60 until 01/12/26
-  {id:16763, name:"Beavertown Tropical Lager Cans 4X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16764, name:"Cadbury HEROES TIN 600G 1CA EACH", cat:"🍝 Pantry", icon:"🛒", prices:{coop:15.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]}, // special offer £12.60 until 01/12/26
+  {id:16761, name:"Beavertown Neck Oil Session IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16762, name:"Cadbury Roses Chocolate Assortment Tin 600 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:15.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £12.60 until 29/12/26
+  {id:16763, name:"Beavertown Cosmic Drop Lager with Tropical Fruit 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16764, name:"Cadbury Heroes Chocolate Assortment Tin 600 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:15.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £12.60 until 29/12/26
   {id:16765, name:"Beavertown Rumble West Coast DIPA Can 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16766, name:"Fursty Ferret Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"13 Dec"}, // Co-op Millennium Park (receipt 13 Dec 09:34): Fursty Ferret Bottle 2.75
+  {id:16766, name:"Badger The Fursty Ferret Amber Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 13 Dec 09:34): Fursty Ferret Bottle 2.75
   {id:16767, name:"Badger The Golden Champion Golden Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 13 Dec 09:34): Badger Golden Champn 2.50
   {id:16768, name:"Badger Tangle Foot Golden Ale 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16769, name:"Duppy Share Old Jamaica Spiced Rum Ginger Beer Jamaican Mule 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16770, name:"Fox's Classic Biscuit Selection 500G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £4.99 until 29/12/26
-  {id:16771, name:"Duppy Share Pink Ting-a-ling Can 250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16772, name:"Greene King IPA 3.4% Cans 10X440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16771, name:"Duppy Share Duppy White Jamaican Rum & Sparkling Pink Grapefruit Ting 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16772, name:"Greene King IPA India Pale Ale 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16773, name:"Cadbury CHUNK POUCH 244G 8CA EACH", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.68 until 01/12/26
-  {id:16774, name:"Cadbury BISCOFF BAUBLE 3PK 100.5G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.36 until 01/12/26
+  {id:16774, name:"Cadbury Biscoff Filled Centres 3 Pack 100.5 g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.10 until 29/12/26
   {id:16775, name:"KP Cheese Footballs Caddy 142G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:16776, name:"Monty Bojangles Chocolatey Truffles 135g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.94 until 29/12/26
   {id:16777, name:"Aspall Crisp Apple Cyder 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16778, name:"Cadbury BISCOFF BAUBLE 33.5G 48CA EACH", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
-  {id:16779, name:"Coors Can 3.4% 4X568ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16779, name:"Coors 4 x 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16780, name:"Madri Can 4X568ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16781, name:"Lovington 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:24,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £19.00 until 05/01/27
   {id:16782, name:"Ukiyo Japanese Yuzu Citrus Gin 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £21.00 until 24/11/26
   {id:16783, name:"Mccoys Coated Peanuts Salt & Malt Vinegar 155G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16784, name:"Vocation Life & Death IPA Can 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16784, name:"Vocation Brewery Life & Death Classic IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16785, name:"Mccoys Coated Peanuts Flame Grilled Steak 155G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16786, name:"Vocation Brewery Crush Hour Everyday Hazy Pale 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16787, name:"Five Points Railway Porter Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16787, name:"The Five Points Brewing Co Railway Porter 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16788, name:"Wheadons Gin Samphire & Grapef 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:42,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16789, name:"Wheadons Gin Yuzu Lemongrass T 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:42,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16790, name:"Wheadons Gin Mandarin Lime & H 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:42,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16791, name:"Lost & Grounded Coop Rotational 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16792, name:"Indica Rum 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:46,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16793, name:"Taylors Crisps Boxing Day Curry Flavour 150G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
-  {id:16794, name:"Feckless Best Bitter Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16793, name:"Taylors Boxing Day Curry Flavour Potato Crisps 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
+  {id:16794, name:"Redwillow Feckless Best Bitter 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16795, name:"Jameson Triple Distilled Irish Whiskey 350ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £14.50 until 05/01/27
   {id:16796, name:"Jamesons Ginger & Lime Can 330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16797, name:"Jamesons Triple Triple 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16798, name:"BOMBAY SAPPHIRE Gin & Tonic Premix Cocktail, 25cl 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16799, name:"Pressure Pressure Drop 440ML 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16800, name:"Tullamore Dew Irish Whiskey 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16801, name:"Northern Monk Eternal Session IPA Cans 4X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £5.00 until 24/11/26
-  {id:16802, name:"Johnnie Walker Black Label 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16799, name:"Pressure 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16800, name:"Tullamore D.E.W. Irish Whiskey 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16801, name:"Northern Monk Eternal Session IPA 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.00 until 05/01/27
+  {id:16802, name:"Johnnie Walker Black Label Blended Scotch Whisky 40% vol 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16803, name:"Tanqueray No. TEN Gin 47.3% vol 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16804, name:"Artesano Organic Fairtrade Malbec Rose 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.00 until 05/01/27
   {id:16805, name:"Gordons Pink & Tonic Cans 6X250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16806, name:"Campari Classic Cocktail Negroni 50cl 50cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:21,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £16.00 until 05/01/27
-  {id:16807, name:"BLOODY Classic Bloody Mary Can 250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16807, name:"Bloody Bloody Mary 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16808, name:"Lucky Saint Superior Unfiltered Lager 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £4.50 until 05/01/27
   {id:16809, name:"Arpeggio Fiano Terre Siciliane IGT 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £6.25 until 05/01/27
-  {id:16810, name:"Beefeater Pink Gin 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16810, name:"Beefeater London Pink Strawberry 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16811, name:"Glenlivet Founders Reserve 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:44,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16812, name:"Sourz The Original Cherry Sweet & Sour Spirit Drink 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £10.50 until 05/01/27
   {id:16813, name:"Dead Man's Fingers Spiced Rum 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:31,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17482,16 +17482,16 @@ const BASE_PRODUCTS = [
   {id:16820, name:"Butcombe Brewing Co Goram Indian Pale Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16821, name:"MOTH Paloma Can 200ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16822, name:"MOTH Passion Fruit Martini Can 125ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16823, name:"Jubel Jubel Beer cut with Mango 4X330ML 4X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16823, name:"Jubel Beer Cut with Mango 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.00 until 05/01/27
   {id:16824, name:"Ciroc Passion & Lemon Can 250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16825, name:"Kinder Bueno Hazelnut Mini Eggs Xmas 80G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.63 until 01/12/26
+  {id:16825, name:"Kinder Bueno Eggs 80g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.63 until 29/12/26
   {id:16826, name:"Ciroc Red Berry & Lemonade Can 250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16827, name:"Tidal Rum 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16828, name:"Blossom Hill Crisp & Fruity White Wine 187ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]},
   {id:16829, name:"Blossom Hill Pinot Grigio 187ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16830, name:"Blossom Hill White Zinfandel 187ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16831, name:"Blossom Hill Pinot Grigio 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16832, name:"Burtons Paterson Shortbread Fingers 300G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.31 until 29/12/26
+  {id:16832, name:"Paterson's Classic Shortbread Fingers 300g (2 x 150g)", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.31 until 29/12/26
   {id:16833, name:"Angostaura Bitters 200ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16834, name:"Jam Shed Rosé 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16835, name:"Jacob's Creek White 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17502,7 +17502,7 @@ const BASE_PRODUCTS = [
   {id:16840, name:"Olmeca Altos 100% Agave Plata Tequila 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:34,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £26.00 until 05/01/27
   {id:16841, name:"Only With Love Easy AF IPA 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16842, name:"Holsten Pils 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16843, name:"Sierra Nevada Pale Ale 473ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16843, name:"Sierra Nevada Pale Ale Draught-Style 473ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16844, name:"Fiari Ribolla Gialla 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16845, name:"Blue Bottle Gin 47% 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16846, name:"Wychwood Hobgoblin IPA Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -17513,7 +17513,7 @@ const BASE_PRODUCTS = [
   {id:16851, name:"Evan Evans CWRW Real Ale Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:16852, name:"WHYTE & MACKAY Blended Scotch Whisky 1L", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:30,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16853, name:"Brewgooder Mixed Pack 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.00 until 05/01/27
-  {id:16854, name:"Northern Monk Heathen Hazy IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16854, name:"Northern Monk Heathen Extra Hazy IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16855, name:"Whyte & Mackay Blended Scotch Whisky 35cl 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16856, name:"Tosti Asti Dolce 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £6.00 until 05/01/27
   {id:16857, name:"Chambord Black Raspberry Liqueur 20 cL 20cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // Co-op Millennium Park (receipt 13 Dec 09:34): Chambord 9.00
@@ -17521,25 +17521,25 @@ const BASE_PRODUCTS = [
   {id:16859, name:"Villa Boscorotondo Chianti Classico Riserva Bottle 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16860, name:"Tommasi Bardolino Rose 'Chiaretto' 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.00 until 05/01/27
   {id:16861, name:"Tommasi Pinot Grigio 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £8.00 until 05/01/27
-  {id:16862, name:"Kraken Black Cherry and Madagascan 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:46,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16862, name:"The Kraken Black Spiced Rum Black Cherry & Madagascan Vanilla 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:46,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £29.00 until 05/01/27
   {id:16863, name:"Marchesini Piemonte Rosso 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16864, name:"Casa Sant'Orsola Appassimento Althaia 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16865, name:"Pallini Limoncello Liqueur 50cl 50cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:18,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £13.50 until 05/01/27
-  {id:16866, name:"Buzzballz Strawberry 'Rita Biggie 1.75LTR", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16866, name:"Buzzballz Margarita Cocktail Strawberry 'Rita 175cl (13.5% ABV) 1.75ltr", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16867, name:"Polly's Brew Co. 5.6% Can 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16868, name:"Brewgooder Mixed Craft 8X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16869, name:"Brewgooder Peach Fruit Beer 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.25 until 05/01/27
-  {id:16870, name:"Brewgooder Goood Beer Can 4X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16870, name:"Brewgooder Goood Beer Pale 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.50 until 05/01/27
   {id:16871, name:"Brewgooder x Collab Can 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16872, name:"Krafty JS Loco Juice IPA 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16873, name:"Northern Monk Far Out Hazy Session Pale Cans 4X330", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16873, name:"Northern Monk Far Out Cosmic Hazy Pale 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16874, name:"Northern Monk Drew Millward Faith in Futures 6.2% 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16875, name:"Fris Vodka Crisp Smooth 70cl (37.5% ABV) 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:24,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16876, name:"Bardinet VSOP Finest Brandy 35cl 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.66 until 05/01/27
   {id:16877, name:"Taittinger Brut Réserve Champagne 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £32.00 until 05/01/27
   {id:16878, name:"Epicure Manzanilla Olives Stuffed with Pimiento 235g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16879, name:"Epicure Manzanilla Olives Stoneless Green Olives 235g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16880, name:"Epicure Spiced Stoneless Greek 310g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16880, name:"Epicure Spiced Stoneless Greek Olives with Orange, Cinnamon & Cumin 310g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16881, name:"Epicure Queen Olives Stuffed with Garlic 235g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16882, name:"Cestino Pecorino 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.75 until 05/01/27
   {id:16883, name:"Champagne Lanson Le Black - Création 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:43,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £28.00 until 05/01/27
@@ -17550,15 +17550,15 @@ const BASE_PRODUCTS = [
   {id:16888, name:"El Gran Jefe Rioja Blanco 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16889, name:"Courvoisier VSOP Cognac 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:54,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16890, name:"DFFRNT Tangle Shrub (750ml - B", cat:"🥤 Drinks", icon:"🥤", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16891, name:"-196 Shochu Vodka & Soda Lemon Can 330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16891, name:"Suntory -196 Lemon Shochu, Vodka & Soda 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16892, name:"-196 Grapefruit Can 330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16893, name:"-196 Shochu Vodka & Soda Peach Can 330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16893, name:"-196 Peach Vodka, Soda & Shochu Pre- Mixed Ready To Drink Can 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16894, name:"Champagne Charles Benoit Fils Brut 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £19.00 until 05/01/27
   {id:16895, name:"Maison Fortant Réserve Des Grands Monts 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16896, name:"Haribo Merry Mix 160G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 01/12/26
   {id:16897, name:"Haribo Elf Surprises 160G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 01/12/26
   {id:16898, name:"Jack Daniel's Tennessee Blackberry 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:34,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £23.00 until 05/01/27
-  {id:16899, name:"Knights Vintage Cider Bottle 8.4% 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16899, name:"Knights Vintage Herefordshire Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16900, name:"Saumur Cabernet Franc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16901, name:"Jack Daniels Gentleman Jack 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16902, name:"Jack Daniel's Tennessee Whiskey 1L", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:43,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17568,49 +17568,49 @@ const BASE_PRODUCTS = [
   {id:16906, name:"COTES DE GASCOGNE GROS MANSENG 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16907, name:"CHARLES VINCENT CHAMPAGNE BRUT 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16908, name:"Brewdog Mixed Cans 8X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £8.00 until 01/12/26
-  {id:16909, name:"BrewDog Double Hazy Can 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16909, name:"BrewDog Double Hazy New England IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16910, name:"BrewDog Hazy Jane New England IPA 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.75 until 05/01/27
-  {id:16911, name:"BrewDog Punk IPA Cans 8X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16912, name:"BrewDog Lost Lager Cans 10X440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16911, name:"BrewDog Punk IPA 8 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £9.50 until 29/12/26
+  {id:16912, name:"BrewDog Lost Lager 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16913, name:"BrewDog Hazy Jane New England IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16914, name:"BrewDog Elvis Juice Grapefruit Infused IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16915, name:"BrewDog Wingman Session IPA 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:8.15,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland"]}, // special offer £4.25 until 05/01/27
-  {id:16916, name:"PERONI NASTRO AZZURRO Cans 10X440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:18,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £15.00 until 01/12/26
+  {id:16916, name:"Peroni Nastro Azzurro 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:18,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16917, name:"BrewDog Cold Beer Lager 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16918, name:"Augustin Florent Montagne Sain 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16919, name:"Baxters Alberts Victorian Chutney 270G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.79,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16920, name:"BrewDog Cold Beer Cans 4X568ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16921, name:"Cave Florent Coteaux D Aix Pro 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16922, name:"BrewDog Lost Lager Cans 4X568ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16922, name:"BrewDog Lost Lager 4 x 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16923, name:"Augustin Florent Bordeaux Rose 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16924, name:"BrewDog Co-op Exclusive Cans 4X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £5.75 until 24/11/26
-  {id:16925, name:"White Claw Green Apple Can 330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16925, name:"White Claw Hard Seltzer Green Apple 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16926, name:"Augustin Florent Rose de Loire 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16927, name:"White Claw Variety Pack can 8X330ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16927, name:"White Claw Hard Seltzer Variety Pack 8 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £13.50 until 05/01/27
   {id:16928, name:"BORDEAUX WHITE WINE DRY 2020 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16929, name:"White Claw Tequila Smash Strawberry & Lime Can 250 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16929, name:"White Claw Strawberry Lime Tequila Smash 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16930, name:"Augustin Floren Muscadet Sevre 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16931, name:"White Claw Tequila Smash Mang&Passi 250ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16931, name:"White Claw Mango Passion Fruit Tequila Smash 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16932, name:"AUGUSTIN FLORENT CAHORS RED 20 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16933, name:"Augustin Florent Bordeaux Agir 37.5cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16934, name:"AUGUSTIN FLORENT COTE RHONE 20 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16935, name:"Cave Augustin Florent Entre De 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16936, name:"Pol Rémy Brut 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16937, name:"Hennessy V.S Cognac 70cl 70CL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:47,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16937, name:"Hennessy Very Special Cognac 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:47,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16938, name:"La Mia Strada I.G.P Falanghina 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16939, name:"Baxters Mint Jelly 210G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16940, name:"Villa Annaberta Valpolicella 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16941, name:"Heidsieck & Co Monopole Blue Top Champagne 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:28,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £27.30 until 05/01/27
   {id:16942, name:"Laurette Picpoul De Pinet 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16943, name:"Miluna Vermentino Salento IGP 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:16944, name:"Cranberry Jelly 210g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16944, name:"Baxters Cranberry Jelly 210g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:16945, name:"Engine Organic Gin 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:31,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £25.00 until 05/01/27
   {id:16946, name:"Les Audrelles Touraine Sauvignon 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16947, name:"Baxters Silver Skin Onions Crunchy Sweet 440G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16948, name:"CHARLES COURANCE BRUT CHAMPAGN 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16949, name:"Tio Pepe Fino Sherry 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16950, name:"Smirnoff Crush Lemon & Lime 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:16951, name:"Whitstable Bay Pale Ale Bottle 500ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16949, name:"Gonzalez Byass Tio Pepe Fino Sherry 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.00 until 05/01/27
+  {id:16950, name:"Smirnoff Crush Lemon And Lime Vodka Mixed Drink 6% vol 440ml Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:16951, name:"Faversham Steam Brewery Whitstable Bay Pale Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16952, name:"Smirnoff Raspberry Crush Flavoured Spirit Drink 35% vol 35cl 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16953, name:"Galaxy Mixed Pouch 260G", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:16954, name:"André Montessuy Saint-Véran 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:19,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17632,7 +17632,7 @@ const BASE_PRODUCTS = [
   {id:16970, name:"Héritages Côtes De Provence Sainte Victoire 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16971, name:"Domaine Petit Chateau Chardonn 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16972, name:"Domaine Petit Chateau Sauvigno 75cl", cat:"🍝 Pantry", icon:"🥫", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:16973, name:"Estrella Damm Lager Cans 10X440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:16973, name:"Estrella Damm Barcelona 10 x 44cl 10x440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16974, name:"Estrella Damm Barcelona Alcohol Free Beer 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16975, name:"Double Chocolate Thins 75g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:16976, name:"Al Fresco Red 75CL 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -17673,19 +17673,19 @@ const BASE_PRODUCTS = [
   {id:17011, name:"Co-op Beef in Black Bean Sauce 350g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:4.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:17012, name:"Maltesers Reindeer Chocolate Christmas Treat 29g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0.9,alliance:0.9}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:17013, name:"Co-op Soya Unsweetened Long Life 1LTR", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:17014, name:"Cottage Delight - Red Pepper & ea", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:17014, name:"Cottage Delight Red Pepper & Roast Garlic Salsa 275g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:17015, name:"Cottage Delight - Bloody Mary ea", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:17016, name:"Cottage Delight - All Butter C 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:17017, name:"Cottage Delight - Gouda Cheese 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:17018, name:"Cottage Delight - Traditional 175g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:17016, name:"Cottage Delight All Butter Christmas Trees 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:17017, name:"Cottage Delight Gouda Cheese Stars 150g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
+  {id:17018, name:"Cottage Delight Traditional Cinnamon Straws 175g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:17019, name:"Elf Christmas Cookies 530g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:17020, name:"Gingerbread and Fudge Cookies 530g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:17021, name:"Glorious Mess Sparkle Pavlova each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:17021, name:"The Glorious Mess Limited Edition Vanilla Gold Sparkle Pavlova each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:17022, name:"Glorious Mess Vanilla Meringue each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:17023, name:"Cocaba Gruffalo chocolate Stir each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:17024, name:"Tregroes Waffles Milk Chocolat 6's", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:17025, name:"Tregoes Waffles Dark Chocolate 6's", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:17026, name:"Tregroes Waffles Original Toff 8's", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
+  {id:17026, name:"Tregroes Original Waffle 260g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.00 until 29/12/26
   {id:17027, name:"CK Honey Roast Ham (15 slices) 1800g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:39.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:17028, name:"Co-op Irresistible 6 Hog Roast Sausage Rolls 210g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:10.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:17029, name:"Co-op 4 Mini Cranberry Pork Pies 200G", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -18298,7 +18298,7 @@ const BASE_PRODUCTS = [
   {id:17646, name:"Maltesers Milk Chocolate Box 185g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.95,alliance:0}, upd:"11 Nov"},
   {id:17647, name:"Dairy Box The Classic Collection 160g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}}, // special offer £3.10 until 29/12/26
   {id:17648, name:"CADBURY DAIRY MILK CHUNK POUCH PS", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.5,alliance:4.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:17649, name:"MALTESERS WHITE 88G BOX", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:3.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.40 seen 22 Dec, normal price 3.15 | iceland offer £2.30 seen 22 Dec, normal price 3.15
+  {id:17649, name:"MALTESERS WHITE 88G BOX", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.84,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:3.15}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.40 seen 22 Dec, normal price 3.15 | iceland offer £2.30 seen 22 Dec, normal price 3.15
   {id:17650, name:"Maltesers & Friends Large Selection Box 196g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.2,alliance:0}, upd:"11 Nov"},
   {id:17651, name:"Galaxy Smooth Milk Chocolate Christmas Advent Calendar 110g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}},
   {id:17652, name:"Maltesers Reindeer Advent Calendar 108g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:0}, upd:"11 Nov"},
@@ -18310,7 +18310,7 @@ const BASE_PRODUCTS = [
   {id:17658, name:"Black Magic 174g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.95,alliance:0}, upd:"11 Nov"},
   {id:17659, name:"Cadbury Caramel 3 x 40g (120g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17660, name:"Just Brazils Milk Chocolate Brazils 150g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.95,alliance:0}, upd:"11 Nov", oos:["iceland"]},
-  {id:17661, name:"Quality Street Coffee Creme 281G", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.9,alliance:0}, upd:"11 Nov", oos:["iceland"]},
+  {id:17661, name:"Quality Street Coffee Creme 281G", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:4.9,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["iceland","coop"]}, // special offer £3.15 until 29/12/26
   {id:17662, name:"Nomo Bluey Advent Calendar 70g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.5,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17663, name:"Baileys Eclairs 210g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17664, name:"Guylian Faitrade Seahorses The Original 16 Chocolates with Hazelnut Praliné Filling 168g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5,alliance:0}, upd:"11 Nov", oos:["iceland"]},
@@ -18340,7 +18340,7 @@ const BASE_PRODUCTS = [
   {id:17688, name:"Haribo Starmix Tube 120g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.25,alliance:0}, upd:"11 Nov"},
   {id:17689, name:"Ginny's Orange and Lemon Fruit Flavour Slices 120g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.3,alliance:0}, upd:"11 Nov"},
   {id:17690, name:"Rowntree's Jelly Tots 115g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.85,alliance:0}, upd:"11 Nov"},
-  {id:17691, name:"Rowntree's Fruit Pastilles Tube 115g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.85,alliance:0}, upd:"11 Nov"},
+  {id:17691, name:"Rowntree's Fruit Pastilles Tube 115g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:1.85,alliance:0}, upd:"22 Dec", upds:{coop:"22 Dec",iceland:"11 Nov"}, oos:["coop"]}, // special offer £1.47 until 29/12/26
   {id:17692, name:"Rownfree's Fruit Pastilles 320g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:0}, upd:"11 Nov"},
   {id:17693, name:"Rowntree's Randoms 320g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:0}, upd:"11 Nov"},
   {id:17694, name:"Candy Canes 144g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.2,alliance:0}, upd:"11 Nov"},
@@ -18799,46 +18799,31 @@ const BASE_PRODUCTS = [
   {id:19087, name:"Co-op Irresistible Limited Edition Ultimate Roast Potato Crinkle Cut Crisps 150g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.37 until 29/12/26
   {id:19088, name:"Epicure Stoneless Kalamata Olives with Vinegar 295g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19089, name:"Co-op Grown in Britain Carrots 1kg", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:0.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £0.68 until 29/12/26
-  {id:19090, name:"Andrex Complete Clean 16 Rolls 3040shts", cat:"🧹 Household", icon:"🧹", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.35 until 29/12/26
   {id:19091, name:"Pedigree Dentastix Daily Dental Chews Large Dog Treats 4 Sticks 154g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19092, name:"Quaker Oat So Simple Apple & Blueberry Porridge Pot 57g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19093, name:"Cafédirect 5 Familia Espresso Coffee Beans 200g", cat:"🥤 Drinks", icon:"☕", prices:{coop:7.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19094, name:"Crosta Mollica 4 Durum Wheat Piadina Flatbreads 300g", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19095, name:"Scottish Shortbread Assorted 200g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.50 until 29/12/26
   {id:19096, name:"Seasonal Cabbage Savoy or Janu each", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19097, name:"Warburtons Mega Thick Toastie 800g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.50 until 29/12/26
   {id:19098, name:"New York Bakery The Original Sliced 5s", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19099, name:"New York Bakery The Sesame Sliced 5s", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19100, name:"Andrex Ultimate Quilts Toilet Tissue Standard Rolls, 16 Rolls, 155 sheets 2480shts", cat:"🧹 Household", icon:"🧹", prices:{coop:11.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19101, name:"Müller Myprotein Salted Caramel Flavour Mousse 200g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19102, name:"Dean's Shortbread Assortment 360g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:8.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19103, name:"Epicure Surfine Capers in Salted Water 99g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19104, name:"Bisto Best Onion Gravy 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.15 until 29/12/26
   {id:19105, name:"Epicure Butter Beans in Salted Water 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19106, name:"Fanta Orange Zero Sugar Soft Drink 8 x 330ml Cans", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19107, name:"Ben's Original Microwave Rice Pouch Savoury Chicken Flavour 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19108, name:"Dolmio Bolognese Original Pasta Sauce 450g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
   {id:19109, name:"Jordans Country Crisp Chunky Nuts 450g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19110, name:"Co-op 4 Strong & Absorbent Kitchen Roll 400shts", cat:"🧹 Household", icon:"🧹", prices:{coop:5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19111, name:"Epicure Organic Black Beans in Water 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19112, name:"Antica Sambuca Classic 70cl (38% ABV) 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £19.00 until 05/01/27
   {id:19113, name:"Murroughs Welsh Brew Paned 80 Tea Bags 250g", cat:"🥤 Drinks", icon:"🍵", prices:{coop:2.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19114, name:"Epicure Cannellini Beans in Salted Water 540g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19115, name:"Co-op Garlic Bread Slices 220g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19116, name:"Hooch Cherry Alcoholic Cherryade with Vodka & Fruit Juice 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19117, name:"Bisto Best Chicken Gravy with a Rich Flavour 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.55 until 29/12/26
   {id:19118, name:"Diet Coke Cola 12 x 330ml Cans", cat:"🥤 Drinks", icon:"🥤", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £5.25 until 29/12/26
   {id:19119, name:"Lowicz Kefir 400G", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19120, name:"Co-op Beef Braising Steak 375g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:6.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19121, name:"Nesquik Cocoa Snack 4 x 26g (104g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19122, name:"Krave Chocolate Hazelnut Flavour Big Pack 750g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:5.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19123, name:"Kellogg's Krave Caramelised Biscuit & White Choc Flavour 375g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19124, name:"Sheba Fine Flakes Adult Wet Cat Food Poultry Selection in Jelly 40 x 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:18.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19125, name:"Bisto Best Beef Gravy 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.15 until 29/12/26
-  {id:19126, name:"Cooks & Co Pure Duck Fat 200g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19127, name:"Bisto Best Beef Gravy with a Rich Flavour 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.55 until 29/12/26
-  {id:19128, name:"Dolmio Bolognese Original Pasta Sauce 675g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.15 until 29/12/26
-  {id:19129, name:"Dolmio Bolognese Smooth Tomato Pasta Sauce 450g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
   {id:19130, name:"Epicure Chickpeas in Salted Water 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19131, name:"Ariel Professional Washing Liquid Laundry Detergent Original 111 washes, 4.995kg", cat:"🍝 Pantry", icon:"📦", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £20.00 until 29/12/26
   {id:19132, name:"Cocoba Gruffalo Chocolate Stirrer 1", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -18848,19 +18833,10 @@ const BASE_PRODUCTS = [
   {id:19136, name:"Hooch Alcoholic Lemonade with Vodka & Fruit Juice 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19137, name:"Quaker Oats Raspberries and Almonds Oat Cereal Bar Multipack 4x40g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19138, name:"Quaker Oats Chocolate Hazelnut Oat Cereal Bar Multipack 4x40g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19139, name:"NIVEA Rich Nourishing Body Lotion 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19140, name:"Cow & Gate Banana Porridge Baby Cereal, 6+ Months, 125 g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19141, name:"Łowicz Half Fat Curd Cheese 250g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19142, name:"Dolmio Lasagne Creamy White Pasta Sauce 655g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.15 until 29/12/26
-  {id:19143, name:"Little Freddie Organic Strawberry Coconut Yoghurt Stage 1 +6m Smooth 90g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19144, name:"Dolmio Classics Rigatoni Bolognese Microwave Instant Pasta Meal 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19145, name:"Mlekovita Gouda Cheese Slices 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19146, name:"Cottage Delight Gouda Cheese Stars 150g", cat:"🧹 Household", icon:"🎄", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19147, name:"Dolmio Lasagne Red Tomato Pasta Sauce 450g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
-  {id:19148, name:"Peroni Nastro Azzurro 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:18,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19149, name:"Pedigree Rodeo Chicken Dog Treats 7 Sticks 123g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19150, name:"Heinz Light Mayonnaise 570g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19151, name:"Co-op British Mashed Potato 400g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.40 until 29/12/26
   {id:19152, name:"Flash Professional All Purpose Cleaner For Professional Use , 5L, Ocean", cat:"🍝 Pantry", icon:"📦", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £11.50 until 29/12/26
   {id:19153, name:"Domestos Bleach 5ltr", cat:"🍝 Pantry", icon:"📦", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.00 until 29/12/26
   {id:19154, name:"All Things Natural Cottage Cheese 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -18868,60 +18844,37 @@ const BASE_PRODUCTS = [
   {id:19156, name:"Old Jamaica Regular Ginger Beer 2L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19157, name:"Broccoli Tenderstem and Fine B each", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19158, name:"Baileys Squirty Cream 250g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19159, name:"Stone's Original Ginger Wine 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £6.00 until 05/01/27
-  {id:19160, name:"Heinz Beanz Barbeque 390g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19161, name:"Cow & Gate Creamy Porridge Baby Cereal From, 6+ Months, 125 g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19162, name:"Cadbury Christmas Mini Snowballs Clipstrip Bag 74 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.42 until 29/12/26
   {id:19163, name:"Mlekovita Mazdamer Cheese Slices 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19164, name:"Dolmio Bolognese Onion and Garlic Pasta Sauce 675g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.15 until 29/12/26
-  {id:19165, name:"Cottage Delight All Butter Christmas Trees 150g", cat:"🧹 Household", icon:"🎄", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19166, name:"Dolmio Bolognese Onion and Garlic Pasta Sauce 450g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
-  {id:19167, name:"Co-op 24 Super Soft White Bathroom Tissue 4800shts", cat:"🧹 Household", icon:"🧹", prices:{coop:10.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19168, name:"Tom Cake Blueberry Swiss Roll 300g", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19169, name:"Tom Cake Tiger Swiss Roll 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19170, name:"Baileys Pouring Cream 250ml", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19171, name:"Fundador Fine Brandy Sherry Cask 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:24,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £19.00 until 05/01/27
   {id:19172, name:"Co-op Irresistible Braised Red Cabbage with Apple & Ruby Port 300g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.15 until 29/12/26
-  {id:19173, name:"Campo Viejo Rioja Tempranillo 187ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19174, name:"Co-op Irresistible Belgian Milk Chocolate Cookies each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.85 until 29/12/26
   {id:19175, name:"Piccolo Parsnips - 300g", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:2.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19176, name:"Co-op Cheeseboard Selection 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19177, name:"Co-op Honest Value Wrapping Foil 15M each", cat:"🧹 Household", icon:"🧹", prices:{coop:1.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19178, name:"Brussel Sprouts Stalks ea", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19179, name:"Epicure Ruby Roots Sliced Beetroot 670g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19180, name:"19 Crimes Red Wine 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19181, name:"Co-op Irresistible Belgian Chocolate Shortbread 4pk", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.85 until 29/12/26
-  {id:19182, name:"Hardys Voyaging Range Chardonnay 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £5.50 until 05/01/27
-  {id:19183, name:"Hardys Voyaging Range Shiraz 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £5.50 until 05/01/27
   {id:19184, name:"Billy Bear 6 Slices 90g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19185, name:"Frank's RedHot Original Cayenne Pepper Sauce 354ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19186, name:"Pringles Limited Edition Santa's Secret Flavour 165g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.60 until 29/12/26
-  {id:19187, name:"Estrella Damm Barcelona 10 x 44cl 10x440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19188, name:"Smirnoff Crush Mango And Peach Vodka Mixed Drink 6% vol 440ml Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19189, name:"Lotus Biscoff Cream 154g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19190, name:"Co-op South Africa Fairtrade Sauvignon Blanc 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £6.83 until 05/01/27
   {id:19191, name:"Co-op Irresistible Wagyu Beef Roast Potatoes 400g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.15 until 03/01/27
   {id:19192, name:"Club Lemon Can 6 x 330ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19193, name:"Mlekovita Unsalted Butter 200G", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19194, name:"Epicure Giant Butter Beans in Salted Water 540g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19195, name:"Tom Cake Choc Swiss Roll 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19196, name:"The Ned Marlborough Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £6.50 until 05/01/27
   {id:19197, name:"Clearblue Pregnancy Test With Weeks Indicator, 1 Digital hCG Test each", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:10.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19198, name:"Co-op Home Baking Crumble Mix 227g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:0.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19199, name:"Maggi Juicy BBQ Chicken Mix Recipe 41g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19200, name:"Clearblue Pregnancy Test, Rapid Detection, Result As Fast As 1 Minute, 1 hCG Test each", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:7.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19201, name:"Co-op Biltong 30G", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19202, name:"Epicure Organic Chickpeas in Wate 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19203, name:"Original Source Tingly Mint & Tea Tree Shower 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19204, name:"Maggi Air Fryer Fajita Mix Recipe 27g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19205, name:"Young's Chip Shop 4 Cod 100% Fillets 400g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19206, name:"Bucks Fizz 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.75 until 29/12/26
   {id:19207, name:"Club Orange Can 6 x 330ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19208, name:"Jacob's Creek Juicy & Smooth Red 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19209, name:"Epicure Organic Cannellini Beans in Water 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19210, name:"BREEZER Watermelon, 27.5cl 275ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19211, name:"Quality Street 550g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19212, name:"Toblerone Milk Chocolate Treat Bar 100 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19213, name:"Quality Street 700g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19214, name:"Co-op Extra Thick Brandy Cream 250ml", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.50 until 03/01/27
   {id:19215, name:"Epicure Vietnamese Black Peppercorns 145g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -18929,14 +18882,8 @@ const BASE_PRODUCTS = [
   {id:19217, name:"G's Radish 150g", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:0.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19218, name:"Co-op Irresistible Honey & Thyme Roasting Parsnips 400g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19219, name:"Dorset Muesli Delicious Fruit & Nut 500g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19220, name:"Sheba Select Slices Adult Wet Cat Food with Chicken in Gravy 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19221, name:"Macromax Mop Cleaning Set each", cat:"🍝 Pantry", icon:"📦", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.00 until 29/12/26
-  {id:19222, name:"Cesar Age 8+ Wet Dog Food Tray Poultry, Lamb, Beef Chunks in Jelly 8 x 150g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:7.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19223, name:"Dreamies Adult & Kitten Creamy Chicken Lickable Cat Treats 4 x 10g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19224, name:"Co-op 4 Beef Sizzle Steaks 300g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £4.95 until 29/12/26
-  {id:19225, name:"Sheba Classics Adult Cat Food with Chicken in Terrine 85g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19226, name:"SHEBA Filets Adult Wet Cat Food With Chicken in gravy 60g Tray", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19227, name:"Sheba® Fresh & Fine Adult Wet Cat Food Chicken & Turkey Gravy 6 x 50g Pouches", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.05 until 29/12/26
   {id:19228, name:"Yamas! Authentic Halloumi 200g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19229, name:"Epicure Pickled Silverskin Onions in Malt Vinegar 690g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19230, name:"Epicure Organic Butter Beans in Water 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -18950,95 +18897,42 @@ const BASE_PRODUCTS = [
   {id:19238, name:"Epicure Organic Italian Chopped Tomatoes 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19239, name:"Epicure Chopped Garlic 180g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19240, name:"Fairy Professional Fabric Softener, Fairy Sensitive, 4L, 200 washes", cat:"🍝 Pantry", icon:"📦", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £13.00 until 29/12/26
-  {id:19241, name:"Dairylea Dunkers Jumbo Tubes Cheese Snacks 6 pack Multipack 246g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19242, name:"Epicure Four Bean Mix in Salted Water 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19243, name:"Epicure Cornichons 340g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19244, name:"Lenor Professional Fabric Softener, Summer Breeze, 4L, 200 washes", cat:"🍝 Pantry", icon:"📦", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £13.00 until 29/12/26
   {id:19245, name:"Epicure Black Beans in Salted Water 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19246, name:"Epicure Chickpeas in Salted Water 540g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19247, name:"Webbox Tasty Sticks with Chicken & Liver 30g (6 x 5g)", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.05 until 29/12/26
   {id:19248, name:"Co-op Irresistible West Country Cheddar Mash 400g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19249, name:"Cadbury Wispa Chocolate Bar 4 Pack Multipack 111.6g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
-  {id:19250, name:"Cadbury Dairy Milk Chocolate Puds 5 Pack Multipack 175 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.65 until 29/12/26
-  {id:19251, name:"Cadbury Dairy Milk Mini Snowballs Chocolate Bar 110 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.42 until 29/12/26
   {id:19252, name:"Co-op Irresistible Belgian Chocolate 6 Salted Caramel & Chocolate Profiteroles each", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19253, name:"Maggi AirFryer Crispy Southern Mix Recipe 70g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19254, name:"CK Ham Hock & Broccoli Frittata (8) 800g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:18.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19255, name:"Philadelphia Light Low Fat Soft Cream Cheese Tub 165G", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19256, name:"CK Butternut Squash & Ronion Galette (6) 915g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:21,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19257, name:"innocent Kids Smoothies Strawberries, Raspberries & Apples 10 x 150ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19258, name:"Tom Cake Strawberry Swiss Roll 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19259, name:"CK Chocolate Meringue Parfait (10) 1000g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:23.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19260, name:"Tregroes Original Waffle 260g", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.00 until 29/12/26
-  {id:19261, name:"Snickers Fruit & Nut bar 40g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19262, name:"Cadbury Starbar Chocolate Peanut Ba 4 Pack Multipack 148g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
-  {id:19263, name:"Cadbury Marvellous Creations Jelly Pop Candy Chocolate Bar 160g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19264, name:"Belvita Breakfast Milk & Cereal Biscuit Snack Bars 5 Pack Multipaack 125g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.58 until 29/12/26
-  {id:19265, name:"Belvita Honey & Nut with Chocolate Chips Cereal Snack Bars 5 Pack Multipack 225g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.58 until 29/12/26
-  {id:19266, name:"Trebor Extra Strong Peppermint Multipack 4 pack Multipack 145g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19267, name:"Cadbury Chocolate Christmas Selection Box 125g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19268, name:"Dairylea Dunkers Jumbo Tubes Cheese Snack 3 pack Multipack 123 g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19269, name:"Belvita Soft Bakes Chocolate Chip Cereal Snack 5 Bar Pack 250g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19270, name:"Cadbury Crunchie Chocolate Bar 7 Pack Multipack 182.7g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19271, name:"Cadbury Brunch Oats Raisin Chocolate Cereal Bars 4 Pack 112g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19272, name:"Cadbury Brunch Oats Chocolate Chip Cereal Bars 4 Pack 112g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19273, name:"Cadbury Oreo Bites Chocolate Bag 100G", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
-  {id:19274, name:"Cadbury Dairy Milk Freddo Chocolate Bar 4 Pack Multipack 72g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.31 until 29/12/26
   {id:19275, name:"Kenco Smooth 150g", cat:"🥤 Drinks", icon:"☕", prices:{coop:6.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19276, name:"Cadbury Dairy Milk Little Bar Chocolate 4 Pack Multipack 72g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19277, name:"Jason's Sourdough Grains & Seeds 580g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19278, name:"Jack Daniel's Tennessee Whiskey 70cL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £26.00 until 05/01/27
-  {id:19279, name:"Jason's No1 The Great White Sourdough 450g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19280, name:"Dairylea Cheese Slices 8 Slices Multipack 150 g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19281, name:"Kenco Millicano Americano Barista Style Instant Coffee with Arabica Beans 140g", cat:"🥤 Drinks", icon:"☕", prices:{coop:13.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £6.04 until 29/12/26
-  {id:19282, name:"Toblerone Milk Chocolate Gift Bar 340 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19283, name:"Black Sheep The Original Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19284, name:"Kenco Millicano Americano Barista Style Instant Coffee with Arabica Beans 90g", cat:"🥤 Drinks", icon:"☕", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.94 until 29/12/26
-  {id:19285, name:"LU Le Petit Chocolat Milk Chocolate Chocolate Biscuits 100 g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19286, name:"Young's Chip Shop 4 Omega 3 Fish 100% Fillets 400g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:6.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19287, name:"Co-op Irresistible Belgian Chocolate Dipped Shortcakes 150g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19288, name:"The Jolly Hog Outdoor Bred Dry Cure Ham British Oven Roasted Ham 100g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:3.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19289, name:"Menabrea Birra Bionda Premium Lager 660ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19290, name:"Nutella Ferrero 350g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19291, name:"Ben & Jerry's Cookie Dough Ice Cream Sandwich 4x 68ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:5.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19292, name:"Co-op Tropical Crush Zero 6 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19293, name:"Kenco Millicano Intense Barista Style Instant Coffee with Arabica Beans 90g", cat:"🥤 Drinks", icon:"☕", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.94 until 29/12/26
-  {id:19294, name:"Cadbury Heroes Chocolate Assortment Tub 475 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.35 until 29/12/26
   {id:19295, name:"Cathedral City Our Extra Mature Cheddar 550g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:6.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £4.99 until 03/01/27
   {id:19296, name:"PG Tips 160 Original Tea Bags 500g", cat:"🥤 Drinks", icon:"🍵", prices:{coop:6.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19297, name:"Sour Patch Kids Peach Candy 120g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
-  {id:19298, name:"Co-op Irresistible Black Treacle Smoked Back Bacon 230g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:4.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19299, name:"PG Tips Original 80 Tea Bags 250g", cat:"🥤 Drinks", icon:"🍵", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £2.63 until 29/12/26
   {id:19300, name:"Co-op From Our Bakery 4 Jam Filled Doughnuts 4pack", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19301, name:"Cadbury Dairy Milk Chocolate Chunks Tin 600 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19302, name:"J2O Fruit Blend Glitter Berry 4 x 275ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £3.15 until 29/12/26
-  {id:19303, name:"Cadbury Roses Chocolate Assortment Tub 475 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.35 until 29/12/26
-  {id:19304, name:"Co-op From Our Bakery 4 Custard Doughnuts 4pack", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:1.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19305, name:"Cadbury Heroes Chocolate Assortment Tin 600 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:15.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £12.60 until 29/12/26
-  {id:19306, name:"Dolmio Intensify Pasta Sauce Mild Creamy Garlic & Black Pepper 390g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19307, name:"Sour Patch Kids Original Candy Bag 120G", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
-  {id:19308, name:"Dolmio Lasagne Red Tomato Pasta Sauce 675g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £2.15 until 29/12/26
   {id:19309, name:"Macarico Lupin Beans 900g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19310, name:"Massa de Alho Q.Avó 200Gr", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19311, name:"Dolmio Bolognese Meatball Tomato and Basil Pasta Sauce 450g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.84 until 29/12/26
-  {id:19312, name:"Dolmio Classics Meatballs Fusilli Microwave Instant Pasta Meal 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19313, name:"Quinta d'Avó Chicken Mild Marinade 200g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19314, name:"Tom Cake Dark Cocoa Swiss Roll 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19315, name:"Maynards Bassetts Fruit Flavoured Jelly Babies 130G", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19316, name:"innocent Kids Smoothies Oranges, Mangoes & Pineapples 10 x 150ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19317, name:"Maynards Bassetts Wine Gums Sweets Bag 130g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19318, name:"Sour Patch Kids Blue Raspberry Flavour Sweets 120G", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
-  {id:19319, name:"Cadbury Biscoff Filled Centres 3 Pack 100.5 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.10 until 29/12/26
-  {id:19320, name:"Old Speckled Hen Distinctive English Pale Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19321, name:"Old Crafty Hen Oak-Aged Strong Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19322, name:"Tempero P/Carne de Porco Q.Avó 200g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19323, name:"Tempero Vinha DAlhos Q.Avó 200 200g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19324, name:"Organix Raspberry & Apple Oaty Bars 3+ Years 138g (6 x 23g)", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19325, name:"Ella's Kitchen Bananas + Coconuts  6+ Months 120g", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19326, name:"Twinings 20 Pure Peppermint Tea Bags 40g", cat:"🥤 Drinks", icon:"🍵", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19327, name:"Co-op Irresistible Festive Spice Sweet Cured Gammon 1.3kg", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:14.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19328, name:"Heineken 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19329, name:"Hellmann's Chunky Burger Sauce Squeeze 250ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19330, name:"Gillette Simply Venus 4 Disposable Razors 4pk", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:1.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19331, name:"OREO White Chocolate Covered Sandwich Biscuits 246g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.10 until 29/12/26
   {id:19332, name:"Bio&Me Pecan & Almond Granola 360g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
@@ -19046,53 +18940,26 @@ const BASE_PRODUCTS = [
   {id:19334, name:"Verduijn's Fine Biscuits Tomato Wafers 75g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19335, name:"Lenor Professional Fabric Softener, Sea Breeze, 4L, 200 washes", cat:"🍝 Pantry", icon:"📦", prices:{coop:15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £13.00 until 29/12/26
   {id:19336, name:"Quinta's Piri-Piri Hot Sauce 155ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19337, name:"Co-op Home Baking Dumpling Mix 150g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19338, name:"Kleenex Easy Breathe with Menthol & Eucalyptus Brand Tissues 1pk", cat:"🧹 Household", icon:"🧹", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19339, name:"Andrex 4 Skin Protect Luxury Rolls 620shts", cat:"🧹 Household", icon:"🧹", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19340, name:"Wall's 4 Tasty Sausage Rolls 220g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19341, name:"Jordans Protein Granola Chocolate & Hazelnut 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19342, name:"CK Chicken Tikka & Pilau Rice 800g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:12.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19343, name:"Quitango ( Piripíri c/Limão) Q 155ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19344, name:"Piripíri c/Alho Q.Avó 155ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19345, name:"Ben's Original Wholegrain Microwave Rice 220g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.05 until 29/12/26
-  {id:19346, name:"Dolmio Stir In Bacon and Tomato Pasta Sauce 150g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19347, name:"Pure Via Sweet Granules with Stevia Leaf 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19348, name:"PIRI PIRI  Mexicano Q.Avó 155m 155ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19349, name:"Tilimuqui Sparkling Wine 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £7.00 until 05/01/27
-  {id:19350, name:"Oxo Nourishing Chicken Bone Broth 500ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19351, name:"Co-op Bio Tropical Flowers Laundry Capsules 355g (25 x 14.2g)", cat:"🧹 Household", icon:"🧹", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19352, name:"Co-op Non-Bio Laundry Capsules 355g (25 x 14.2g)", cat:"🧹 Household", icon:"🧹", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19353, name:"Co-op Ultra Soft Balm Tissues 72SHTS 3 Ply 1PK", cat:"🧹 Household", icon:"🧹", prices:{coop:1.29,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19354, name:"Co-op Super Soft Quilted Bathroom Tissue 960shts", cat:"🧹 Household", icon:"🧹", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19355, name:"Costa Coffee Americano Smooth Medium Roast 100g", cat:"🥤 Drinks", icon:"☕", prices:{coop:6.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19356, name:"Co-op Cosmetic Tissues Cube 56SHTS 3 Ply 1PK", cat:"🧹 Household", icon:"🧹", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19357, name:"Maltesers White Chocolate Gift Box 88g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.84,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19358, name:"Gillette Series 3x Action Sensitive Shave Foam 250ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:2.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19359, name:"Piri Piri Habanero Q.Avó 155ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19360, name:"African Peri Peri Q.Avó 155ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19361, name:"Pack 3x95ml Piri Piri Q.Avó (G", cat:"🍝 Pantry", icon:"🥫", prices:{coop:9.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19362, name:"Lupini Beans 800g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:5.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19363, name:"Fridge Raiders Southern Style Chicken Bites 70g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19364, name:"Daz Universal Whites & Colours Gel 875ml", cat:"🧹 Household", icon:"🧹", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19365, name:"Franky's Hot Dogs 10 x 35g (350g)", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:1.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19366, name:"Thyme - 50g", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:1.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19367, name:"Lindt Swiss Luxury Selection Chocolate Box 193g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:12.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £9.98 until 29/12/26
   {id:19368, name:"Coca-Cola Zero Sugar Vanilla 2L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19369, name:"Vita Coco Coconut Water 4 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19370, name:"Co-op Ultra Soft Tissues 72SHTS 3 Ply 1PK", cat:"🧹 Household", icon:"🧹", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19371, name:"Co-op Delightfully Dunkable Malted Milk 200g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19372, name:"Tom Cake Apricot Swiss Roll 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19373, name:"Tom Cake Raspberry Swiss Roll 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19374, name:"Hellmann's Chilli Charger Mayonnaise 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:3.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19375, name:"Cadbury Dairy Milk Winter Wonderland Chocolate Bar 100 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.42 until 29/12/26
-  {id:19376, name:"Cadbury Dairy Milk Chocolate Christmas Advent Calendar 90 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19377, name:"Lindt Christmas Chocolate Advent Calendar 160g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19378, name:"Cadbury Dairy Milk Chocolate Puds Single 35 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £0.79 until 29/12/26
-  {id:19379, name:"Toblerone Diamond Milk Chocolate Truffles Gift Box 180 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £5.25 until 29/12/26
   {id:19380, name:"Cadbury Chocolate Christmas Selection Pack 78g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.42 until 29/12/26
-  {id:19381, name:"Lindt Snowdrops Milk Chocolate 70g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £2.30 until 29/12/26
-  {id:19382, name:"Taylors Beef Wellington & Port Gravy Flavour Potato Crisps 150g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19383, name:"Baileys Original Chocolate Truffles 205g", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19384, name:"Samsung 55 4K Mini LED Smart T 1", cat:"🧹 Household", icon:"🏠", prices:{coop:549,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19385, name:"Co-op Cherry Tomatoes 300g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.15 until 29/12/26
   {id:19386, name:"Co-op 3 Mixed Peppers 3s", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £1.90 until 29/12/26
@@ -19110,145 +18977,61 @@ const BASE_PRODUCTS = [
   {id:19398, name:"Brompton House Christmas Brownies 6 x 20g (120g)", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19399, name:"Maruxa Mencía Valdeorras 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19400, name:"Quality Street 1.936kg", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:21,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19401, name:"Jack Daniel's & Coca-Cola 6 x 250ml Pre-Mixed Cans", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19402, name:"Jack Daniel's & Coca-Cola Cherry 330ml Pre-Mixed Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19403, name:"JP Azeitão Red 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19404, name:"Esporão Monte Velho Red 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19405, name:"Unknown Chenin Blanc 1.5 Litre", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19406, name:"Quality Street Matchmakers Zingy Orange 110g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.68 until 29/12/26
-  {id:19407, name:"Quality Street Favourites Coffee Creme 281g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £3.15 until 29/12/26
   {id:19408, name:"KitKat 230.5g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £3.10 until 29/12/26
-  {id:19409, name:"Kopparberg Sweet Vintage Strawberry & Lime Premium Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19410, name:"Kopparberg Premium Cider Variety Pack 10 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19411, name:"BREEZER Orange, 27.5cl 275ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19412, name:"Co-op Irresistible Belgian Chocolate White Forest Cherry Truffles 160g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19413, name:"Co-op Irresistible Marshmallow Swirl Hot Chocolate Fudge 150g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19414, name:"Co-op Irresistible 4 Cranberry & Orange Chocolate Tiffins each", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19415, name:"Co-op Irresistible 4 Amaretto & Frangipane Mince Pies each", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.63,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19416, name:"Co-op Irresistible 4 Chocolate & Orange Tarts 4pack", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.63,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19417, name:"Co-op Irresistible Blonde Chocolate Caramelised Pecans 100g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19418, name:"Co-op Irresistible Wagyu Beef & Caramelised Onion Flavour Crisps 150g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.37 until 29/12/26
   {id:19419, name:"Co-op Irresistible All Butter Ginger Sugar Knots 150g", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19420, name:"Co-op Iced Lebkuchen Cookies 200g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19421, name:"Co-op Toffee Popcorn Brains 170g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19422, name:"Co-op Irresistible Savoury Nibbles Selection 115g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19423, name:"Co-op Irresistible Belgian Chocolate Biscuit Selection 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19424, name:"Co-op Milk Chocolate Hot Chocolate Stirrer with Mini Marshmallows 40g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19425, name:"Maltesers & Friends Small Christmas Chocolate Selection Pack 73g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.58,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19426, name:"Maltesers Multipack Chocolate Reindeers 5 x 29g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19427, name:"Nemiroff De Luxe Premium Vodka 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £21.00 until 05/01/27
-  {id:19428, name:"McVitie's 5 Santa Snacks Chocolate Cake Bars 5pack", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19429, name:"McVitie's Victoria Our Classic Biscuit Selection 245g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.68 until 29/12/26
   {id:19430, name:"Cadbury 5 Caramel Cake Bars 5s", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19431, name:"Co Op Irresistible French Grain Vodka 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19432, name:"Merci Milk Selection Assorted Milk Chocolates 250g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:7.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19433, name:"Co-op Irresistible Limited Edition Golden Rum 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19434, name:"Co-op Irresistible 12 Month Matured Christmas Pudding 400g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:4.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19435, name:"Co-op Passion Fruit Martini 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19436, name:"Co-op South Africa Fairtrade Colombard 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19437, name:"Co Op Irresistible Single Malt Scotch Whisky Aged 12 Years 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19438, name:"Co-op Irresistible All Butter Panettone 500g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:4.73,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19439, name:"Co-op 30g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19440, name:"Co-op Fizzy Christmas Tree Sweets 130g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19441, name:"Co-op Irresistible Claret Bordeaux 75cl 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19442, name:"Mr Kipling 4 Chocolate & Gingerbread Tarts 4each", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19443, name:"Mr Kipling 4 White Chocolate & Hazelnut Flavour Tarts 4each", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19444, name:"Greenall's Wild Berry Gin 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £20.00 until 05/01/27
   {id:19445, name:"Tamnavulin Speyside Single Malt Scotch Whisky Double Cask 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:34,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £28.00 until 05/01/27
-  {id:19446, name:"Rowntree's Fruit Pastilles 115g", cat:"🧹 Household", icon:"🎄", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.47 until 29/12/26
-  {id:19447, name:"Shackleton Blended Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £26.00 until 05/01/27
-  {id:19448, name:"The Woodsman Blended Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £25.00 until 05/01/27
-  {id:19449, name:"Camden Hells Lager 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19450, name:"Jura Cask Editions Single Malt Scotch Whisky American Bourbon Cask 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:40,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19451, name:"Glenfiddich 12 Year Old Single Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19452, name:"Monkey Shoulder Blended Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:38,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19453, name:"Henry Westons Vintage Cider 4 x 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19454, name:"Westons Stowford Press Crisp Apple Cider 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19455, name:"Westons Cider Old Rosie The Original Cloudy Cider 2.25 Litre", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:12,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19456, name:"Henry Westons Medium Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19457, name:"Glamorgan Brewing Co. Welsh Pale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19458, name:"Glamorgan Brewing Co. Cwrw Gorslas 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19459, name:"San Miguel Especial Premium Lager 12 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19460, name:"Co-op Irresistible Limited Edition Hand Finished Red Velvet Cake each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.89 until 29/12/26
   {id:19461, name:"Miller's Toast Plum & Date 100g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.60 until 29/12/26
-  {id:19462, name:"Appleton Estate Signature Jamaica Rum 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:33,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £23.00 until 05/01/27
-  {id:19463, name:"Wrexham Lager Export 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19464, name:"Full Circle Brew Co. Lunar Lander Lemondrop Pale 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19465, name:"Gower Brewery Lighthouse Lager 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19466, name:"Cadbury Roses Chocolate Pouch 270 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.65 until 29/12/26
-  {id:19467, name:"Cadbury Dairy Milk Buttons Smash Bauble 90 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.10 until 29/12/26
-  {id:19468, name:"Epicure Madagascan Vanilla 5g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:9.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19469, name:"Swizzels An Assortment of Family Favourite Sweets 650g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19470, name:"Red Stripe Jamaican Lager Beer Bottle 660ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19471, name:"Cadbury Dairy Milk & Biscoff Chocolate Pouch 230 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.65 until 29/12/26
-  {id:19472, name:"Glen Moray Speyside Single Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:28,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £24.00 until 05/01/27
-  {id:19473, name:"Glenmorangie The Original Highland Single Malt Scotch Whiskey 35cl 35cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £20.00 until 05/01/27
-  {id:19474, name:"Matthew Walker Luxury Christmas Pudding 100g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19475, name:"Matthew Walker The Original Gluten Free Christmas Pudding 100g", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19476, name:"Beavertown Gamma Ray American Pale Ale 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19477, name:"Beavertown Neck Oil Session IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19478, name:"Cadbury Roses Chocolate Assortment Tin 600 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:15.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £12.60 until 29/12/26
-  {id:19479, name:"Beavertown Cosmic Drop Lager with Tropical Fruit 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19480, name:"Badger The Fursty Ferret Amber Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19481, name:"Duppy Share Duppy White Jamaican Rum & Sparkling Pink Grapefruit Ting 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19482, name:"Greene King IPA India Pale Ale 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19483, name:"Cadbury Dairy Milk Chocolate Chunk Pouch 244 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.65 until 29/12/26
   {id:19484, name:"Madrí Excepcional 12 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19485, name:"Cadbury Biscoff Filled Centres 33.5 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £0.79 until 29/12/26
-  {id:19486, name:"Coors 4 x 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19487, name:"Madrí Excepcional 4 x 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19488, name:"Ukiyo Japanese Yuzu Gin 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:42,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19489, name:"Vocation Brewery Life & Death Classic IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19490, name:"The Five Points Brewing Co Railway Porter 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19491, name:"Taylors Boxing Day Curry Flavour Potato Crisps 150g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19492, name:"Redwillow Feckless Best Bitter 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19493, name:"Jameson Ginger Ale & Lime Irish Whiskey 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19494, name:"Jameson Triple Triple Irish Whiskey 700ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
-  {id:19495, name:"Pressure 440ML", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19496, name:"Tullamore D.E.W. Irish Whiskey 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19497, name:"Northern Monk Eternal Session IPA 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.00 until 05/01/27
-  {id:19498, name:"Johnnie Walker Black Label Blended Scotch Whisky 40% vol 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19499, name:"Gordon's Premium Pink Gin & Tonic Ready To Drink 5% vol 6x250ml Cans", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19500, name:"Bloody Bloody Mary 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19501, name:"Beefeater London Pink Strawberry 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:26,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19502, name:"The Glenlivet Founder's Reserve Single Malt Scotch Whisky 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:44,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £34.00 until 05/01/27
   {id:19503, name:"Co-op Coronation Chicken 200g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19504, name:"Moth Passionfruit Martini Cocktail 125ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19505, name:"Jubel Beer Cut with Mango 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.00 until 05/01/27
   {id:19506, name:"Cîroc Tropical Passion 5% vol 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19507, name:"Kinder Bueno Eggs 80g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.63 until 29/12/26
   {id:19508, name:"Cîroc Red Berry Sparkling Vodka Drink 5% vol 250ml Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19509, name:"Paterson's Classic Shortbread Fingers 300g (2 x 150g)", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £1.31 until 29/12/26
   {id:19510, name:"Angostura Aromatic Bitters 200ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:14,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19511, name:"Buffalo Trace Whiskey Kentucky Straight Bourbon 70cl (40% ABV) 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:32,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £26.00 until 05/01/27
-  {id:19512, name:"Sierra Nevada Pale Ale Draught-Style 473ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19513, name:"Northern Monk Heathen Extra Hazy IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19514, name:"The Kraken Black Spiced Rum Black Cherry & Madagascan Vanilla 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:46,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £29.00 until 05/01/27
-  {id:19515, name:"Buzzballz Margarita Cocktail Strawberry 'Rita 175cl (13.5% ABV) 1.75ltr", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:27,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19516, name:"Brewgooder Mixed Pack 8 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19517, name:"Brewgooder Goood Beer Pale 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £5.50 until 05/01/27
   {id:19518, name:"Brewgooder Off-Line West Coast IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19519, name:"Northern Monk Far Out Cosmic Hazy Pale 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19520, name:"Northern Monk DDH Hazy IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19521, name:"Epicure Spiced Stoneless Greek Olives with Orange, Cinnamon & Cumin 310g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19522, name:"Suntory -196 Lemon Shochu, Vodka & Soda 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19523, name:"-196 Grapefruit Vodka, Soda & Shochu Pre- Mixed Ready To Drink Can 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19524, name:"-196 Peach Vodka, Soda & Shochu Pre- Mixed Ready To Drink Can 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19525, name:"Knights Vintage Herefordshire Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19526, name:"Jack Daniel's Gentleman Jack Tennessee Whiskey 70 cL 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:39,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £26.00 until 05/01/27
-  {id:19527, name:"BrewDog Double Hazy New England IPA 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19528, name:"BrewDog Punk IPA 8 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £9.50 until 29/12/26
   {id:19529, name:"BrewDog Day Cruizer Limited Edition American Wheat Beer 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19530, name:"White Claw Hard Seltzer Green Apple 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19531, name:"White Claw Hard Seltzer Variety Pack 8 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:17,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £13.50 until 05/01/27
-  {id:19532, name:"White Claw Strawberry Lime Tequila Smash 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19533, name:"White Claw Mango Passion Fruit Tequila Smash 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19534, name:"Hennessy Very Special Cognac 70cl 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:47,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19535, name:"Baxters Cranberry Jelly 210g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
   {id:19536, name:"Baxters Silverskin Onions 440g", cat:"🍝 Pantry", icon:"🛒", prices:{coop:3.59,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19537, name:"Gonzalez Byass Tio Pepe Fino Sherry 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £8.00 until 05/01/27
-  {id:19538, name:"Smirnoff Crush Lemon And Lime Vodka Mixed Drink 6% vol 440ml Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19539, name:"Faversham Steam Brewery Whitstable Bay Pale Ale 500ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19540, name:"Smirnoff Ice Original 4% vol Ready To Drink 4x250ml Can", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19541, name:"Vault City Orange Creamsicle Modern Sour Beer 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19542, name:"Verduijn's Fine Biscuits Rosemary Cracker 75g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]},
@@ -19256,14 +19039,10 @@ const BASE_PRODUCTS = [
   {id:19544, name:"Powerade Cherry Sports Drink 4 x 500ml Bottles", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec", oos:["coop"]}, // special offer £2.63 until 29/12/26
   {id:19545, name:"St Pierre 6 Chocolate & Hazelnut Filled Croissants 6case", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19546, name:"Powerade Zero Blackcurrant Sports Drink 4 x 500ml Bottles", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.63 until 29/12/26
-  {id:19547, name:"Cottage Delight Red Pepper & Roast Garlic Salsa 275g", cat:"🧹 Household", icon:"🎄", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19548, name:"Cottage Delight Bloody Mary Salsa 315g", cat:"🧹 Household", icon:"🎄", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19549, name:"Cottage Delight Traditional Cinnamon Straws 175g", cat:"🧹 Household", icon:"🎄", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19550, name:"The Glorious Mess Limited Edition Vanilla Gold Sparkle Pavlova each", cat:"🍝 Pantry", icon:"🛒", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19551, name:"The Glorious Mess Vanilla Meringue Christmas Trees each", cat:"🧹 Household", icon:"🎄", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19552, name:"Tregroes Dark Chocolate Waffles 270g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.35 until 29/12/26
   {id:19553, name:"Co-op Irresistible Pigs in Blankets 240g", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:3.93,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19554, name:"Andrex Fresh & Sensitive Hygiene Wipes Multipack (4 x 30 sheets) 120shts", cat:"🧹 Household", icon:"🧹", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19555, name:"Kenco Millicano Decaf Barista Style Instant Coffee 90g", cat:"🥤 Drinks", icon:"☕", prices:{coop:7.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £3.94 until 29/12/26
   {id:19556, name:"Co-op 8 Cheese & Bacon Loaded Skins 224g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19557, name:"Kleenex Ultra Soft Tissues - Beautifully Soft and Silky Tissues - Single Compact Box 1pk", cat:"🧹 Household", icon:"🧹", prices:{coop:2.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £2.10 until 29/12/26
@@ -19278,14 +19057,12 @@ const BASE_PRODUCTS = [
   {id:19566, name:"Co-op Smooth Brussels Pâté 175g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:1.35,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19567, name:"Co-op Supporting British Farms Wafer Thin Cooked Chicken 300g", cat:"🥗 Deli & Salads", icon:"🥗", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19568, name:"BrewDog Mix Pack 8 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £9.50 until 29/12/26
-  {id:19569, name:"BrewDog Lost Lager 10 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19570, name:"Weetabix 72 Biscuits 72s", cat:"🍝 Pantry", icon:"🥫", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19571, name:"Alpen Layers Dark Chocolate Flavour Oat & Fruit Bar 50g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19572, name:"Alpen Layers Yoghurt Oat & Fruit Bar 50g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19573, name:"Co-op Irresistible Maple & Orange Glazed Gammon Joint 1kg", cat:"🥩 Meat & Fish", icon:"🥩", prices:{coop:15.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // members £13.13 until 29/12/26
   {id:19574, name:"Warburtons 4 Greek Style Soft Flatbreads 4each", cat:"🍞 Bread & Bakery", icon:"🥐", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19575, name:"Warburtons Tiger Bloomer with Sourdough 600g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:19576, name:"BrewDog Lost Lager 4 x 568ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19577, name:"Epicure Chopped Red Chilli in White Wine Vinegar 180g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:19578, name:"Tadum Roasted Sea Salt Mais 140g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.00 until 29/12/26
   {id:19579, name:"Tadum Roasted Cheddar Mais 140g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £1.00 until 29/12/26
@@ -21999,7 +21776,7 @@ const MEALS_KEY = "jb_meals";
 const MEALS_MAX = 40;
 /* Duplicate product rows merged on 3 Dec 2026 (dup id -> kept id). Saved baskets, favourites and meals
    that still hold an old id are pointed at the kept row when they load, so nothing silently disappears. */
-const MERGED_IDS = {"1242":13472,"1614":13275,"1720":11156,"1721":11158,"1722":11391,"1723":11157,"1724":12230,"1738":12896,"1739":12897,"1741":4720,"1742":11161,"1743":12898,"1745":12232,"1746":4716,"1747":11160,"1748":4717,"1891":8529,"2038":11082,"2287":17364,"2407":10278,"2516":13196,"2525":13171,"2528":10687,"2529":10999,"2530":13175,"3354":1088,"3370":14431,"3371":14430,"3848":2154,"5069":2043,"5102":2064,"5105":2069,"5106":13284,"5110":2072,"5161":11124,"6157":10712,"6160":10714,"6958":1910,"7037":12492,"7674":4680,"7690":4631,"7931":11315,"8528":1888,"8540":1904,"8549":1879,"9278":13123,"9654":1094,"10463":3001,"10659":599,"10713":6158,"10985":3442,"11047":1657,"11206":1698,"11399":13120,"11660":8815,"11993":7755,"12129":604,"12561":1326,"12584":1374,"12931":1803,"12993":2110,"13017":4962,"13022":4118,"13051":3781,"13089":2328,"13126":9279,"13202":13552,"13286":5438,"13463":7144,"13482":7156,"13491":7967,"13523":7342,"13837":4697,"14019":4539,"14569":7601,"14570":7554,"14597":7526,"14599":9619,"14616":17980,"14701":4273,"15058":10339,"15840":1201,"16020":862,"16099":6190,"16108":2589,"16145":1684,"16146":5722,"16147":1671,"16148":1668,"16153":12838,"16155":1690,"16157":11273,"16161":12850,"16165":17168,"16174":8836,"16175":12668,"16176":12676,"16177":1683,"16183":5743,"16184":5740,"16213":12680,"16221":1667,"16224":1794,"16227":5688,"16239":5745,"16241":11419,"16266":1793,"16268":5669,"16274":5674,"16278":5710,"16279":12833,"16280":12841,"16282":12675,"16289":14291,"16294":10643,"16314":13236,"16316":15608,"16318":1577,"16329":10277,"16330":11759,"16331":11761,"16336":10300,"16340":5686,"16368":1676,"16380":9697,"16383":10585,"16389":5649,"16395":11504,"16427":12701,"16428":5613,"17047":2274,"17065":1310,"17084":1372,"17155":11925,"17156":10454,"17281":1916,"17344":8812,"17502":5259,"17518":9304,"17519":9305,"17727":15625,"17750":15574,"17752":15583,"17775":4739,"17776":7393,"17859":14220,"17860":14223,"17887":14214,"17889":14252,"17905":14367,"17923":13334,"17943":13425,"17951":3741,"17952":3738,"17953":7987,"17957":3710,"17958":3740,"17963":14558,"17964":14559,"17966":14563,"17967":14566,"17972":14564,"17975":14603,"17976":14604,"17977":14605,"17978":14631,"17979":14614,"17986":14639,"18025":14798,"18048":15082,"18049":15083,"18060":17606,"18077":10449,"18083":13686,"18087":13768,"18088":11923,"18096":15427,"18097":15435,"18098":15428,"18101":15443,"18104":15466,"18105":15482,"18120":15764,"18121":15765,"18123":15771,"18133":15809,"18134":15810,"18135":15817,"18136":15818,"18137":15820,"18138":15821,"18139":15822,"18140":15823,"18141":15824,"18142":15826,"18158":1526,"18159":6180,"18508":14568,"18638":9619,"18963":9621};
+const MERGED_IDS = {"1242":13472,"1614":13275,"1720":11156,"1721":11158,"1722":11391,"1723":11157,"1724":12230,"1738":12896,"1739":12897,"1741":4720,"1742":11161,"1743":12898,"1745":12232,"1746":4716,"1747":11160,"1748":4717,"1891":8529,"2038":11082,"2287":17364,"2407":10278,"2516":13196,"2525":13171,"2528":10687,"2529":10999,"2530":13175,"3354":1088,"3370":14431,"3371":14430,"3848":2154,"5069":2043,"5102":2064,"5105":2069,"5106":13284,"5110":2072,"5161":11124,"6157":10712,"6160":10714,"6958":1910,"7037":12492,"7674":4680,"7690":4631,"7931":11315,"8528":1888,"8540":1904,"8549":1879,"9278":13123,"9654":1094,"10463":3001,"10659":599,"10713":6158,"10985":3442,"11047":1657,"11206":1698,"11399":13120,"11660":8815,"11993":7755,"12129":604,"12561":1326,"12584":1374,"12931":1803,"12993":2110,"13017":4962,"13022":4118,"13051":3781,"13089":2328,"13126":9279,"13202":13552,"13286":5438,"13463":7144,"13482":7156,"13491":7967,"13523":7342,"13837":4697,"14019":4539,"14569":7601,"14570":7554,"14597":7526,"14599":9619,"14616":17980,"14701":4273,"15058":10339,"15840":1201,"16020":862,"16099":6190,"16108":2589,"16145":1684,"16146":5722,"16147":1671,"16148":1668,"16153":12838,"16155":1690,"16157":11273,"16161":12850,"16165":17168,"16174":8836,"16175":12668,"16176":12676,"16177":1683,"16183":5743,"16184":5740,"16213":12680,"16221":1667,"16224":1794,"16227":5688,"16239":5745,"16241":11419,"16266":1793,"16268":5669,"16274":5674,"16278":5710,"16279":12833,"16280":12841,"16282":12675,"16289":14291,"16294":10643,"16314":13236,"16316":15608,"16318":1577,"16329":10277,"16330":11759,"16331":11761,"16336":10300,"16340":5686,"16368":1676,"16380":9697,"16383":10585,"16389":5649,"16395":11504,"16427":12701,"16428":5613,"17047":2274,"17065":1310,"17084":1372,"17155":11925,"17156":10454,"17281":1916,"17344":8812,"17502":5259,"17518":9304,"17519":9305,"17727":15625,"17750":15574,"17752":15583,"17775":4739,"17776":7393,"17859":14220,"17860":14223,"17887":14214,"17889":14252,"17905":14367,"17923":13334,"17943":13425,"17951":3741,"17952":3738,"17953":7987,"17957":3710,"17958":3740,"17963":14558,"17964":14559,"17966":14563,"17967":14566,"17972":14564,"17975":14603,"17976":14604,"17977":14605,"17978":14631,"17979":14614,"17986":14639,"18025":14798,"18048":15082,"18049":15083,"18060":17606,"18077":10449,"18083":13686,"18087":13768,"18088":11923,"18096":15427,"18097":15435,"18098":15428,"18101":15443,"18104":15466,"18105":15482,"18120":15764,"18121":15765,"18123":15771,"18133":15809,"18134":15810,"18135":15817,"18136":15818,"18137":15820,"18138":15821,"18139":15822,"18140":15823,"18141":15824,"18142":15826,"18158":1526,"18159":6180,"18508":14568,"18638":9619,"18963":9621,"19090":10822,"19092":8777,"19097":3675,"19100":11400,"19101":3252,"19106":12838,"19107":10766,"19108":4963,"19112":6467,"19115":3538,"19120":11330,"19124":11396,"19126":4191,"19128":4906,"19129":4902,"19139":5974,"19140":12024,"19142":4905,"19143":11867,"19144":3978,"19146":17017,"19147":4915,"19148":16916,"19151":3174,"19159":6275,"19160":2014,"19161":5833,"19162":16744,"19164":4903,"19165":17016,"19166":4962,"19167":10845,"19173":1446,"19180":15697,"19182":1411,"19183":1467,"19187":16973,"19188":16243,"19190":6532,"19196":6524,"19198":4863,"19203":5897,"19204":8863,"19205":9023,"19210":16270,"19211":16563,"19212":4597,"19220":7033,"19222":11474,"19224":2989,"19225":7036,"19226":7047,"19227":7043,"19241":12515,"19247":14652,"19249":4447,"19250":16495,"19251":16496,"19254":11369,"19255":3059,"19256":11370,"19259":11372,"19260":17026,"19261":12279,"19262":12443,"19263":4556,"19264":4279,"19265":4280,"19266":4487,"19268":3006,"19269":4281,"19270":9357,"19271":4335,"19272":4334,"19273":4558,"19274":9455,"19276":9416,"19278":6442,"19279":7113,"19280":3015,"19282":16499,"19283":16732,"19285":11651,"19286":3791,"19289":6191,"19291":11119,"19294":16748,"19298":10672,"19303":16751,"19304":12132,"19305":16764,"19306":5028,"19307":4583,"19308":4904,"19311":4918,"19312":3979,"19315":4584,"19317":4585,"19318":12342,"19319":16774,"19320":6224,"19321":6227,"19324":5803,"19325":11784,"19326":5534,"19329":4219,"19337":4824,"19340":10378,"19341":4396,"19345":10767,"19346":5037,"19347":9928,"19349":10434,"19350":10316,"19351":11015,"19352":11016,"19353":5402,"19355":5599,"19356":11306,"19357":17649,"19364":11818,"19367":10332,"19369":5447,"19370":5393,"19371":4315,"19374":10651,"19375":16474,"19376":16482,"19377":16484,"19379":9498,"19381":16503,"19382":16508,"19383":16512,"19401":16560,"19402":16561,"19403":16572,"19404":16578,"19406":16583,"19407":17661,"19409":16592,"19410":16595,"19411":16601,"19413":16612,"19417":16616,"19418":16617,"19420":16619,"19422":16621,"19423":16622,"19425":16624,"19427":16628,"19428":16630,"19429":16633,"19431":16657,"19432":16659,"19436":16671,"19441":16686,"19446":17691,"19447":16702,"19448":16703,"19449":16704,"19451":16706,"19454":16712,"19455":16713,"19457":16720,"19458":16721,"19462":16730,"19463":16734,"19466":16743,"19467":16745,"19468":16747,"19470":16750,"19472":16753,"19473":16754,"19474":16756,"19475":16758,"19476":16759,"19477":16761,"19478":16762,"19479":16763,"19480":16766,"19481":16771,"19482":16772,"19486":16779,"19489":16784,"19490":16787,"19491":16793,"19492":16794,"19495":16799,"19496":16800,"19497":16801,"19498":16802,"19500":16807,"19501":16810,"19505":16823,"19507":16825,"19509":16832,"19512":16843,"19513":16854,"19514":16862,"19515":16866,"19517":16870,"19519":16873,"19521":16880,"19522":16891,"19524":16893,"19525":16899,"19527":16909,"19528":16911,"19530":16925,"19531":16927,"19532":16929,"19533":16931,"19534":16937,"19535":16944,"19537":16949,"19538":16950,"19539":16951,"19547":17014,"19549":17018,"19550":17021,"19554":11393,"19569":16912,"19576":16922};
 // 4 Dec 2026: generic rows emptied of guessed prices (now hidden); saved meals/baskets move to the real product the packs now use
 // 5 Dec 2026 (Section 5): rows with no confirmed price redirected to a real product, as agreed with Eamonn
 const RETIRED_IDS = {"1":"454-coop","2":"7531-waitrose","18":"8133-iceland","28":"11245-coop","32":"3650-coop","39":"5017-coop","41":"7185-waitrose","42":"1299-iceland","44":"7111-waitrose","45":"7125-waitrose","46":"7345-waitrose","47":"3682-coop","48":"663-coop","53":"52-coop","54":"389-alliance","58":"3442-coop","61":"428-iceland","65":"2968-coop","66":"2911-coop","67":"7563-waitrose","80":"601-coop","86":"7613-waitrose","89":"7614-waitrose","93":"7554-waitrose","94":"17970-alliance","99":"14587-alliance","102":"7538-waitrose","104":"3362-coop","117":"3139-coop","118":"7528-waitrose","121":"7641-waitrose","123":"7608-waitrose","124":"10871-coop","125":"14640-alliance","128":"3829-coop","134":"11061-coop","155":"5640-iceland","156":"1652-iceland","157":"5738-coop","158":"1685-iceland","159":"1031-iceland","179":"15859-waitrose","191":"9909-coop","199":"4434-coop","204":"4425-coop","205":"4833-coop","211":"8916-iceland","213":"5429-coop","214":"7848-waitrose","225":"3931-coop","226":"2096-iceland","227":"2083-coop","228":"11672-coop","231":"18040-alliance","233":"14913-waitrose","234":"4816-coop","235":"14894-alliance","236":"15841-ms","239":"12911-coop","246":"11880-coop","249":"7666-coop","250":"9376-iceland","251":"10429-coop","258":"12463-coop","259":"12460-coop","260":"12307-coop","261":"13798-alliance","264":"2467-iceland","265":"5307-coop","267":"9297-iceland","271":"5408-waitrose","272":"15442-alliance","273":"2475-iceland","279":"5237-coop","281":"2469-iceland","282":"15459-alliance","289":"566-coop","290":"9266-iceland","291":"566-coop","293":"15345-coop","295":"15330-alliance","297":"5981-coop","298":"5988-coop","299":"2414-iceland","304":"2326-iceland","305":"15318-alliance","309":"6050-coop","310":"6040-coop","311":"6027-iceland","316":"18471-waitrose","318":"5969-coop","319":"6008-coop","323":"5801-coop","333":"10479-alliance","335":"6974-coop","336":"1937-iceland","358":"2651-coop","374":"1103-iceland","376":"10863-coop","378":"1866-iceland","381":"7606-waitrose","387":"3630-coop","390":"9713-coop","392":"3307-coop","406":"11128-coop","408":"15328-alliance","409":"5898-coop","411":"15303-alliance","412":"5289-iceland","416":"2478-iceland","418":"5346-coop","419":"5801-coop","431":"16028-waitrose","433":"895-coop","441":"8250-iceland","445":"13678-alliance","447":"14026-alliance","448":"13839-alliance","458":"3315-coop","468":"13213-iceland","487":"3079-coop","492":"5830-alliance","497":"14731-alliance","505":"3999-coop","521":"1990-iceland","532":"18677-ms","533":"14706-alliance","539":"2652-coop","565":"11001-coop","568":"5876-coop","569":"919-coop","572":"3817-coop","576":"9808-coop","580":"8016-waitrose","593":"2725-coop","619":"3327-coop","626":"11723-coop","642":"8947-iceland","646":"3629-coop","647":"17974-alliance","650":"4126-coop","667":"4192-coop","672":"2753-coop","673":"3448-coop","678":"18782-morrisons","683":"3998-coop","687":"15919-morrisons","704":"8082-waitrose","705":"1771-coop","712":"8256-iceland","718":"14474-alliance","719":"15947-coop","734":"8434-iceland","737":"4892-coop","738":"13885-alliance","753":"2722-coop","755":"3717-coop","761":"13349-alliance","767":"18510-ms","769":"11851-coop","811":"7254-waitrose","822":"13435-alliance","823":"3100-coop","826":"7614-waitrose","834":"13866-iceland","846":"1676-coop","863":"18307-waitrose","892":"3816-coop","900":"2322-iceland","909":"2725-coop","936":"7074-coop","952":"10858-coop","956":"6550-coop","977":"3101-coop","979":"13367-alliance","980":"12546-iceland","981":"10487-coop","985":"2660-coop","989":"5188-coop","992":"5206-coop","996":"11234-coop","1011":"2400-iceland","1016":"2402-iceland","1019":"5950-coop","1021":"2421-iceland","1022":"5965-coop","1023":"5995-coop","1025":"18975-coop","1047":"2392-iceland","1067":"5197-coop","1069":"6005-coop","1072":"5969-coop","1092":"5221-coop","1113":"3006-coop","1137":"8137-iceland","1150":"12532-iceland","1153":"13366-alliance","1179":"8143-iceland","1222":"12511-iceland","1238":"12576-iceland","1300":"17063-iceland","1304":"7371-waitrose","1367":"12581-iceland","1579":"17096-iceland","1688":"11739-coop","1871":"8544-iceland","1907":"6957-coop","1915":"12956-iceland","1922":"6982-iceland","1931":"12966-iceland","1935":"12962-iceland","1936":"12963-iceland","1941":"12964-iceland","1944":"12965-iceland","1983":"17349-iceland","2155":"11086-coop","2160":"13055-iceland","2161":"13056-iceland","2182":"13061-iceland","2324":"16188-coop","2339":"15358-iceland","2344":"15350-iceland","2356":"11852-coop","2363":"6027-iceland","2364":"17491-iceland","2365":"17492-iceland","2398":"13090-iceland","2492":"13197-iceland","2494":"14068-iceland","2506":"13191-iceland","2519":"17709-iceland","2570":"15966-coop","2581":"1700-coop","2592":"14261-alliance","2597":"12004-coop","2600":"154-iceland"};

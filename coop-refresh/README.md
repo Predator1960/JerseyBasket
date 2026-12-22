@@ -13,7 +13,8 @@ Never paste the Authorization header/token to anyone.
 ## 2. Import (ask Claude: "run the Co-op refresh from coop-refresh/README.md")
 From the project root:
 - Dry run:   `node coop-refresh/coop_all_apply.js` (add `--list` to see every new item)
-- Apply:     `node coop-refresh/coop_all_apply.js --apply`
+- Apply:     `node coop-refresh/coop_all_apply.js --apply`. It stops if new products look like reworded copies of rows we already have
+  (22 Dec 2026: 223 were). Put the true repeats in `aliases.json` ("Co-op name": row id), then run `--apply --reviewed`.
 - Multi-buys for Special Offers: `node coop-refresh/coop_deals.js` (after the apply)
 - Dup scan + CSV: `node coop-refresh/export_csv.js`  (must say `dup ids 0 exact-name dups 0`)
 - Excel sheet: `python sync_products.py`
