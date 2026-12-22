@@ -51,7 +51,7 @@ feats = [
     ("\U0001F453", "Bigger text", "easy to read, no squinting", True),
     ("\U0001F446", "Bigger buttons", "no fiddly little taps", False),
     ("\u2705", "Tick off as you shop", "one simple list", False),
-    ("\U0001F6D2", "Same prices", "18,000+ products, every store", True),
+    ("\U0001F6D2", "Same prices", "19,000+ products, every store", True),
 ]
 x0, x1 = 556, 1016
 top, ch, gap = 334, 162, 20

@@ -66,7 +66,7 @@ g.pill((700, 586, 1000, 626), "JerseyBasket screenshot", *g.GOLD, ink=g.INK_GOLD
 d.text((540, 1052), "Answered within the hour, no prompting from us", font=font("georgiai.ttf", 31), fill=GOLD_T, anchor="mm")
 
 # Stat cards
-stats = [("1 in 13", "Jersey households"), ("18,000+", "products tracked"), ("6", "supermarkets")]
+stats = [("1 in 13", "Jersey households"), ("19,000+", "products tracked"), ("6", "supermarkets")]
 for i, (a, b) in enumerate(stats):
     x0 = 70 + i * 320
     g.card3d((x0, 1090, x0 + 300, 1190), (46, 164, 124), (10, 70, 54), r=24, lift=1.1)

@@ -19,7 +19,7 @@ import math
 # ═══════════════════════════════════════════════════════════
 #  CONFIG — update these numbers each time
 # ═══════════════════════════════════════════════════════════
-PRODUCTS   = "17,000+"
+PRODUCTS   = "19,000+"
 USERS      = "3,000+"
 LAUNCHED   = "May 2026"
 STORES_NUM = "6 stores"

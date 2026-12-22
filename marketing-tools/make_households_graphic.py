@@ -217,7 +217,7 @@ p1, p2 = "Compare prices free:  ", "jerseybasket.je"
 w1, w2 = d.textlength(p1, font=f42), d.textlength(p2, font=f42)
 d.text((540 - (w1 + w2) / 2, 1209), p1, font=f42, fill=(50, 30, 0), anchor="lm")
 d.text((540 - (w1 + w2) / 2 + w1, 1209), p2, font=f42, fill=(140, 40, 10), anchor="lm")
-d.text((540, 1302), "18,000+ products  \u00b7  every major Jersey supermarket  \u00b7  no sign-up", font=font("segoeui.ttf", 25), fill=(215, 232, 224), anchor="mm")
+d.text((540, 1302), "19,000+ products  \u00b7  every major Jersey supermarket  \u00b7  no sign-up", font=font("segoeui.ttf", 25), fill=(215, 232, 224), anchor="mm")
 
 g.img.save(out)
 print("saved", out)

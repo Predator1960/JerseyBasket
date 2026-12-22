@@ -1,6 +1,6 @@
 """Celebration graphic (1080x1080 square, or 1080x1350 for Instagram 4:5 with --4x5, 1080x1920 for Stories with --9x16), the navy sunburst + confetti style used for the 2,800+ users post.
 
-Usage:  python marketing-tools/make_celebration_graphic.py [out.png] [--4x5 | --9x16] [--hero-products] [--users "3,000+"] [--products "17,000+"]
+Usage:  python marketing-tools/make_celebration_graphic.py [out.png] [--4x5 | --9x16] [--hero-products] [--users "3,000+"] [--products "19,000+"]
 Default output: C:/Users/eamon/Downloads/JerseyBasket 3000 users celebration.png
 """
 import math
@@ -21,7 +21,7 @@ W = 1080
 H = 1920 if STORY else (1350 if TALL else 1080)
 KEYS = ("head", "pop", "num", "loc", "box", "thank", "pill")
 OFF = dict(zip(KEYS, (232, 295, 392, 432, 484, 525, 542))) if STORY else (dict(zip(KEYS, (45, 95, 130, 150, 205, 255, 285))) if TALL else dict.fromkeys(KEYS, 0))
-USERS, PRODUCTS = "3,000+", "17,000+"
+USERS, PRODUCTS = "3,000+", "19,000+"
 HERO_PRODUCTS = "--hero-products" in args
 if HERO_PRODUCTS:
     args.remove("--hero-products")
