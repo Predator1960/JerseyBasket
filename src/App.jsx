@@ -2791,9 +2791,9 @@ const BASE_PRODUCTS = [
   {id:1408,name:"Echo Falls White Wine 75cl",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(7.35,[-7.35,-7.35,-7.35,-7.35,0,-7.35]), upd:"11 Nov"},
   {id:1409,name:"Hardys VR Chardonnay 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
   {id:1410,name:"Hardys VR Pinot Grigio 750ml",                    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
-  {id:1411,name:"Hardys Voyage Chardonnay 750ml",                  cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(7.35,[-0.35,-7.35,-7.35,-7.35,0,0.35]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
+  {id:1411,name:"Hardys Voyage Chardonnay 750ml",                  cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:7.35,alliance:9.99}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // alliance offer £7.70 seen 22 Dec, normal price 9.99
   {id:1412,name:"Kumala Cape Classic White Wine 750ml",             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(7.35,[-7.35,-7.35,-7.35,-7.35,-1.05,-7.35]), upd:"11 Nov", oos:["iceland"]},
-  {id:1413,name:"Kumala Chenin Blanc 750ml",                       cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-1.6,-8.95]), upd:"11 Nov"},
+  {id:1413,name:"Kumala Chenin Blanc 750ml",                       cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.49,alliance:0}, upd:"11 Nov"}, // iceland offer £7.35 seen 22 Dec, normal price 8.49
   {id:1414,name:"Jack Rabbit Chardonnay 750ml",                    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,0.4]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
   {id:1415,name:"Jack Rabbit Sauvignon Blanc 750ml",               cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
   {id:1416,name:"The Whale Caller Sauvignon Blanc Colombard 750ml",cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(7.35,[-7.35,-7.35,-7.35,-7.35,-0.85,-0.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
@@ -2805,14 +2805,14 @@ const BASE_PRODUCTS = [
   {id:1422,name:"Paul Mas Viognier Sauvignon 75cl",                cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(10.50,[-10.50,-10.50,-10.50,-10.50,-2.1,-10.50]), upd:"11 Nov", oos:["iceland"]},
   {id:1423,name:"Paul Mas Reserve Languedoc Blanc 75cl",           cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.40,[-8.40,-8.40,-8.40,-8.40,0,-0.7]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland","alliance"]},
   {id:1424,name:"McGuigan Gold Label Chardonnay 75cl",             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(5.80,[-5.8,-5.8,-5.8,-5.8,1.55,-5.8]), upd:"11 Nov"},
-  {id:1425,name:"McGuigan Family Release Chardonnay 75cl",         cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-1.8]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
-  {id:1426,name:"McGuigan Black Label Sauvignon Blanc 75cl",       cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(9.25,[-9.25,-9.25,-9.25,-9.25,-1.9,-1.55]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:1425,name:"McGuigan Family Release Chardonnay 75cl",         cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.95,alliance:8.49}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // alliance offer £7.15 seen 22 Dec, normal price 8.49
+  {id:1426,name:"McGuigan Black Label Sauvignon Blanc 75cl",       cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.79,alliance:8.79}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £7.70 seen 22 Dec, normal price 8.79 | iceland offer £7.35 seen 22 Dec, normal price 8.79
   {id:1427,name:"Lago Vinho Verde DOC 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,0.4]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1428,name:"Lago Cerqueira Vinho Verde DOC 750ml",            cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,0.4]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland","alliance"]},
   {id:1429,name:"Namaqua Dry White 3ltr",                          cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(23.10,[-23.10,-23.10,-23.10,-23.10,0,1.1]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:1430, name:"Louis Latour Bourgogne Chardonnay 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:16.8,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 16.80 from Snappy Shopper (Louis Latour Bourgogne Chardon 75cl); was guessed 16.80
   {id:1431,name:"La Monetta Gavi 75cl",                            cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(11.55,[-11.55,-11.55,-11.55,-11.55,0,-11.55]), upd:"11 Nov", oos:["iceland"]},
-  {id:1432,name:"The Ned Marlborough Pinot Grigio 750ml",          cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(11.55,[-11.55,-11.55,-11.55,-11.55,-3.15,-2.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:1432,name:"The Ned Marlborough Pinot Grigio 750ml",          cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:10.99,alliance:10.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £8.80 seen 22 Dec, normal price 10.99 | iceland offer £8.40 seen 22 Dec, normal price 10.99
   {id:1433,name:"Blossom Hill Sauvignon Blanc 750ml",              cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.40,[-1.4,-8.4,-8.4,-8.4,-2.1,-8.4]), upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}, oos:["iceland"]}, // special offer £6.35 until 24/11/26
   {id:1434,name:"Blossom Hill Crisp & Fruity White Wine 750ml",    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-6.85,-6.85,-6.85,-6.85,0,-6.85]), upd:"11 Nov", oos:["iceland"]},
   {id:1435,name:"Boschendal Chardonnay 750ml",                     cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(11.10,[-11.10,-11.10,-11.10,-11.10,0,-11.10]), upd:"11 Nov"},
@@ -2820,8 +2820,8 @@ const BASE_PRODUCTS = [
   {id:1437,name:"El Companero Malbec 75cl",                        cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(10.00,[-10,-10,-10,-10,-2.1,-10]), upd:"11 Nov"},
   {id:1439,name:"Yellow Tail Shiraz 750ml",                        cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-0.45,-8.95,-8.95,-8.95,0,0.4]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland"]}, // merged duplicate rows 15674 | special offer £6.75 until 24/11/26
   {id:1440,name:"Isla Negra Seashore Merlot 75cl",                 cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-0.85,-6.85,-6.85,-6.85,0,0.3]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:1441,name:"Deporte De Reyes Malbec 75cl",                    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(9.45,[-9.45,-9.45,-9.45,-9.45,0,-2.3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
-  {id:1442,name:"McGuigan Black Label Malbec 75cl",                cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(9.25,[-9.25,-9.25,-9.25,-9.25,-1.9,-1.55]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:1441,name:"Deporte De Reyes Malbec 75cl",                    cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.45,alliance:8.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // alliance offer £7.15 seen 22 Dec, normal price 8.99
+  {id:1442,name:"McGuigan Black Label Malbec 75cl",                cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.79,alliance:8.79}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £7.70 seen 22 Dec, normal price 8.79 | iceland offer £7.35 seen 22 Dec, normal price 8.79
   {id:1443,name:"KWV Classic Collection Shiraz 750ml",             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-6.85,-6.85,-6.85,-6.85,0.8,1.25]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland"]},
   {id:1444,name:"Mad Fish Shiraz 750ml",                           cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(10.00,[-10,-10,-10,-10,-2.65,-2.3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:1446,name:"Campo Viejo Tempranillo 187ml",                   cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(3.45,[-0.95,-3.45,-3.45,-3.45,0,0.15]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["coop","iceland"]},
@@ -2829,7 +2829,7 @@ const BASE_PRODUCTS = [
   {id:1448,name:"KWV Classic Collection Cabernet Sauvignon 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-6.85,-6.85,-6.85,-6.85,0.8,1.25]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland"]},
   {id:1449,name:"Terre Di Faiano Primitivo Organic Wine 75cl",     cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(11.10,[-11.10,-11.10,-11.10,-11.10,0,0.45]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:1450,name:"Terre Di Faiano Primitivo Organic Wine 250ml",    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(3.70,[-3.70,-3.70,-3.70,-3.70,0,0.15]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland"]},
-  {id:1451,name:"Blason du Rhone Chateauneuf-du-Pape 750ml",       cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(25.20,[-25.20,-25.20,-25.20,-25.20,-6.3,-5.4]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
+  {id:1451,name:"Blason du Rhone Chateauneuf-du-Pape 750ml",       cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:23.99,alliance:23.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // alliance offer £19.80 seen 22 Dec, normal price 23.99 | iceland offer £18.90 seen 22 Dec, normal price 23.99
   {id:1452,name:"Isla Negra Seashore Cabernet Sauvignon 75cl",     cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.85,[-6.85,-6.85,-6.85,-6.85,0,0.3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1453,name:"Kumala Shiraz 750ml",                             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-2.1,-8.95]), upd:"11 Nov", oos:["iceland"]},
   {id:1454,name:"Isla Negra Seashore Cabernet Sauvignon 2.25L",    cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(18.90,[-18.90,-18.90,-18.90,-18.90,0,0.9]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
@@ -2845,7 +2845,7 @@ const BASE_PRODUCTS = [
   {id:1464,name:"McGuigan Gold Label Shiraz 75cl",                 cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(9.45,[-9.45,-9.45,-9.45,-9.45,-2.1,-9.45]), upd:"11 Nov", oos:["iceland"]},
   {id:1465,name:"Hardys Varietal Range Shiraz 750ml",              cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
   {id:1466,name:"Kumala Pinotage 750ml",                           cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,-2.1,-8.95]), upd:"11 Nov"},
-  {id:1467,name:"Hardys Voyage Shiraz 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(7.35,[-0.35,-7.35,-7.35,-7.35,0,0.35]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:1467,name:"Hardys Voyage Shiraz 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:9.99,alliance:9.99}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £7.70 seen 22 Dec, normal price 9.99 | iceland offer £7.35 seen 22 Dec, normal price 9.99
   {id:1468, name:"De Vina Non-Alcoholic Sparkling Red Grape 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.65,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 2.65 from Snappy Shopper (De Vina Non-Alcoholic Sparkling Red Grape Drink 75cl); was guessed 2.65
   {id:1471,name:"Oyster Bay Hawkes Bay Merlot 75cl",               cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(12.10,[-12.10,-12.10,-12.10,-12.10,0,0.55]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1472,name:"Echo Falls Shiraz 750ml",                         cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
@@ -2868,7 +2868,7 @@ const BASE_PRODUCTS = [
   {id:1489,name:"Very Cautious Shiraz 750ml",                      cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(6.30,[-6.30,-6.30,-6.30,-6.30,0,0.3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
   {id:1490,name:"Cellier des Dauphins Merlot Grenache 75cl",       cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(9.45,[-9.45,-9.45,-9.45,-9.45,0,0.45]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:1491,name:"Beaujolais Cuvee Des Vignerons 75cl",             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(10.50,[-10.50,-10.50,-10.50,-10.50,0,0.5]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
-  {id:1492, name:"Mateus The Original Rose 75cl", cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:5.8,alliance:6.1}, upd:"29 Nov", upds:{coop:"29 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 6481 | Co-op branch: Georgetown (Frankie D receipt 29 Nov 17:47): Mateus Rose 7.00
+  {id:1492, name:"Mateus The Original Rose 75cl", cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:7,morrisons:0,ms:0,waitrose:0,iceland:7.49,alliance:7.49}, upd:"29 Nov", upds:{coop:"29 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 6481 | Co-op branch: Georgetown (Frankie D receipt 29 Nov 17:47): Mateus Rose 7.00 | alliance offer £6.10 seen 22 Dec, normal price 7.49 | iceland offer £5.80 seen 22 Dec, normal price 7.49
   {id:1493,name:"Mirabeau Belle Annee Rose 75cl",                  cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}}, // 5 Dec: guessed prices removed (no confirmed price), hidden
   {id:1494,name:"Kylie Minogue Signature Rose 75cl",               cat:"🍷 Wine & Beer", icon:"🌹", prices:sp(9.45,[-9.45,-9.45,-9.45,-9.45,0,0.45]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland","alliance"]},
   {id:1495, name:"La Vieille Ferme Rose 750ml", cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"15 Oct"}}, // merged duplicate rows 15725 | special offer £6.50 until 24/11/26 | 5 Dec: guessed Iceland price 10.50 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
@@ -2877,7 +2877,7 @@ const BASE_PRODUCTS = [
   {id:1498,name:"Echo Falls White Grenache 750ml",                 cat:"🍷 Wine & Beer", icon:"🌹", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
   {id:1499,name:"Echo Falls Pinot Grigio Rose 750ml",              cat:"🍷 Wine & Beer", icon:"🌹", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
   {id:1500,name:"Jack Rabbit Pinot Grigio Rose 750ml",             cat:"🍷 Wine & Beer", icon:"🌹", prices:sp(8.95,[-8.95,-8.95,-8.95,-8.95,0,-8.95]), upd:"11 Nov"},
-  {id:1501,name:"Italia Pinot Grigio Rose 750ml",                  cat:"🍷 Wine & Beer", icon:"🌹", prices:sp(7.90,[-7.9,-7.9,-7.9,-7.9,-1.6,-1.3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:1501,name:"Italia Pinot Grigio Rose 750ml",                  cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.49,alliance:7.49}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £6.60 seen 22 Dec, normal price 7.49 | iceland offer £6.30 seen 22 Dec, normal price 7.49
   {id:1502,name:"Esprit de Buganay Cotes de Provence 75cl",        cat:"🍷 Wine & Beer", icon:"🌹", prices:sp(15.75,[-15.75,-15.75,-15.75,-15.75,0,0.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1503,name:"Bijou Grenache Rose 250ml",                       cat:"🍷 Wine & Beer", icon:"🌹", prices:sp(3.70,[-3.70,-3.70,-3.70,-3.70,0,0.15]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1504, name:"La Gioiosa Alcohol Free Rose 75cl", cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.99,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 5.99 from Snappy Shopper (La Gioiosa Alcohol Free Rose 0 75cl); was guessed 6.30
@@ -2886,20 +2886,20 @@ const BASE_PRODUCTS = [
   {id:1507,name:"Most Wanted Malbec 187ml",                        cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(3.45,[-3.45,-3.45,-3.45,-3.45,0,0.15]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1508, name:"JP Chenet Colombard-Chardonnay 25cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.7,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 3.70 from Snappy Shopper (JP. Chenet Colombard-Chardonnay 25cl); was guessed 3.70
   {id:1509, name:"La Gioiosa Prosecco DOC Treviso 75cl", cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:13.65,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 13.65 from Snappy Shopper (La Gioiosa Prosecco Treviso 75cl); was guessed 13.65
-  {id:1510,name:"La Gioiosa Prosecco Treviso 75cl",                cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(11.55,[-11.55,-11.55,-11.55,-11.55,2.1,-2.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:1511,name:"La Gioiosa Rosea Brut 75cl",                      cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(11.10,[-11.10,-11.10,-11.10,-11.10,0,-2.3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:1512,name:"Lagioiosa Prosecco Rose Millesimato 750ml",        cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(12.60,[-12.60,-12.60,-12.60,-12.60,-4.2,-3.8]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:1510,name:"La Gioiosa Prosecco Treviso 75cl",                cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:13.65,alliance:10.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £8.80 seen 22 Dec, normal price 10.99
+  {id:1511,name:"La Gioiosa Rosea Brut 75cl",                      cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:11.1,alliance:10.49}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £8.80 seen 22 Dec, normal price 10.49
+  {id:1512,name:"Lagioiosa Prosecco Rose Millesimato 750ml",        cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:11.99,alliance:11.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £8.80 seen 22 Dec, normal price 11.99 | iceland offer £8.40 seen 22 Dec, normal price 11.99
   {id:1513,name:"La Gioiosa Prosecco DOC Treviso 20cl",            cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(4.20,[-4.20,-4.20,-4.20,-4.20,0,0.2]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1514,name:"La Gioiosa Prosecco Rose DOC Millesimato 20cl",   cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(4.20,[-4.20,-4.20,-4.20,-4.20,0,0.2]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1515,name:"Kylie Minogue Prosecco DOC 75cl",                 cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(11.55,[-11.55,-11.55,-11.55,-11.55,0,-11.55]), upd:"10 Oct"}, // filled 15 Oct from Kylie Minogue Prosecco D.O.C. 75cl (Iceland)
   {id:1516,name:"Kylie Minogue Alcohol Free Sparkling Rose 75cl",  cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(7.35,[-0.85,-7.35,-7.35,-7.35,-1.05,-0.75]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1517,name:"MARTINI Asti Italian Sparkling Wine 75cl",        cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(11.55,[-11.55,-11.55,-11.55,-11.55,-3.15,-2.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1518,name:"Dolly Prosecco 75cl",                             cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(11.55,[-11.55,-11.55,-11.55,-11.55,0,0.55]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
-  {id:1519,name:"San Leo Prosecco 75cl",                           cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(8.40,[-8.40,-8.40,-8.40,-8.40,-2.1,2.6]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:1520,name:"Charles Lecouvey Brut Champagne 750ml",           cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(26.25,[-26.25,-26.25,-26.25,-26.25,-5.25,-4.25]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:1519,name:"San Leo Prosecco 75cl",                           cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.99,alliance:11}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // iceland offer £6.30 seen 22 Dec, normal price 9.99
+  {id:1520,name:"Charles Lecouvey Brut Champagne 750ml",           cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:29.99,alliance:29.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £22.00 seen 22 Dec, normal price 29.99 | iceland offer £21.00 seen 22 Dec, normal price 29.99
   {id:1521, name:"Freixenet Prosecco 75cl", cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:12.75,morrisons:0,ms:0,waitrose:0,iceland:11.55,alliance:12.1}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov",coop:"11 Nov"}, oos:["iceland"]}, // 4 Dec: Co-op 12.75 from feed 11 Nov (Freixenet Prosecco 75cl); was guessed 12.75
-  {id:1522,name:"Cockburns Special Reserve Port 75cl",             cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(18.90,[-18.90,-18.90,-18.90,-18.90,-4.2,-3.5]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
-  {id:1523,name:"MARTINI Rosso Vermouth Aperitivo 75cl",           cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(14.70,[-3.2,-14.70,-14.70,-14.70,-4.2,-3.7]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
+  {id:1522,name:"Cockburns Special Reserve Port 75cl",             cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:17.99,alliance:15.4}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // iceland offer £14.70 seen 22 Dec, normal price 17.99
+  {id:1523,name:"MARTINI Rosso Vermouth Aperitivo 75cl",           cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:11.5,morrisons:0,ms:0,waitrose:0,iceland:13.99,alliance:11}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // iceland offer £10.50 seen 22 Dec, normal price 13.99
   {id:1524,name:"Lech Premium Beer 500ml",                         cat:"🍷 Wine & Beer", icon:"🍺", prices:sp(3.45,[-3.45,-3.45,-3.45,-3.45,0,0.2]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1525,name:"Tyskie Gronie Beer 500ml",                        cat:"🍷 Wine & Beer", icon:"🍺", prices:sp(3.70,[-3.70,-3.70,-3.70,-3.70,0,0.15]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:1526, name:"Asahi Super Dry Beer 620ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.75,morrisons:0,ms:0,waitrose:0,iceland:4,alliance:4.2}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 15600 | merged dup 18158 "Asahi Super Dry Beer Bottle 620ml" 3 Dec
@@ -2939,7 +2939,7 @@ const BASE_PRODUCTS = [
   {id:1590, name:"Eisberg Alcohol Free Cabernet Sauvignon 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 4.75 from Snappy Shopper (Eisberg Alcohol Free Signature Cabernet Sauvignon 75cl); was guessed 4.75
   {id:1591, name:"Eisberg Alcohol Free Chardonnay 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 4.75 from Snappy Shopper (Eisberg Alcohol Free Signature Chardonnay 75cl); was guessed 4.75
   {id:1592, name:"Eisberg Alcohol Free Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 4.75 from Snappy Shopper (Eisberg Alcohol Free Signature Sauvignon Blanc 75cl); was guessed 4.75
-  {id:1593,name:"La Gioiosa Alcohol Free Sparkling 750ml",         cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(6.30,[-6.30,-6.30,-6.30,-6.30,-1.05,-0.8]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
+  {id:1593,name:"La Gioiosa Alcohol Free Sparkling 750ml",         cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.99,alliance:5.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // iceland offer £5.25 seen 22 Dec, normal price 5.99
   {id:1595,name:"De Vina Sparkling Mango Flavour Drink 75cl",      cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(2.65,[-2.65,-2.65,-2.65,-2.65,0,-2.65]), upd:"11 Nov"},
   {id:1597, name:"Dead Mans Fingers Alcohol Free Spiced Rum 70cl", cat:"🍷 Wine & Beer", icon:"🍹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:17.85,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 17.85 from Snappy Shopper (Dead Man's Fingers Alcohol Free Spiced Rum 0% 70cl); was guessed 17.85
   {id:1599,name:"Kylie Minogue Alcohol Free Sparkling Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🥂", prices:sp(7.35,[-7.35,-7.35,-7.35,-7.35,-1.05,-0.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
@@ -2984,7 +2984,7 @@ const BASE_PRODUCTS = [
   {id:1641, name:"Baileys Original Irish Cream 70cl", cat:"🍷 Wine & Beer", icon:"🍹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:20.99,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 20.99 from Snappy Shopper (Baileys Original Irish Cream Liqueur 17% vol 70cl); was guessed 22.10
   {id:1643,name:"Jagermeister Herbal Liqueur 70cl",                cat:"🍷 Wine & Beer", icon:"🍹", prices:sp(33.60,[-33.6,-33.6,-33.6,-33.6,0,1.6]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland","alliance"]},
   {id:1644,name:"Disaronno Originale 500ml",                       cat:"🍷 Wine & Beer", icon:"🍹", prices:sp(23.95,[0.05,-23.95,-23.95,-23.95,0,1.15]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"15 Oct"}}, // merged duplicate rows 15589
-  {id:1646,name:"Harveys Solera Sherry 1L",                        cat:"🍷 Wine & Beer", icon:"🍷", prices:sp(19.95,[-19.95,-19.95,-19.95,-19.95,-5.25,-19.95]), upd:"11 Nov"},
+  {id:1646,name:"Harveys Solera Sherry 1L",                        cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:18.99,alliance:0}, upd:"11 Nov"}, // iceland offer £14.70 seen 22 Dec, normal price 18.99
   {id:1647,name:"Glens Dark Rum 70cl",                             cat:"🍷 Wine & Beer", icon:"🍹", prices:sp(22.10,[-22.10,-22.10,-22.10,-22.10,0,1]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}},
   {id:1648,name:"Bacardi Carta Blanca Superior White Rum 70cl",    cat:"🍷 Wine & Beer", icon:"🍹", prices:sp(26.80,[-0.8,-26.80,-26.80,-26.80,0,1.3]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland","alliance"]},
   {id:1649, name:"Three Barrels Brandy 70cl", cat:"🍷 Wine & Beer", icon:"🍹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:28.9,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 28.90 from Snappy Shopper (Three Barrels 70cl); was guessed 28.90
@@ -3766,13 +3766,13 @@ const BASE_PRODUCTS = [
   {id:2521, name:"After Eight Dark Chocolate Mint Thins 300g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.5,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 4.50 from Snappy Shopper (After Eight Delightfully Minty Dark Chocolate Thins 300g); was guessed 3.95
   {id:2522, name:"Ferrero Rocher Chocolate Pralines 3pk 37.5g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.7,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 1.70 from Snappy Shopper (Ferrero Rocher Chocolate Pralines Treat Pack 3 Pieces (37.5g)); was guessed 1.65
   {id:2523,name:"Toffifee 15 Pieces 125g",                            cat:"🍫 Confectionery",icon:"🍫",prices:sp(2.00,[-2.00,-2.00,-2.00,-2.00,0,0.1]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:2524,name:"Terry's Chocolate Mint Milk 145g",                   cat:"🍫 Confectionery",icon:"🍫",prices:sp(2.40,[0.25,-2.40,-2.40,-2.40,0,0.1]), upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £2.10 until 01/12/26
-  {id:2526,name:"Black Magic 348g",                                   cat:"🍫 Confectionery",icon:"🎁",prices:sp(6.30,[-6.30,-6.30,-6.30,-6.30,0,0.3]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:2524,name:"Terry's Chocolate Mint Milk 145g",                   cat:"🍫 Confectionery",icon:"🍫",prices:{coop:2.65,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:3.75}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £2.10 until 01/12/26 | alliance offer £2.50 seen 22 Dec, normal price 3.75
+  {id:2526,name:"Black Magic 348g",                                   cat:"🍫 Confectionery",icon:"🎁",prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.3,alliance:7.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £6.60 seen 22 Dec, normal price 7.50
   {id:2527,name:"Cadbury Heroes Chocolate Gift Box 290g",             cat:"🍫 Confectionery",icon:"🎁",prices:sp(6.10,[-6.10,-6.10,-6.10,-6.10,0,-0.6]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:2531,name:"Lindt Lindor Strawberries & Cream Truffles 200g",    cat:"🍫 Confectionery",icon:"🍫",prices:sp(6.30,[-6.30,-6.30,-6.30,-6.30,1.95,-6.30]), upd:"22 Sep"},
   {id:2532, name:"Maltesers Milk Chocolate Gift Box 310g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:4.73,morrisons:0,ms:0,waitrose:0,iceland:6,alliance:0}, upd:"5 Dec", upds:{coop:"10 Oct",iceland:"5 Dec"}}, // special offer £4.20 until 01/12/26 | 5 Dec: Iceland 6.00 from Snappy Shopper (Maltesers Milk Chocolate & Honeycomb Gift Box of Chocolates Fairtrade 310g); was guessed 6.30
   {id:2533, name:"Ferrero Rocher Chocolate Pralines Gift Box 16pk 200g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.95,alliance:0}, upd:"5 Dec", upds:{iceland:"5 Dec"}}, // 5 Dec: Iceland 7.95 from Snappy Shopper (Ferrero Rocher Chocolate Pralines Gift Box of Chocolate 16 Pieces (200g)); was guessed 6.30
-  {id:2534,name:"Quality Street Matchmakers Cool Mint 120g",          cat:"🍫 Confectionery",icon:"🍫",prices:sp(2.35,[-2.35,-2.35,-2.35,-2.35,-0.6,-0.5]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:2534,name:"Quality Street Matchmakers Cool Mint 120g",          cat:"🍫 Confectionery",icon:"🍫",prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.75,alliance:2.2}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £1.85 seen 22 Dec, normal price 2.20
   {id:2535,name:"Candy Realms Peach Rings 190g",                      cat:"🍫 Confectionery",icon:"🍬",prices:sp(1.35,[-1.35,-1.35,-1.35,-1.35,0,-1.35]), oos:["iceland"], upd:"11 Nov"}, // iceland offer £0.7 seen 11 Nov
   {id:2536,name:"Pez Winnie the Pooh Dispenser 2x8.5g",              cat:"🍫 Confectionery",icon:"🍬",prices:sp(2.15,[-2.15,-2.15,-2.15,-2.15,0,-2.15]), oos:["iceland"], upd:"22 Sep"},
   {id:2537,name:"Juicy Drop Gummy Dipperz",                           cat:"🍫 Confectionery",icon:"🍬",prices:sp(2.65,[-0.55,-2.65,-2.65,-2.65,0.05,-2.65]), upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
@@ -3799,10 +3799,10 @@ const BASE_PRODUCTS = [
   {id:2558,name:"Duracell Plus 9V 1 Pack",                            cat:"🧹 Household",icon:"🔋",prices:sp(4.75,[-4.75,-4.75,-4.75,-4.75,0,0.2]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:2560,name:"Duracell Plus D 2 Pack",                             cat:"🧹 Household",icon:"🔋",prices:sp(4.75,[-4.75,-4.75,-4.75,-4.75,0,0.2]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:2561,name:"Duracell Specialty 2025 Lithium Coin Battery 3V 2 Pack",cat:"🧹 Household",icon:"🔋",prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}}, // 5 Dec: guessed prices removed (no confirmed price), hidden
-  {id:2562,name:"Duracell Plus AAA 8 Pack",                           cat:"🧹 Household",icon:"🔋",prices:sp(9.25,[-9.25,-9.25,-9.25,-9.25,-2.1,-1.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}},
+  {id:2562,name:"Duracell Plus AAA 8 Pack",                           cat:"🧹 Household",icon:"🔋",prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.79,alliance:7.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}}, // iceland offer £7.15 seen 22 Dec, normal price 8.79
   {id:2563,name:"Energizer Primary Alkaline AAA Batteries 10 Pack",   cat:"🧹 Household",icon:"🔋",prices:sp(4.10,[-4.10,-4.10,-4.10,-4.10,0.5,-4.10]), upd:"11 Nov"},
   {id:2564,name:"Energizer Primary Alkaline AA Batteries 10 Pack",    cat:"🧹 Household",icon:"🔋",prices:sp(4.10,[-4.10,-4.10,-4.10,-4.10,0.5,-4.10]), upd:"11 Nov"},
-    {id:2566,name:"Duracell Plus AA 8 Pack",                            cat:"🧹 Household",icon:"🔋",prices:sp(9.25,[-9.25,-9.25,-9.25,-9.25,-2.1,-1.75]), upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
+    {id:2566,name:"Duracell Plus AA 8 Pack",                            cat:"🧹 Household",icon:"🔋",prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.79,alliance:7.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // iceland offer £7.15 seen 22 Dec, normal price 8.79
 
   /* ── CO-OP FRESH FOOD (added 11 July, from official live Co-op catalogue) ─── */
   {id:2622, name:"Wasabi Chicken Teriyaki with Rice 430g", cat:"🥗 Deli & Salads", icon:"🥘", prices:{coop:5.8,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -3854,7 +3854,7 @@ const BASE_PRODUCTS = [
   {id:2670, name:"Anchor Salted Butter 200g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:3.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.05 until 17/11/26
   {id:2671, name:"Anchor Salted Spreadable 400g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:5,morrisons:0,ms:0,waitrose:0,iceland:4.9,alliance:0}, upd:"5 Dec", upds:{coop:"10 Oct",iceland:"5 Dec"}}, // 5 Dec: Iceland 4.90 from Snappy Shopper (Anchor Spreadable 400g); was guessed 4.50
   {id:2672, name:"The Coconut Collab Natural 350g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:2673, name:"Lindahls Kvarg Raspberry Flavoured 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.4}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
+  {id:2673, name:"Lindahls Kvarg Raspberry Flavoured 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.75}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // alliance offer £1.40 seen 22 Dec, normal price 1.75
   {id:2674, name:"Lindahls Chocolate Protein Pudding 140g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:2675, name:"Rolo Delicious Milk Chocolate & Toffee Dessert 2 x 65g (130g) 2X65G", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.05 until 17/11/26
   {id:2676, name:"Co-op Space to Thrive British Flame Grilled Chicken Slices 130g", cat:"🥩 Meat & Fish", icon:"🍖", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -3938,7 +3938,7 @@ const BASE_PRODUCTS = [
   {id:2754, name:"Clover 500g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:3.45,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}, oos:["iceland"]}, // special offer £2.00 until 17/11/26
   {id:2756, name:"Oatly! The Original Whole Oat Drink 1L 1LTR", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.8,alliance:3.25}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // special offer £1.58 until 01/12/26
   {id:2757, name:"Biotiful Gut Health Kefir Yogurt Rubie Raspberry 350g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Jul"},
-  {id:2758, name:"Onken Vanilla 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:2758, name:"Onken Vanilla 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.15 seen 22 Dec, normal price 2.45 | iceland offer £2.10 seen 22 Dec, normal price 2.45
   {id:2759, name:"Onken Set Natural 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.12 until 17/11/26
   {id:2760, name:"Stork 500g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", upds:{coop:"29 Oct"}}, // Co-op Millennium Park receipt 29 Oct: matches | 5 Dec: guessed Morrisons 3.30 removed (no Jersey price source)
   {id:2761, name:"ProActiv Buttery Taste 450g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:5.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -4185,7 +4185,7 @@ const BASE_PRODUCTS = [
   {id:3002, name:"Co-op Plant Based Oat Drink 1 Litre EACH", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:1.95,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:3003, name:"The Laughing Cow 8 Light Creamy Spreadable Cheese Triangles 120g 0.12KG", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:3004, name:"Bertolli 450g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:3.45,morrisons:0,ms:0,waitrose:2.9,iceland:3.75,alliance:4.15}, upd:"28 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"15 Oct",waitrose:"28 Nov"}, oos:["alliance","iceland"]}, // special offer £2.60 until 17/11/26 | Waitrose branch: St Helier 334 (Jason L receipt 16 Nov 12:27): BERTOLLI OLIVE SPR 3.66 (size assumed 450g) | Waitrose branch: St Helier 334 (Jason L receipt 21 Nov 09:57): BERTOLLI OLIVE SPR 2.90 at the till (size not printed) | Waitrose branch: St Helier 334 (Jason L receipt 28 Nov 10:19): BERTOLLI OLIVE SPR 2.90 (tub size not printed)
-  {id:3005, name:"Onken Cherry 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:3005, name:"Onken Cherry 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.15 seen 22 Dec, normal price 2.45 | iceland offer £2.10 seen 22 Dec, normal price 2.45
   {id:3006, name:"Dairylea Dunkers Jumbo Tubes Cheese Snack 3 pack Multipack (3 x 41g) 123 g 123G", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", upds:{coop:"10 Oct"}}, // 5 Dec: guessed Iceland price 2.25 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
   {id:3007, name:"Activia Strawberry Gut Health Fruit Yoghurt Multipack 4x115g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:3.55,alliance:0}, upd:"5 Dec", upds:{coop:"10 Oct",iceland:"5 Dec"}, oos:["iceland"]}, // 5 Dec: Iceland 3.55 from Snappy Shopper (Activia Strawberry Gut Health Yoghurt Multipack 4x115g); was guessed 3.55
   {id:3008, name:"Activia Rhubarb Gut Health Fruit Yoghurt Multipack 4x115g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.1,morrisons:0,ms:0,waitrose:0,iceland:3.55,alliance:0}, upd:"12 Dec", upds:{coop:"12 Dec",iceland:"5 Dec"}, oos:["iceland"]}, // Co-op branch: Five Oaks (Jason L receipt 10 Nov 12:02): D Act Rhub 4X115g 3.10 | Co-op branch: Five Oaks (Jason L receipt 21 Nov 10:31): D Act Rhub 4X115g 2 @ 1.85 (offer) | 5 Dec: Iceland 3.55 from Snappy Shopper (Activia Rhubarb Gut Health Yoghurt Multipack 4x115g); was guessed 3.55 | Co-op Millennium Park (receipt 12 Dec 10:19): D Act Rhub 4X115g 3.10
@@ -4261,8 +4261,8 @@ const BASE_PRODUCTS = [
   {id:3078, name:"Co-op Celery Sticks 250g", cat:"🥦 Fruit & Veg", icon:"🥗", prices:{coop:1.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £1.20 until 17/11/26
   {id:3079, name:"Co-op Braeburn Apples 4S", cat:"🥦 Fruit & Veg", icon:"🍏", prices:{coop:2.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £1.95 until 17/11/26
   {id:3080, name:"Lurpak Slightly Salted Spreadable Blend of Butter and Rapeseed Oil 750g", cat:"🥛 Dairy & Eggs", icon:"🧈", prices:{coop:8.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10.45}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
-  {id:3081, name:"Onken Mango, Papaya, Passion Fruit 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:3082, name:"Onken Strawberry 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:2.15}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:3081, name:"Onken Mango, Papaya, Passion Fruit 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.15 seen 22 Dec, normal price 2.45 | iceland offer £2.10 seen 22 Dec, normal price 2.45
+  {id:3082, name:"Onken Strawberry 450g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:2.45,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.15 seen 22 Dec, normal price 2.45 | iceland offer £2.10 seen 22 Dec, normal price 2.45
   {id:3083, name:"Cathedral City Our Extra Mature Cheddar 350g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:4.9,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:4.95}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]}, // special offer £3.65 until 17/11/26
   {id:3084, name:"Cathedral City Our Mature Cheddar 350g", cat:"🥛 Dairy & Eggs", icon:"🧀", prices:{coop:4.9,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:4.95}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £3.65 until 17/11/26
   {id:3085, name:"Co-op Stonebaked Double Pepperoni Pizza 327g", cat:"🥗 Deli & Salads", icon:"🍕", prices:{coop:4.45,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -6190,7 +6190,7 @@ const BASE_PRODUCTS = [
   {id:4460, name:"Ferrero Rocher Chocolate Pralines Treat Pack 3 Pieces (37.5g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:1.7,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}, oos:["iceland"]},
   {id:4461, name:"Kinder Bueno Milk Chocolate and Hazelnuts Single Bar 2 Finger x 21.5g (43g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.25}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
   {id:4462, name:"Kinder Bueno White Milk and Hazelnuts 39g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.25}, upd:"11 Nov", upds:{coop:"11 Jul",alliance:"11 Nov"}},
-  {id:4463, name:"Ferrero Rocher Chocolate Pralines Gift Box of Chocolate 16 Pieces (200g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:6.3,alliance:6.6}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £5.78 until 01/12/26
+  {id:4463, name:"Ferrero Rocher Chocolate Pralines Gift Box of Chocolate 16 Pieces (200g)", cat:"🍝 Pantry", icon:"🍝", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:6.3,alliance:7.5}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £5.78 until 01/12/26 | alliance offer £6.60 seen 22 Dec, normal price 7.50
   {id:4464, name:"Tic Tac Cherry Cola 49g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:4465, name:"Lindt Nocciolatte Milk Chocolate Hazelnut Treat Bar 35g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:1.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:4466, name:"Co-op Natural Flavourings Sour Watermelon Slices 65g", cat:"🍝 Pantry", icon:"🍝", prices:{coop:0.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -6990,11 +6990,11 @@ const BASE_PRODUCTS = [
   {id:5279, name:"Surf 3 in 1 Tropical Lily Laundry Washing Detergent Capsules 15 washes", cat:"🧹 Household", icon:"🧺", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5280, name:"Surf Tropical Lily Laundry Washing 24 washes", cat:"🧹 Household", icon:"🧺", prices:{coop:3.95,morrisons:0,ms:0,waitrose:0,iceland:6.85,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
   {id:5281, name:"Ariel 4in1 PODS®, Washing Liquid Capsules 33 Washes", cat:"🧹 Household", icon:"🧺", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £7.35 until 01/12/26
-  {id:5282, name:"Ariel 4in1 PODS®, Washing Liquid Capsules 15 Washes", cat:"🧹 Household", icon:"🧺", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.4}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
+  {id:5282, name:"Ariel 4in1 PODS®, Washing Liquid Capsules 15 Washes", cat:"🧹 Household", icon:"🧺", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.5}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // alliance offer £4.40 seen 22 Dec, normal price 6.50
   {id:5283, name:"Fairy Fabric Softener, Voted No1 For Sensitive Skin, 29 Washes, 899ml", cat:"🧹 Household", icon:"🧺", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5284, name:"Lenor Fabric Conditioner 29 Washes, Spring Awakening", cat:"🧹 Household", icon:"🧺", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5285, name:"Fairy Non Bio Washing Liquid Pods, For Sensitive Skin 33 Washes", cat:"🧹 Household", icon:"🧺", prices:{coop:11,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £7.35 until 01/12/26
-  {id:5286, name:"Fairy Non Bio Washing Liquid Pods, For Sensitive Skin 15 Washes", cat:"🧹 Household", icon:"🧺", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.4}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
+  {id:5286, name:"Fairy Non Bio Washing Liquid Pods, For Sensitive Skin 15 Washes", cat:"🧹 Household", icon:"🧺", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.5}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // alliance offer £4.40 seen 22 Dec, normal price 6.50
   {id:5287, name:"Bold PODS® Washing Liquid Capsules 15 Washes, Lavender and Camomile", cat:"🧹 Household", icon:"🧺", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.65 until 01/12/26
   {id:5288, name:"Bold PODS® Washing Liquid Capsules 33 Washes, Spring Awakening", cat:"🧹 Household", icon:"🧺", prices:{coop:11.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5289, name:"Comfort Fabric Conditioner Pure 31 washes (930 ml)", cat:"🧹 Household", icon:"🧺", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:2.65,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // special offer £2.10 until 01/12/26
@@ -7140,10 +7140,10 @@ const BASE_PRODUCTS = [
   {id:5429, name:"Colman's Mustard Original English Mustard 170 g 170G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:3.1,alliance:3.2}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov",coop:"11 Nov"}}, // 4 Dec: Co-op 2.70 from feed 11 Nov (Colman's Original English Mustard 170 g); was guessed 2.70
   {id:5430, name:"Maille Sauce Hollandaise 185 g 185G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5431, name:"Colman's Sauce Seafood 155 ml 155G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:5432, name:"Colman's Sauce Apple 155 ml 155G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:1.6,alliance:1.65}, upd:"4 Dec", upds:{coop:"4 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Five Oaks (Jason L receipt 21 Nov 10:31): Colmns Brmley Appl 2.40 (members -1.20) | Co-op branch: store 37 (receipt 4 Dec 12:58): Colmns Brmley Appl 2.40 (members -1.20 on the receipt)
-  {id:5433, name:"Colman's Sauce Tartare 144 g 144G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:1.6,alliance:1.65}, upd:"4 Dec", upds:{coop:"4 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: store 37 (receipt 4 Dec 12:58): Colmans Sce Jr Tatre 2.40 (members -1.20 on the receipt)
-  {id:5434, name:"Colman's Sauce Mint 165 g 165G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:1.6,alliance:1.65}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // members £1.20 until 01/12/26
-  {id:5435, name:"Colman's Sauce Horseradish 136 g 136G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:1.6,alliance:1.65}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // members £1.20 until 01/12/26
+  {id:5432, name:"Colman's Sauce Apple 155 ml 155G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"4 Dec", upds:{coop:"4 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: Five Oaks (Jason L receipt 21 Nov 10:31): Colmns Brmley Appl 2.40 (members -1.20) | Co-op branch: store 37 (receipt 4 Dec 12:58): Colmns Brmley Appl 2.40 (members -1.20 on the receipt) | alliance offer £1.65 seen 22 Dec, normal price 2.45 | iceland offer £1.60 seen 22 Dec, normal price 2.45
+  {id:5433, name:"Colman's Sauce Tartare 144 g 144G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"4 Dec", upds:{coop:"4 Dec",iceland:"11 Nov",alliance:"11 Nov"}}, // Co-op branch: store 37 (receipt 4 Dec 12:58): Colmans Sce Jr Tatre 2.40 (members -1.20 on the receipt) | alliance offer £1.65 seen 22 Dec, normal price 2.45 | iceland offer £1.60 seen 22 Dec, normal price 2.45
+  {id:5434, name:"Colman's Sauce Mint 165 g 165G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // members £1.20 until 01/12/26 | alliance offer £1.65 seen 22 Dec, normal price 2.45 | iceland offer £1.60 seen 22 Dec, normal price 2.45
+  {id:5435, name:"Colman's Sauce Horseradish 136 g 136G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:2.4,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.45}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // members £1.20 until 01/12/26 | alliance offer £1.65 seen 22 Dec, normal price 2.45 | iceland offer £1.60 seen 22 Dec, normal price 2.45
   {id:5436, name:"Co-op Free From Lemon Drizzle EACH", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5437, name:"Haricot Dried Beans 500G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:3.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5438, name:"Heinz Cream of Tomato Tinned Soup 4 x 400g 4X400G", cat:"🍝 Pantry", icon:"🍝", prices:{coop:5.2,morrisons:0,ms:0,waitrose:0,iceland:6.1,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // special offer £3.94 until 01/12/26 | merged dup 13286 "Heinz Cream of Tomato Soup  4 x 400g" (its note: merged duplicate rows 2071) 3 Dec
@@ -7159,7 +7159,7 @@ const BASE_PRODUCTS = [
   {id:5448, name:"Co-op Pineapple and Coconut Smoothie 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5449, name:"Co-op Mango & Passion Fruit Smoothie 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5450, name:"Co-op Strawberry & Banana Smoothie 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:5451, name:"Innocent Orange with Bits 900ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.1}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
+  {id:5451, name:"Innocent Orange with Bits 900ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // alliance offer £3.10 seen 22 Dec, normal price 3.75
   {id:5452, name:"Innocent Orange Juice Smooth 900ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5453, name:"innocent Apple Juice 900ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5454, name:"innocent Berry Set Go Raspberry, Cherry, Apple, Guarana Juice + Vitamins 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:4.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -7197,7 +7197,7 @@ const BASE_PRODUCTS = [
   {id:5487, name:"Twinings Everyday 80 Tea Bags 232g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5488, name:"Yorkshire Tea 160 Tea Bags 500g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:7.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.1}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
   {id:5489, name:"Nescafé Caramel Latte Flavour 7 x 17g (119g) 7X17G", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:4.1}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £1.84 until 01/12/26
-  {id:5490, name:"Nescafé Gold Blend 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:10.85,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:8.8}, upd:"16 Nov", upds:{coop:"16 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // members £6.85 until 01/12/26 | Co-op branch: Don Street (Mary C receipt 16 Nov 13:44): Nescafe Gold Blend 10.85 (members 4.00 off on the receipt, size assumed 190g)
+  {id:5490, name:"Nescafé Gold Blend 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:10.85,morrisons:0,ms:0,waitrose:0,iceland:11,alliance:11}, upd:"16 Nov", upds:{coop:"16 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // members £6.85 until 01/12/26 | Co-op branch: Don Street (Mary C receipt 16 Nov 13:44): Nescafe Gold Blend 10.85 (members 4.00 off on the receipt, size assumed 190g) | alliance offer £8.80 seen 22 Dec, normal price 11.00 | iceland offer £8.40 seen 22 Dec, normal price 11.00
   {id:5491, name:"Kenco Millicano Original 100g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:7.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:5492, name:"Costa Coffee Barista Creations Creamy Cappuccino 6 x 17g (102g) 144G", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:3.35,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}, oos:["iceland"]},
   {id:5493, name:"Nescafé Alta Rica 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £6.85 until 01/12/26
@@ -7264,7 +7264,7 @@ const BASE_PRODUCTS = [
   {id:5554, name:"Nescafé Cappuccino 7 x 15.5g (108.5g) 7X15.5G", cat:"🥤 Drinks", icon:"🥤", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:4.1}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:5555, name:"Co-op Fairtrade Italian Style Ground Decaf Coffee 200g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5556, name:"Nescafé Iced Latte 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:5557, name:"Nescafé Gold Blend Decaf 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:10.85,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:8.8}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // members £6.85 until 01/12/26
+  {id:5557, name:"Nescafé Gold Blend Decaf 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:10.85,morrisons:0,ms:0,waitrose:0,iceland:12,alliance:8.8}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // members £6.85 until 01/12/26 | iceland offer £8.40 seen 22 Dec, normal price 12.00
   {id:5558, name:"PG Tips 80 Original Tea Bags 232g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.9,morrisons:0,ms:0,waitrose:4.26,iceland:4.4,alliance:4.6}, upd:"21 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov",waitrose:"21 Nov"}}, // Waitrose branch: St Helier 334 (Jason L receipt 21 Nov 09:57): PG TIPS TEA BAGS 80S 4.26
   {id:5559, name:"Douwe Egberts Pure Indulgence Dark Roast 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:7.88,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:5560, name:"Douwe Egberts Pure Gold Medium Roast 190g", cat:"🥤 Drinks", icon:"🥤", prices:{coop:7.88,morrisons:0,ms:0,waitrose:0,iceland:10.5,alliance:11}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
@@ -8204,7 +8204,7 @@ const BASE_PRODUCTS = [
   {id:6521, name:"Viña Sol Original 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:6522, name:"Rock & Roots Organic Verdejo Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:6523, name:"Vavasour Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:6524, name:"The Ned Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:8.8}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:6524, name:"The Ned Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:10.5,morrisons:0,ms:0,waitrose:0,iceland:10.99,alliance:10.99}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £8.80 seen 22 Dec, normal price 10.99 | iceland offer £8.40 seen 22 Dec, normal price 10.99
   {id:6525, name:"McGuigan Single Batch Project Dry Rosé 75cl", cat:"🍷 Wine & Beer", icon:"🌹", prices:{coop:8.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:6526, name:"Co-op Orvieto Classico 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:6527, name:"McGuigan Pinot Grigio 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:8.0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -9221,7 +9221,7 @@ const BASE_PRODUCTS = [
   {id:8167, name:"Le Rosé de Balthazar 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.90,alliance:8.25}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:8168, name:"Ita Rose Prosecco 75cl", cat:"🍷 Wine & Beer", icon:"🥂", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:11.55,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:8169, name:"Dubonnet Aperitif Wine 75cl", cat:"🍷 Wine & Beer", icon:"🍹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:13.65,alliance:14.3}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:8170, name:"De Lange Napoleon Brandy 70cl", cat:"🍷 Wine & Beer", icon:"🍹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:16.8,alliance:17.6}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:8170, name:"De Lange Napoleon Brandy 70cl", cat:"🍷 Wine & Beer", icon:"🍹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:20.99,alliance:20.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £17.60 seen 22 Dec, normal price 20.99 | iceland offer £16.80 seen 22 Dec, normal price 20.99
   {id:8130, name:"Glaceau Smartwater", cat:"🥤 Drinks", icon:"💧", prices:{coop:1.65,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"30 Aug"},
   {id:8131, name:"Morrisons Savers Milk Chocolate", cat:"🥨 Snacks & Treats", icon:"🍫", prices:{coop:0,morrisons:1.05,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"2 Sep"},
   {id:8132, name:"Morrisons Savers Dark Chocolate", cat:"🥨 Snacks & Treats", icon:"🍫", prices:{coop:0,morrisons:1.05,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"2 Sep"},
@@ -9418,9 +9418,9 @@ const BASE_PRODUCTS = [
   {id:8332, name:"Iceland Cheese & Onion Sandwich Filler 250g", cat:"🥗 Deli & Salads", icon:"🍖", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.7,alliance:0}, upd:"11 Nov"},
   {id:8333, name:"Deli Speciale Milano 50g", cat:"🥗 Deli & Salads", icon:"🌭", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:1.2}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8334, name:"Iceland Firecracker Style Sub Melt 100g", cat:"🥗 Deli & Salads", icon:"🍖", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.2,alliance:0}, upd:"11 Nov"},
-  {id:8335, name:"Richmond Minis Pork Sausages 63g", cat:"🥗 Deli & Salads", icon:"🌭", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0.85,alliance:1.8}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland","alliance"]},
+  {id:8335, name:"Richmond Minis Pork Sausages 63g", cat:"🥗 Deli & Salads", icon:"🌭", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.6,alliance:1.8}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland","alliance"]}, // iceland offer £0.85 seen 22 Dec, normal price 1.60
   {id:8336, name:"Iceland Smoked Ham 100g", cat:"🥗 Deli & Salads", icon:"🍖", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.1,alliance:0}, upd:"11 Nov"},
-  {id:8337, name:"Deli Speciale Pepperoni & Mozzarella 90g", cat:"🥗 Deli & Salads", icon:"🌭", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.6,alliance:0}, upd:"11 Nov", oos:["iceland"]},
+  {id:8337, name:"Deli Speciale Pepperoni & Mozzarella 90g", cat:"🥗 Deli & Salads", icon:"🌭", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3,alliance:0}, upd:"11 Nov", oos:["iceland"]}, // iceland offer £1.60 seen 22 Dec, normal price 3.00
   {id:8338, name:"Iceland Tikka Chicken Breast Chunks 150g", cat:"🥗 Deli & Salads", icon:"🍖", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.2,alliance:0}, upd:"11 Nov"},
   {id:8339, name:"Iceland Roast Chick Breast 385g", cat:"🥗 Deli & Salads", icon:"🍖", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.7,alliance:0}, upd:"11 Nov"},
   {id:8340, name:"Iceland Pork & Egg Roll Pm£1 60g", cat:"🥗 Deli & Salads", icon:"🥚", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:0}, upd:"11 Nov"},
@@ -9544,7 +9544,7 @@ const BASE_PRODUCTS = [
   {id:8458, name:"Kinder Maxi King 35g", cat:"🥛 Dairy & Eggs", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.45,alliance:1.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8459, name:"Müller Corner Originals Mississippi Mud Pie Inspired 4 x 124g (496g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.1,alliance:3.85}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
   {id:8460, name:"Munch Bunch Strawberry Yogurt Drink 4 x 90g (360g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.7,alliance:1.8}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:8461, name:"Milkybar White Chocolate Dessert 4 x 65g (260g)", cat:"🥛 Dairy & Eggs", icon:"🍮", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:2.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
+  {id:8461, name:"Milkybar White Chocolate Dessert 4 x 65g (260g)", cat:"🥛 Dairy & Eggs", icon:"🍮", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:2.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // iceland offer £2.40 seen 22 Dec, normal price 2.75
   {id:8462, name:"Smarties Vanilla Flavour Yogurt with Mini Smarties 4 x 107g (428g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.1,alliance:3.25}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8463, name:"Munch Bunch Squashums Yogurt Strawberry 5 x 60g (300g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.1,alliance:2.95}, upd:"21 Nov", upds:{iceland:"11 Nov",alliance:"21 Nov"}}, // Alliance branch: Broad Street, St Helier (Lucy receipt 21 Nov 14:04): Munch Bunch 5 Pack S 2.95 (Squashums assumed; was 3.25)
   {id:8464, name:"Crème Caramel 6 x 100g (600g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.35,alliance:0}, upd:"11 Nov"},
@@ -9570,7 +9570,7 @@ const BASE_PRODUCTS = [
   {id:8484, name:"Light & Free Peach Greek Style Fat Free Yoghurt Multipack 4x115g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.4,alliance:3.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8485, name:"Munch Bunch Double Up Fromage Frais Strawberry Raspberry 4 x 85g (340g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.7,alliance:2.75}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8486, name:"Nomadic Yogurt & Oat Clusters Chocolate & Honeycomb 169g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:0}, upd:"11 Nov"},
-  {id:8487, name:"Rolo Delicious Milk Chocolate & Toffee Dessert 4 x 65g (260g)", cat:"🥛 Dairy & Eggs", icon:"🍮", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:2.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:8487, name:"Rolo Delicious Milk Chocolate & Toffee Dessert 4 x 65g (260g)", cat:"🥛 Dairy & Eggs", icon:"🍮", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.75,alliance:2.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // iceland offer £2.40 seen 22 Dec, normal price 2.75
   {id:8488, name:"Somerset Valley Strawberry Cheesecake 3 x 90g (270g)", cat:"🥛 Dairy & Eggs", icon:"🍮", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.45,alliance:2.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8489, name:"Strings & Things Yollies Yogurt Lollies Strawberry Flavour 4 x 25g (100g)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:2.45}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8490, name:"Peppa Pig Kids Strawberry Fromage Frais 45g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.65,alliance:1.65}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
@@ -9680,7 +9680,7 @@ const BASE_PRODUCTS = [
   {id:8597, name:"Gullón Zero Milk Choc Digestives Slimms 150g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:0}, upd:"11 Nov"},
   {id:8598, name:"Jacob's Cheddars Red Leicester Flavour 150g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.95,alliance:2.1}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:8599, name:"McVitie's Rich Tea 2 x 300g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.1,alliance:4.25}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:8600, name:"McVitie's BN Happy Faces Jam 'n' Cream Biscuits 165g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:0}, upd:"11 Nov"},
+  {id:8600, name:"McVitie's BN Happy Faces Jam 'n' Cream Biscuits 165g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.55,alliance:0}, upd:"11 Nov"}, // iceland offer £1.10 seen 22 Dec, normal price 1.55
   {id:8601, name:"McVitie's Tasties Shorties 300g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"11 Nov"},
   {id:8602, name:"McVitie's Tasties Nice 250g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"11 Nov"},
   {id:8603, name:"McVitie's Tasties Coconut Rings 300g", cat:"🥨 Snacks & Treats", icon:"🍪", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"11 Nov"},
@@ -10304,7 +10304,7 @@ const BASE_PRODUCTS = [
   {id:9222, name:"Warburtons Cheese Toastie 224g", cat:"🧊 Frozen", icon:"🍽️", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:0}, upd:"11 Nov"},
   {id:9223, name:"Warburtons Chicken Bacon Toastie", cat:"🧊 Frozen", icon:"🍽️", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:0}, upd:"11 Nov"},
   {id:9224, name:"Iceland Deep Dish 9 Mini Cheese Pizzas 234g", cat:"🧊 Frozen", icon:"🍕", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:0}, upd:"10 Oct"},
-  {id:9225, name:"Myprotein Wellness Tandoori Chicken Jalfrezi 400g", cat:"🧊 Frozen", icon:"🍛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.2,alliance:0}, upd:"11 Nov"},
+  {id:9225, name:"Myprotein Wellness Tandoori Chicken Jalfrezi 400g", cat:"🧊 Frozen", icon:"🍛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5,alliance:0}, upd:"11 Nov"}, // iceland offer £4.20 seen 22 Dec, normal price 5.00
   {id:9226, name:"Myprotein Four Cheese 2 Omelettes 240g", cat:"🧊 Frozen", icon:"🍽️", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.6,alliance:4.9}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9227, name:"Iceland Sweet & Sour Chicken 375g", cat:"🧊 Frozen", icon:"🍽️", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:9228, name:"Iceland Macaroni Cheese Pasta 400g", cat:"🧊 Frozen", icon:"🍝", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:0}, upd:"11 Nov"},
@@ -10317,7 +10317,7 @@ const BASE_PRODUCTS = [
   {id:9235, name:"Iceland Chicken Jalfrezi 375g", cat:"🧊 Frozen", icon:"🍛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.9,alliance:0}, upd:"11 Nov"},
   {id:9236, name:"Iceland Chicken & Bacon Pasta 400g", cat:"🧊 Frozen", icon:"🍝", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.4,alliance:0}, upd:"11 Nov"},
   {id:9237, name:"Iceland Cheese & Tomato Pasta 400g", cat:"🧊 Frozen", icon:"🍝", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:0}, upd:"11 Nov"},
-  {id:9238, name:"Pataks Lamb Rogan Josh & Rice 400g", cat:"🧊 Frozen", icon:"🍛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.2,alliance:0}, upd:"11 Nov"},
+  {id:9238, name:"Pataks Lamb Rogan Josh & Rice 400g", cat:"🧊 Frozen", icon:"🍛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5,alliance:0}, upd:"11 Nov"}, // iceland offer £4.20 seen 22 Dec, normal price 5.00
   {id:9239, name:"Iceland Minced Beef Hotpot", cat:"🧊 Frozen", icon:"🍽️", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.4,alliance:0}, upd:"11 Nov"},
   {id:9240, name:"Iceland Toad in The Hole 300g", cat:"🧊 Frozen", icon:"🍽️", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0.55,alliance:0}, upd:"11 Nov"},
   {id:9241, name:"Iceland Sweet & Sour Chicken & Rice 400g", cat:"🧊 Frozen", icon:"🍛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:0}, upd:"11 Nov"},
@@ -10495,7 +10495,7 @@ const BASE_PRODUCTS = [
   {id:9412, name:"Cadbury Dairy Milk Chocolate Buttons 4 Pack Multipack 57.6g (4 x 14.4g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:2.1}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9413, name:"Poppets Milk Choc Coated Chewy Toffee 100g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:0}, upd:"11 Nov"},
   {id:9414, name:"Milka Alpine Milk Chocolate Bar 90g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:0}, upd:"11 Nov"},
-  {id:9415, name:"Terrys Chocolate Orange Dark 145g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:2.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:9415, name:"Terrys Chocolate Orange Dark 145g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:3.75}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.50 seen 22 Dec, normal price 3.75
   {id:9416, name:"Cadbury Dairy Milk Little Bar Chocolate 4 Pack Multipack 72g (4 x 18g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:2.1}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9417, name:"Terrys Milk Choc Orange 175g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:2.25}, upd:"27 Nov", upds:{iceland:"11 Nov",alliance:"27 Nov"}}, // Alliance Sand Street (Michelle B receipt 27 Nov 10:43): TERRYS CHOC ORANGE BAL 2.25 (x2)
   {id:9418, name:"Cadbury Snack Chocolate Bar 100g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2,alliance:0}, upd:"11 Nov"},
@@ -10553,7 +10553,7 @@ const BASE_PRODUCTS = [
   {id:9470, name:"Cadbury Twirl Milk Chocolate 5 Pack Multipack 107.5g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:0}, upd:"11 Nov"},
   {id:9471, name:"Cadbury Wispa Chocolate Bar 4 Pack Multipack 94g (4 x 23.5g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.65,alliance:0}, upd:"11 Nov"},
   {id:9472, name:"Daim Chocolate Bar 3 Pack Multipack 84g (3 x 28g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:0}, upd:"11 Nov"},
-  {id:9473, name:"Fry's Chocolate Cream 3 Pack 147g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:1.1}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:9473, name:"Fry's Chocolate Cream 3 Pack 147g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:2.05}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £1.10 seen 22 Dec, normal price 2.05
   {id:9474, name:"Fry's Turkish Delight Chocolate Bar 3 Pack Multipack 153g (3 x 51g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.15,alliance:2.3}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9475, name:"Kellogg's Fruit Winders Apple & Strawberry Flavour 5 x 17g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3,alliance:3.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9476, name:"Treat Stop Minis Creamy & Smooth Milk 100g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"11 Nov"},
@@ -10575,7 +10575,7 @@ const BASE_PRODUCTS = [
   {id:9492, name:"Cadbury Double Decker Chocolate Bar 149.2g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.2,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:9493, name:"Cadbury Flake 99 Chocolate Bars 14 Pack 114g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.55,alliance:0}, upd:"11 Nov"},
   {id:9494, name:"Cadbury Delights Chocolate Salted Caramel 4 Pack Multipack 88g (4 x 22g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.95,alliance:0}, upd:"11 Nov"},
-  {id:9495, name:"After Eight Delightfully Minty Dark Chocolate Thins 300g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:2.98,iceland:3.95,alliance:4.15}, upd:"10 Dec", upds:{iceland:"11 Nov",alliance:"11 Nov",waitrose:"10 Dec"}}, // Waitrose branch: St Helier 334 (Claire E receipt 10 Dec 14:06): AFTER EIGHT 300G 2.98
+  {id:9495, name:"After Eight Delightfully Minty Dark Chocolate Thins 300g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:2.98,iceland:4.5,alliance:4.15}, upd:"10 Dec", upds:{iceland:"11 Nov",alliance:"11 Nov",waitrose:"10 Dec"}}, // Waitrose branch: St Helier 334 (Claire E receipt 10 Dec 14:06): AFTER EIGHT 300G 2.98 | iceland offer £3.95 seen 22 Dec, normal price 4.50
   {id:9496, name:"Celebrations Milk Chocolate Gift Box 185g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.15,alliance:0}, upd:"11 Nov"},
   {id:9497, name:"Raffaello Coconut and Almond Pralines Gift Box 23 Pieces 230g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.3,alliance:7.65}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:9498, name:"Toblerone Truffles Chocolate Gifting Box 180g", cat:"🍫 Confectionery", icon:"🍬", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:6.6,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}}, // special offer £5.25 until 01/12/26
@@ -10873,7 +10873,7 @@ const BASE_PRODUCTS = [
   {id:9794, name:"Co-op Raspberry Pavlova Ice Cream 900ml", cat:"🧊 Frozen", icon:"🍦", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:9795, name:"Co-op Cool & Creamy Rainbow Ice Cream Uni-Cones 4 x 75g (300g)", cat:"🧊 Frozen", icon:"🍦", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // members £2.10 until 17/11/26
   {id:9796, name:"Co-op Chocolate & Salted Caramel Cones 4 x 75g (300g)", cat:"🧊 Frozen", icon:"🍦", prices:{coop:3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // Co-op Millennium Park shopper receipt 6 Nov (Jason L): Cp Choc Cml 4X75g 3.00 // members £2.10 (seen 6 Nov, expiry date unknown) | members £2.10 until 17/11/26
-  {id:9797, name:"Magnum Signature Pistachio Ice Cream Sticks 3x 90 ml", cat:"🧊 Frozen", icon:"🍦", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.15}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £2.90 until 17/11/26
+  {id:9797, name:"Magnum Signature Pistachio Ice Cream Sticks 3x 90 ml", cat:"🧊 Frozen", icon:"🍦", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.75}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £2.90 until 17/11/26 | alliance offer £4.15 seen 22 Dec, normal price 4.75
   {id:9798, name:"Ben & Jerry's Love Nut Hate Ice Cream Tub 465 ML", cat:"🧊 Frozen", icon:"🍦", prices:{coop:6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:9799, name:"McCain Gastro Triple Cooked Chips 600g", cat:"🧊 Frozen", icon:"🍟", prices:{coop:3.89,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.25}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
   {id:9800, name:"McCain Straight Cut Naked Oven Chips 750g", cat:"🧊 Frozen", icon:"🍟", prices:{coop:2.79,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -11413,7 +11413,7 @@ const BASE_PRODUCTS = [
   {id:10326, name:"CK Kids Honey-Roasted Duckoodl 180g", cat:"🥗 Deli & Salads", icon:"🍽️", prices:{coop:3.93,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:10327, name:"Birra Moretti L'Autentica Cans 10 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:13,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £10.00 until 01/12/26
   {id:10328, name:"Peroni Nastro Azzurro 0.0% 4 x 330ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:5.1,alliance:5.3}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 1598
-  {id:10329, name:"Thatchers Zero% Somerset Cider 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:4.95}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 1580
+  {id:10329, name:"Thatchers Zero% Somerset Cider 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:5.29,alliance:4.95}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // merged duplicate rows 1580 | iceland offer £4.75 seen 22 Dec, normal price 5.29
   {id:10330, name:"Kellogg's Rice Krispies Squares Gooey Marshmallow Bars 4 x 28g (112g)", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:2.8,morrisons:0,ms:0,waitrose:0,iceland:2.65,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}, oos:["iceland"]},
   {id:10331, name:"Thorntons Classic 262g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:10,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £7.35 until 01/12/26
   {id:10332, name:"Lindt Swiss Luxury Selection 193g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:12.1,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £9.98 until 01/12/26
@@ -11496,7 +11496,7 @@ const BASE_PRODUCTS = [
   {id:10412, name:"Listerine Fresh Burst Intense Taste Classic Mouthwash 500ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10413, name:"Co-op 24 Wholewheat Biscuits 480g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:10414, name:"Buzzballz Blue Cherry Cocktail Berry Limeade 20cl (13.5% ABV) 200ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
-  {id:10415, name:"Magnum Utopia Ice Cream Sticks Double Cherry 3x 85 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.15}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £2.90 until 17/11/26
+  {id:10415, name:"Magnum Utopia Ice Cream Sticks Double Cherry 3x 85 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.75}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £2.90 until 17/11/26 | alliance offer £4.15 seen 22 Dec, normal price 4.75
   {id:10416, name:"Co-op Winter Tulips each", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10417, name:"The Wanderer Malbec Bold Red Wine 1.5L", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:19,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10418, name:"Tilda Coconut Basmati Rice 250g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.75,morrisons:0,ms:0,waitrose:2.15,iceland:0,alliance:1.85}, upd:"24 Nov", upds:{coop:"10 Oct",alliance:"11 Nov",waitrose:"24 Nov"}}, // Waitrose branch: St Saviour 332 (Jason L receipt 24 Nov 16:05, scan & go): TILDA COCONUT RICE 2.15 x3 (Tilda 2 for 2)
@@ -11504,7 +11504,7 @@ const BASE_PRODUCTS = [
   {id:10420, name:"Kit Kat Chunky Peanut Butter 42g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:1.1}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:10421, name:"Bolands Coconut Creams 200g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov", oos:["coop"]},
   {id:10422, name:"Dr. Oetker Moroccan Almond Extract 35ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.85,morrisons:0,ms:0,waitrose:0,iceland:2.25,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
-  {id:10423, name:"Magnum Double Gold Caramel Billionaire Ice Cream Sticks 3x 85 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.15}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}},
+  {id:10423, name:"Magnum Double Gold Caramel Billionaire Ice Cream Sticks 3x 85 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:2.9,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.75}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // alliance offer £4.15 seen 22 Dec, normal price 4.75
   {id:10424, name:"Cesar Classic Terrine Wet Dog Food tray Rich in Lamb with Chicken in Jelly 150g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:1.7,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £1.26 until 01/12/26
   {id:10425, name:"Stella Artois Belgium 4 x 330ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:5.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10426, name:"Apples - Golden  Delicious x 4 each", cat:"🥦 Fruit & Veg", icon:"🥦", prices:{coop:2.49,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
@@ -11760,7 +11760,7 @@ const BASE_PRODUCTS = [
   {id:10684, name:"RDF Pate Camp Ferm 180G", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:10685, name:"Coca-Cola Original Taste 4 x 330ml Cans", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.69,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // merged duplicate rows 5681
   {id:10686, name:"RDF Sardine Rillettes 125G", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
-  {id:10687, name:"Lindt Lindor Assorted Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:6.6,alliance:6.9}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £5.78 until 01/12/26 | merged dup 2528 "Lindt Lindor Assorted Chocolate Truffles 200g" 3 Dec
+  {id:10687, name:"Lindt Lindor Assorted Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:7.75,alliance:7.75}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £5.78 until 01/12/26 | merged dup 2528 "Lindt Lindor Assorted Chocolate Truffles 200g" 3 Dec | alliance offer £6.90 seen 22 Dec, normal price 7.75 | iceland offer £6.60 seen 22 Dec, normal price 7.75
   {id:10688, name:"Lizi's Naturally Low Sugar Granola Nuts & Seeds 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £2.89 until 01/12/26
   {id:10689, name:"CRF Lemon Syrup 75CL Can 750ml", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.99,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct"},
   {id:10690, name:"Merchant Gourmet Whole Chestnuts 180g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.95}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £2.10 until 01/12/26
@@ -12062,7 +12062,7 @@ const BASE_PRODUCTS = [
   {id:10996, name:"Co-op Hot Honey Sriracha 340g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:2.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10997, name:"Co-op Natural Flavourings Dolly Mixtures 65g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:10998, name:"Co-op Sugar Free Cherry Drops with Menthol 42g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:1.05,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"10 Oct", oos:["coop"]},
-  {id:10999, name:"Lindt Lindor Milk Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:6.6,alliance:6.9}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £5.78 until 01/12/26 | merged dup 2529 "Lindt Lindor Milk Chocolate Truffles 200g" 3 Dec
+  {id:10999, name:"Lindt Lindor Milk Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:7.9,morrisons:0,ms:0,waitrose:0,iceland:7.75,alliance:7.75}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}}, // special offer £5.78 until 01/12/26 | merged dup 2529 "Lindt Lindor Milk Chocolate Truffles 200g" 3 Dec | alliance offer £6.90 seen 22 Dec, normal price 7.75 | iceland offer £6.60 seen 22 Dec, normal price 7.75
   {id:11000, name:"Co-op Build a Burger 65g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0.85,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:11001, name:"Lenor Fabric Conditioner 29 Washes, Summer Breeze 899ml", cat:"🧹 Household", icon:"🧹", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:11002, name:"Lenor Fabric Conditioner 48 Washes, Gold Orchid 1488ml", cat:"🧹 Household", icon:"🧹", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
@@ -12876,7 +12876,7 @@ const BASE_PRODUCTS = [
   {id:11830, name:"Warburtons Gluten Free Tiger Bloomer Original 400g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:11831, name:"Febreze Bin Freshener Starter Kit, 1x Holder + 1x Refill, Citrus Fresh, 4.88ml", cat:"🧹 Household", icon:"🧹", prices:{coop:4.2,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.41 until 01/12/26
   {id:11832, name:"Daz Bio Whites & Colours 1.05kg", cat:"🧹 Household", icon:"🧹", prices:{coop:3.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:11833, name:"Bold PODS® Washing Liquid Capsules 15 Washes, Spring Awakening 15each", cat:"🧹 Household", icon:"🧹", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.4}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £3.65 until 01/12/26
+  {id:11833, name:"Bold PODS® Washing Liquid Capsules 15 Washes, Spring Awakening 15each", cat:"🧹 Household", icon:"🧹", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.5}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £3.65 until 01/12/26 | alliance offer £4.40 seen 22 Dec, normal price 6.50
   {id:11834, name:"Durex Thin Feel 6 Condoms 6s", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:9.5,morrisons:0,ms:0,waitrose:0,iceland:7.2,alliance:7.55}, upd:"11 Nov", upds:{coop:"10 Oct",iceland:"11 Nov",alliance:"11 Nov"}},
   {id:11835, name:"Bold Lavender and Camomile Liquid Laundry Detergent Gel 43 Washes, 1.333l", cat:"🧹 Household", icon:"🧹", prices:{coop:8.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £6.30 until 01/12/26
   {id:11836, name:"Viakal Fresh Scent Limescale Remover Spray 750ml, To Remove Up To 100% Of Limescale", cat:"🧹 Household", icon:"🧹", prices:{coop:5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.65 until 01/12/26
@@ -13021,8 +13021,8 @@ const BASE_PRODUCTS = [
   {id:11979, name:"The Spice Tailor Keralan Coconut Curry 225g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // Co-op branch: Don Street (receipt 10 Nov 13:37, Mary C): Tst Kera Curry 4.15 (The Spice Tailor assumed, same price as the row) | special offer £3.15 until 01/12/26
   {id:11980, name:"Cow & Gate 1 First Baby Milk Formula Liquid Multipack From Birth, 4 x 200ml", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:11981, name:"Cow & Gate Follow-on milk (Liquid) 4x200ml", cat:"🍼 Baby & Child", icon:"🍼", prices:{coop:4.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
-  {id:11982, name:"Lynx Limited Edition FIFA Africa Aerosol Body Spray 250 ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.85}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £3.15 until 20/10/26
-  {id:11983, name:"Lynx Black Aerosol Body Spray 250 ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.85}, upd:"11 Nov", upds:{coop:"11 Nov",alliance:"11 Nov"}}, // special offer £3.15 until 01/12/26
+  {id:11982, name:"Lynx Limited Edition FIFA Africa Aerosol Body Spray 250 ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.5}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // special offer £3.15 until 20/10/26 | alliance offer £3.85 seen 22 Dec, normal price 5.50
+  {id:11983, name:"Lynx Black Aerosol Body Spray 250 ml", cat:"💊 Health & Beauty", icon:"💊", prices:{coop:6.3,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.5}, upd:"11 Nov", upds:{coop:"11 Nov",alliance:"11 Nov"}}, // special offer £3.15 until 01/12/26 | alliance offer £3.85 seen 22 Dec, normal price 5.50
   {id:11984, name:"The Spice Tailor Original Tikka Masala 300g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:4.15,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"}, // special offer £3.15 until 01/12/26
   {id:11985, name:"Green Giant Naturally Sweet 198g", cat:"🍝 Pantry", icon:"🥫", prices:{coop:1.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"11 Nov"},
   {id:11986, name:"Blue Riband Hazelnut 6 x 18g (108g)", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:1.4,morrisons:0,ms:0,waitrose:0,iceland:1.35,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}, oos:["iceland"]},
@@ -13623,7 +13623,7 @@ const BASE_PRODUCTS = [
   {id:12588, name:"Balconi Italian Sponge Slices Cocoa Cream 280g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.65,alliance:0}, upd:"11 Nov"},
   {id:12589, name:"Brompton House Deep Filled Apple Puffs 3 x 50g (150g)", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"11 Nov"},
   {id:12590, name:"Brompton House Coconut Macaroons 4 x 33.5g (134g)", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"11 Nov"},
-  {id:12591, name:"San Miguel Alcohol Free Beer 4 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:4.5,alliance:4.75}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov",coop:"11 Nov"}}, // merged duplicate rows 1581 | 4 Dec: Co-op 5.25 from feed 11 Nov (San Miguel Alcohol Free Beer 4 x 330ml); was guessed 5.25
+  {id:12591, name:"San Miguel Alcohol Free Beer 4 x 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:5.25,morrisons:0,ms:0,waitrose:0,iceland:5.29,alliance:5.29}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov",coop:"11 Nov"}}, // merged duplicate rows 1581 | 4 Dec: Co-op 5.25 from feed 11 Nov (San Miguel Alcohol Free Beer 4 x 330ml); was guessed 5.25 | alliance offer £4.75 seen 22 Dec, normal price 5.29 | iceland offer £4.50 seen 22 Dec, normal price 5.29
   {id:12592, name:"Kopparberg Alcohol-Free Premium Cider with Strawberry & Lime 500ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:2.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:12593, name:"Beck's Blue Alcohol Free Beer Bottles 6x275ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.25,alliance:0}, upd:"11 Nov"}, // merged duplicate rows 1587
   {id:12594, name:"Sharp's Brewery Co Doom Bar Zero Alcohol-Free Beer 500ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.35,alliance:0}, upd:"11 Nov"},
@@ -14179,7 +14179,7 @@ const BASE_PRODUCTS = [
   {id:13156, name:"Happy Birthday Bottle Bag", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.55,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:13157, name:"10\" Come On England Party Balloons", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.35,alliance:1.4}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["alliance"]},
   {id:13158, name:"England Car Flag", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0.85,alliance:0}, upd:"11 Nov"},
-  {id:13159, name:"Daewoo Dual Air Fryer 9ltr Each", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:61.95,alliance:64.9}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
+  {id:13159, name:"Daewoo Dual Air Fryer 9ltr Each", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:100,alliance:64.9}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]}, // iceland offer £61.95 seen 22 Dec, normal price 100.00
   {id:13160, name:"Scottish Flag std", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.7,alliance:0}, upd:"11 Nov"},
   {id:13161, name:"Cadbury Dairy Milk Chocolate Bar 7 Pack Multipack 190.4g (7 x 27x2g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.15,alliance:0}, upd:"11 Nov"},
   {id:13162, name:"Mars Twix Crispy Rolls 112.5 5pk", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.35,alliance:2.45}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
@@ -14190,11 +14190,11 @@ const BASE_PRODUCTS = [
   {id:13168, name:"American Mars 51g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.1,alliance:1.1}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:13169, name:"MILKYBAR Advent Calendar 85g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:3.7,morrisons:0,ms:0,waitrose:0,iceland:3,alliance:0}, upd:"11 Nov", upds:{coop:"11 Nov",iceland:"11 Nov"}},
   {id:13170, name:"Milky Way Milk Chocolate Advent Calendar 110g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.35,alliance:0}, upd:"11 Nov"},
-  {id:13171, name:"Lindt Lindor Pistachio Milk Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.6,alliance:6.9}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // merged dup 2525 "Lindt Lindor Pistachio Milk Chocolate Truffles 200g" 3 Dec
+  {id:13171, name:"Lindt Lindor Pistachio Milk Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.75,alliance:6.9}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // merged dup 2525 "Lindt Lindor Pistachio Milk Chocolate Truffles 200g" 3 Dec | iceland offer £6.60 seen 22 Dec, normal price 7.75
   {id:13172, name:"Celebrations Milk Chocolate Gift Box 163g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.45,alliance:0}, upd:"11 Nov"},
   {id:13173, name:"Cadbury Roses Pralines 240g", cat:"🍫 Confectionery", icon:"🎁", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.55,alliance:5.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:13174, name:"Cadbury Heroes Pralines 240g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:5.25,alliance:0}, upd:"11 Nov"},
-  {id:13175, name:"Lindt Lindor Salted Caramel Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.6,alliance:6.9}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // merged dup 2530 "Lindt Lindor Salted Caramel Chocolate Truffles 200g" 3 Dec
+  {id:13175, name:"Lindt Lindor Salted Caramel Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.75,alliance:7.75}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // merged dup 2530 "Lindt Lindor Salted Caramel Chocolate Truffles 200g" 3 Dec | alliance offer £6.90 seen 22 Dec, normal price 7.75 | iceland offer £6.60 seen 22 Dec, normal price 7.75
   {id:13176, name:"Lindt LINDOR Strawberries & Cream Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.25,alliance:8.65}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13177, name:"QUALITY STREET MATCHMKR ORNG", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.3,alliance:1.85}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["alliance"]},
   {id:13178, name:"Bebeto Wacky Sticks Soft Sweets Strawberry 180g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.4,alliance:0}, upd:"11 Nov"},
@@ -14268,7 +14268,7 @@ const BASE_PRODUCTS = [
   {id:13247, name:"Canaletto Pinot Grigio Delle Venezie Doc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:8.8}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13248, name:"PEMO Montepulciano D'Abruzzo 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:10.5,alliance:11}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13249, name:"Voluntè Montepulciano d' Abruzzo 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:0}, upd:"11 Nov", oos:["iceland"]},
-  {id:13250, name:"Mcguigan Bin Red Still Red Wine 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:5.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:13250, name:"Mcguigan Bin Red Still Red Wine 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.4,alliance:7.99}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £5.50 seen 22 Dec, normal price 7.99
   {id:13251, name:"Namaqua Smooth Dry 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.85,alliance:7.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13252, name:"Paul Mas Syrah 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.45,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:13253, name:"La Vieille Ferme Red Wine 1.5L", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:18.9,alliance:0}, upd:"11 Nov", oos:["iceland"]},
@@ -14281,7 +14281,7 @@ const BASE_PRODUCTS = [
   {id:13260, name:"Kylie Minogue Prosecco D.O.C. 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:11.55,alliance:12.1}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13261, name:"Laurent-Perrier Champagne Cuvée Rosé Brut 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:84,alliance:88}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:13262, name:"Bucks Fizz Sparkling Cocktail 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4,alliance:0}, upd:"11 Nov"},
-  {id:13263, name:"Mionetto Prosecco DOC Treviso Brut 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.35,alliance:0}, upd:"11 Nov"},
+  {id:13263, name:"Mionetto Prosecco DOC Treviso Brut 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:10.99,alliance:0}, upd:"11 Nov"}, // iceland offer £7.35 seen 22 Dec, normal price 10.99
   {id:13264, name:"Cherry Bucks Fizz Sparkling Cocktail 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4,alliance:0}, upd:"11 Nov"},
   {id:13265, name:"Smirnoff No. 21 Vodka 20cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.25,alliance:9.7}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13266, name:"Smirnoff No. 21 Vodka 5cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.45,alliance:3.6}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
@@ -14678,7 +14678,7 @@ const BASE_PRODUCTS = [
   {id:13668, name:"Evian Natural Mineral Water 6 x 50cl", cat:"🥤 Drinks", icon:"🥤", prices:{coop:3.4,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}, oos:["alliance"]}, // merged duplicate rows 5757
   {id:13669, name:"Evian Natural Mineral Water 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.65}, upd:"11 Nov"},
   {id:13670, name:"Volvic Touch of Mango Passion 1.5L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"11 Nov"},
-  {id:13671, name:"Voss Plus 500ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.1}, upd:"11 Nov"},
+  {id:13671, name:"Voss Plus 500ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.5}, upd:"11 Nov"}, // alliance offer £1.10 seen 22 Dec, normal price 1.50
   {id:13672, name:"Waitrose Indian Tonic Water S/free 1ltr", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.3}, upd:"15 Oct"},
   {id:13673, name:"Waitrose Indian Tonic Water 1ltr", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.3}, upd:"11 Nov"},
   {id:13674, name:"Highland Spring Sparkling Spring Water 6 X 1 Litre", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.25}, upd:"11 Nov", oos:["alliance"]},
@@ -14695,7 +14695,7 @@ const BASE_PRODUCTS = [
   {id:13685, name:"Waitrose Sparkling Lemon & Lime Flavoured Spring Water 1 Litre", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.3}, upd:"11 Nov"},
   {id:13686, name:"Waitrose Essentials Sparkling Natural Mineral Water 6 x 500ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.2}, upd:"11 Nov"}, // merged dup 18083 "Waitrose Essential Sparkling Natural Mineral Water 6 x 500ml" 3 Dec
   {id:13687, name:"Buxton Still Natural Mineral Water 8 x 500ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.7}, upd:"11 Nov", oos:["alliance"]},
-  {id:13688, name:"Innocent Orange Jce Smooth", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.1}, upd:"11 Nov"},
+  {id:13688, name:"Innocent Orange Jce Smooth", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"11 Nov"}, // alliance offer £3.10 seen 22 Dec, normal price 3.75
   {id:13689, name:"Waitrose Smooth Orange Juice 1.75l", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.6}, upd:"11 Nov"},
   {id:13690, name:"Simplee Aloe Vera Immunity with Bits 500ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"11 Nov"},
   {id:13691, name:"Mockingbird Raw Press Raw Boost Virgin Smoothie 250ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.25}, upd:"11 Nov"},
@@ -14716,7 +14716,7 @@ const BASE_PRODUCTS = [
   {id:13706, name:"Dr Witt Premium Multivitamin Immunity 1L", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.1}, upd:"11 Nov"},
   {id:13707, name:"innocent apple & mango juice 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:1.95,alliance:2.55}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13708, name:"Innocent Apple & Raspberry Juice 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:2.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
-  {id:13709, name:"Innocent Apple Juice 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.1}, upd:"11 Nov"},
+  {id:13709, name:"Innocent Apple Juice 750ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.75}, upd:"11 Nov"}, // alliance offer £3.10 seen 22 Dec, normal price 3.75
   {id:13710, name:"innocent apple juice 330ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.1,alliance:2.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:13711, name:"Innocent Mangoes, Apples & Passion Fruits Fruit Smoothie 250ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.75}, upd:"11 Nov"},
   {id:13712, name:"Innocent Strawberries, Bananas & Apples Smoothie 250ml", cat:"🥤 Drinks", icon:"🥤", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.75}, upd:"11 Nov"},
@@ -14825,7 +14825,7 @@ const BASE_PRODUCTS = [
   {id:13816, name:"Snack a Jacks Salt & Vinegar Sharing Rice Cakes Crisps 117g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.3}, upd:"11 Nov"},
   {id:13817, name:"Jacobs Cracker Crisps Sour Cream & Chive 150g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"11 Nov"},
   {id:13818, name:"Manomasa Chipotle & Lime 140g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.55}, upd:"11 Nov"},
-  {id:13819, name:"Tyrrells Black Garlic & Sour Cream 135g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"11 Nov"},
+  {id:13819, name:"Tyrrells Black Garlic & Sour Cream 135g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.75}, upd:"11 Nov"}, // alliance offer £2.15 seen 22 Dec, normal price 2.75
   {id:13820, name:"Mister Free'd Tortilla Chips Avocado Guacamole Flavour 135g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.6}, upd:"11 Nov"},
   {id:13821, name:"Eat Real Lentil Chips with Punchy Chilli and Lively Lemon 95g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.1}, upd:"11 Nov", oos:["alliance"]},
   {id:13822, name:"Pringles Smokey Bacon Flavour Sharing Crisps 165g", cat:"🥨 Snacks & Treats", icon:"🥨", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.45}, upd:"11 Nov"},
@@ -15027,7 +15027,7 @@ const BASE_PRODUCTS = [
   {id:14022, name:"Terry's Caramel Flavoured Milk Chocolate 145g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.5}, upd:"15 Oct"},
   {id:14023, name:"Booja-Booja Hazelnut Crunch Chocolate Truffles 92g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.35}, upd:"11 Nov"},
   {id:14024, name:"Thorntons Continental Collection 264g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:12.1}, upd:"11 Nov"},
-  {id:14025, name:"Lindt Lindor Dark Mint Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.9}, upd:"11 Nov"},
+  {id:14025, name:"Lindt Lindor Dark Mint Chocolate Truffles Box 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7.75}, upd:"11 Nov"}, // alliance offer £6.90 seen 22 Dec, normal price 7.75
   {id:14026, name:"Waitrose Wine Gums 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"11 Nov"},
   {id:14027, name:"Waitrose  Fruit Jellies Sweets 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"11 Nov"},
   {id:14028, name:"Waitrose Fruit Pastilles 200g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.15}, upd:"11 Nov"},
@@ -15427,7 +15427,7 @@ const BASE_PRODUCTS = [
   {id:14423, name:"Cadbury Dairy Milk with Mini Eggs 75g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.75}, upd:"11 Nov"},
   {id:14424, name:"Fage Total 0% Fat Natural Fat Free Greek Recipe Strained Yoghurt 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.4}, upd:"11 Nov"},
   {id:14425, name:"Lancashire Greek Yoghurt 1kg", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.85,alliance:4.1}, upd:"15 Oct", upds:{iceland:"10 Oct",alliance:"15 Oct"}, oos:["iceland"]}, // merged duplicate rows 12944
-  {id:14426, name:"Lindahls Kvarg Vanilla 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.4}, upd:"11 Nov"},
+  {id:14426, name:"Lindahls Kvarg Vanilla 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.75}, upd:"11 Nov"}, // alliance offer £1.40 seen 22 Dec, normal price 1.75
   {id:14427, name:"LINDHAHL KVARG PEACH AND PASSIONFRUIT 150G", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.95}, upd:"11 Nov"},
   {id:14428, name:"Longley Farm Blueberry Yogurt 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.1}, upd:"11 Nov"},
   {id:14429, name:"Longley Farm Mandarin Yogurt 150g", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.1}, upd:"11 Nov"},
@@ -16242,7 +16242,7 @@ const BASE_PRODUCTS = [
   {id:15246, name:"Magnum Mini Double Caramel Almond Gold Caramel Billionaire 6 x 330ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.1}, upd:"11 Nov"},
   {id:15247, name:"Kinder Chocolate Ice Cream 152g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.95}, upd:"11 Nov"},
   {id:15248, name:"Heartbrand Haribo Ice Cream Push-Up 4x 85 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.3}, upd:"11 Nov"},
-  {id:15249, name:"Magnum Utopia Ice Cream Sticks Double Hazelnut 3x 85ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.15}, upd:"11 Nov"},
+  {id:15249, name:"Magnum Utopia Ice Cream Sticks Double Hazelnut 3x 85ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.75}, upd:"11 Nov"}, // alliance offer £4.15 seen 22 Dec, normal price 4.75
   {id:15250, name:"Magnum  Ice Cream Sticks Salted Caramel 3x 100 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.25}, upd:"11 Nov"},
   {id:15251, name:"Kinder Bueno White Ice Cream Cones 248g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.9}, upd:"11 Nov"},
   {id:15252, name:"Rowntree's Watermelon 4 x 67g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.5}, upd:"11 Nov"},
@@ -16253,7 +16253,7 @@ const BASE_PRODUCTS = [
   {id:15257, name:"Magnum Mini Ice Cream Sticks Classic, Almond & White Chocolate 6x 55ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:5.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.1}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}}, // merged duplicate rows 11028
   {id:15258, name:"Heartbrand Calippo Strawberry Ice Lolly 105 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.8}, upd:"11 Nov", oos:["alliance"]}, // alliance offer £0.9 seen 11 Nov
   {id:15259, name:"Heartbrand Haribo Push-Up Ice Cream Push-Up 85ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.2}, upd:"11 Nov"}, // alliance offer £1.1 seen 11 Nov
-  {id:15260, name:"Magnum Signature Peach Ice Cream Sticks 3x 90 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.15}, upd:"11 Nov"},
+  {id:15260, name:"Magnum Signature Peach Ice Cream Sticks 3x 90 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.75}, upd:"11 Nov"}, // alliance offer £4.15 seen 22 Dec, normal price 4.75
   {id:15261, name:"Heartbrand Calippo Orange Ice Lolly 105ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.8}, upd:"11 Nov"}, // alliance offer £0.9 seen 11 Nov
   {id:15262, name:"Heartbrand Mini Milk Ice Cream Lolly Vanilla 35 ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1}, upd:"11 Nov"}, // alliance offer £0.5 seen 11 Nov
   {id:15263, name:"Rowntree's Fruit Pastilles Ice Lollies 65ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.55}, upd:"11 Nov"}, // alliance offer £0.8 seen 11 Nov
@@ -16579,7 +16579,7 @@ const BASE_PRODUCTS = [
   {id:15584, name:"Dead Man's Fingers Cherry Rum Cola 250ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.6}, upd:"11 Nov"},
   {id:15585, name:"Deads Mans Fingers Strawberry Tequila 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:27.5}, upd:"11 Nov", oos:["alliance"]},
   {id:15586, name:"Courvoisier VS Cognac 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:39.6}, upd:"11 Nov", oos:["alliance"]},
-  {id:15588, name:"Martini Extra Dry Vermouth 75cL", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"},
+  {id:15588, name:"Martini Extra Dry Vermouth 75cL", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:13.99}, upd:"11 Nov"}, // alliance offer £11.00 seen 22 Dec, normal price 13.99
   {id:15590, name:"Baileys Original Irish Cream 5cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.45,alliance:3.6}, upd:"11 Nov", upds:{iceland:"10 Oct",alliance:"11 Nov"}, oos:["iceland"]}, // merged duplicate rows 1642
   {id:15591, name:"el Jimador Blanco Tequila 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:33}, upd:"11 Nov", oos:["alliance"]},
   {id:15592, name:"Croft Particular Sherry 1000ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:19.25}, upd:"11 Nov"},
@@ -16622,8 +16622,8 @@ const BASE_PRODUCTS = [
   {id:15631, name:"Freixenet Cordon Rosado Seco Cava Rosé 20cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.4}, upd:"11 Nov"},
   {id:15632, name:"Most Wanted Sauvignon Blanc 187ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.6}, upd:"11 Nov"},
   {id:15633, name:"When in Rome Pinot Grigio White Wine 18.7cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.25}, upd:"17 Nov", oos:["alliance"]}, // Alliance branch: Broad Street (Mary C receipt 17 Nov 17:10): WHEN IN ROME PINOT G 3 @ 3.25 (impulse wines 3 for £7.00 not stored)
-  {id:15634, name:"Yellow Tail Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7.5}, upd:"11 Nov"},
-  {id:15635, name:"Yellow Tail Jammy White Roo 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7.5}, upd:"11 Nov"},
+  {id:15634, name:"Yellow Tail Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:8.49}, upd:"11 Nov"}, // alliance offer £7.50 seen 22 Dec, normal price 8.49
+  {id:15635, name:"Yellow Tail Jammy White Roo 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:8.79}, upd:"11 Nov"}, // alliance offer £7.50 seen 22 Dec, normal price 8.79
   {id:15638, name:"Oyster Bay Marlborough Chardonnay 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:12.1,alliance:12.65}, upd:"11 Nov", upds:{iceland:"10 Oct",alliance:"11 Nov"}}, // merged duplicate rows 1396
   {id:15640, name:"La Vieille Ferme White 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov", upds:{alliance:"11 Nov"}}, // merged duplicate rows 1400 | 5 Dec: guessed Iceland price 10.50 removed (no same-size match on Snappy Shopper Iceland 5 Dec)
   {id:15641, name:"Cave De Lugny Macon-villages 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:14.7,alliance:15.4}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"15 Oct"}, oos:["iceland"]},
@@ -16638,7 +16638,7 @@ const BASE_PRODUCTS = [
   {id:15650, name:"All Good Things Marlborough Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:12.1}, upd:"11 Nov"},
   {id:15651, name:"Waitrose Vinho Verde 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.35}, upd:"11 Nov", oos:["alliance"]},
   {id:15652, name:"Waitrose Prosecco 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"}, // alliance offer £6.6 seen 11 Nov
-  {id:15653, name:"Waitrose Pinot Grigio Veneto 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.1}, upd:"11 Nov"},
+  {id:15653, name:"Waitrose Pinot Grigio Veneto 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7.99}, upd:"11 Nov"}, // alliance offer £6.10 seen 22 Dec, normal price 7.99
   {id:15654, name:"Jean Chanussot Chablis 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:20.9}, upd:"11 Nov"},
   {id:15655, name:"Waitrose Crisp Floral Italian White 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.6}, upd:"11 Nov", oos:["alliance"]},
   {id:15656, name:"Luis Felipe Edwards Bin 17 Sauvignon Blanc 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10.45}, upd:"11 Nov"},
@@ -16657,9 +16657,9 @@ const BASE_PRODUCTS = [
   {id:15670, name:"Sir Ian Botham Wines, Botham 76 Series Chardonnay 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10.45}, upd:"11 Nov", oos:["alliance"]},
   {id:15671, name:"The Hedonist Shiraz 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:17.6}, upd:"11 Nov"},
   {id:15672, name:"La Vieille Ferme Red 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"},
-  {id:15675, name:"Beefsteak Club Malbec 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.75,alliance:7.15}, upd:"11 Nov", upds:{iceland:"10 Oct",alliance:"11 Nov"}}, // merged duplicate rows 8163
+  {id:15675, name:"Beefsteak Club Malbec 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.75,alliance:9.29}, upd:"11 Nov", upds:{iceland:"10 Oct",alliance:"11 Nov"}}, // merged duplicate rows 8163 | alliance offer £7.15 seen 22 Dec, normal price 9.29
   {id:15676, name:"Esprit De Puisseguin Puisseguin Saint-emilion 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:17.1}, upd:"11 Nov"},
-  {id:15677, name:"Campo Viejo Tempranillo 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.75,alliance:7.7}, upd:"11 Nov", upds:{iceland:"10 Oct",alliance:"11 Nov"}}, // merged duplicate rows 1445
+  {id:15677, name:"Campo Viejo Tempranillo 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.75,alliance:9.29}, upd:"11 Nov", upds:{iceland:"10 Oct",alliance:"11 Nov"}}, // merged duplicate rows 1445 | alliance offer £7.70 seen 22 Dec, normal price 9.29
   {id:15678, name:"Melini Riserva Chianti D.O.C.G. 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:10,alliance:10.45}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}, oos:["iceland"]},
   {id:15679, name:"Calvet Reserve Bordeaux Merlot Cabernet Sauvignon 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov", oos:["alliance"]},
   {id:15680, name:"Beefsteak Club Reserve Malbec 2.25 Litres", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:26.4}, upd:"11 Nov"},
@@ -16712,7 +16712,7 @@ const BASE_PRODUCTS = [
   {id:15731, name:"Lambrini Strawberry 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.95}, upd:"11 Nov", oos:["alliance"]},
   {id:15732, name:"Jack Rabbit Shiraz 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:8.95,alliance:9.35}, upd:"11 Nov", upds:{iceland:"10 Oct",alliance:"11 Nov"}}, // merged duplicate rows 1470
   {id:15733, name:"Echo Falls Fruits Sour Apple 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.5}, upd:"15 Oct"},
-  {id:15734, name:"Echo Falls Blue Raspberry Fruit Fusion 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.5}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}, oos:["alliance"]}, // merged duplicate rows 6290
+  {id:15734, name:"Echo Falls Blue Raspberry Fruit Fusion 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:6.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7.99}, upd:"11 Nov", upds:{coop:"10 Oct",alliance:"11 Nov"}, oos:["alliance"]}, // merged duplicate rows 6290 | alliance offer £5.50 seen 22 Dec, normal price 7.99
   {id:15735, name:"San Leo Garganega 20cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.6}, upd:"11 Nov"},
   {id:15736, name:"San Leo Prosecco D.o.c. Vino Spumante 200ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.6}, upd:"15 Oct"},
   {id:15737, name:"Laurent-Perrier La Cuvée NV Champagne 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:50,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:60.5}, upd:"11 Nov", upds:{coop:"11 Nov",alliance:"11 Nov"}}, // special offer £37.00 until 24/11/26
@@ -18270,7 +18270,7 @@ const BASE_PRODUCTS = [
   {id:17620, name:"Cadbury Twirl Orange Chocolate 3 Pack Multipack 129 g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.3,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17621, name:"Kitkat Milk & White Chunky Funky Bars 4 x 32g (125g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17622, name:"Mars Caramel, Nougat & Milk Chocolate Bars Multipack 4 x 39.4g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.9,alliance:0}, upd:"11 Nov", oos:["iceland"]},
-  {id:17623, name:"Walnut Whip  6 x 30g (180g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.15,alliance:0}, upd:"11 Nov"},
+  {id:17623, name:"Walnut Whip  6 x 30g (180g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:0}, upd:"11 Nov"}, // iceland offer £4.15 seen 22 Dec, normal price 4.75
   {id:17624, name:"Lindt Teddy Christmas Milk Chocolate 5 x 50g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:0}, upd:"11 Nov"},
   {id:17625, name:"Kinder 6 x 15g (90g)", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.4,alliance:2.5}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
   {id:17626, name:"CADBURY BISCOFF BAUBLE 3PK PS", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.5,alliance:2.6}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
@@ -18296,7 +18296,7 @@ const BASE_PRODUCTS = [
   {id:17646, name:"Maltesers Milk Chocolate Box 185g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.15,alliance:0}, upd:"11 Nov"},
   {id:17647, name:"Dairy Box The Classic Collection 160g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.1,alliance:0}, upd:"11 Nov"},
   {id:17648, name:"CADBURY DAIRY MILK CHUNK POUCH PS", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.75,alliance:4.95}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
-  {id:17649, name:"MALTESERS WHITE 88G BOX", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.3,alliance:2.4}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}},
+  {id:17649, name:"MALTESERS WHITE 88G BOX", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.15,alliance:3.15}, upd:"11 Nov", upds:{iceland:"11 Nov",alliance:"11 Nov"}}, // alliance offer £2.40 seen 22 Dec, normal price 3.15 | iceland offer £2.30 seen 22 Dec, normal price 3.15
   {id:17650, name:"Maltesers & Friends Large Selection Box 196g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:4.45,alliance:0}, upd:"11 Nov"},
   {id:17651, name:"Galaxy Smooth Milk Chocolate Christmas Advent Calendar 110g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.35,alliance:0}, upd:"11 Nov"},
   {id:17652, name:"Maltesers Reindeer Advent Calendar 108g", cat:"🍫 Confectionery", icon:"🍫", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:3.35,alliance:0}, upd:"11 Nov"},
@@ -18384,8 +18384,8 @@ const BASE_PRODUCTS = [
   {id:17735, name:"Oyster Bay Marlborough Chardonnay 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:12.1,alliance:0}, upd:"11 Nov"},
   {id:17736, name:"Villa Maria Private Bin Pinot Grigio Marlborough 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:11.55,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17737, name:"Jam Shed Malbec 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:10,alliance:0}, upd:"11 Nov"},
-  {id:17738, name:"Beefsteak Club Malbec 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.85,alliance:0}, upd:"11 Nov"},
-  {id:17739, name:"Campo Viejo Tempranillo 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:7.35,alliance:0}, upd:"11 Nov"},
+  {id:17738, name:"Beefsteak Club Malbec 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.29,alliance:0}, upd:"11 Nov"}, // iceland offer £6.85 seen 22 Dec, normal price 9.29
+  {id:17739, name:"Campo Viejo Tempranillo 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:9.29,alliance:0}, upd:"11 Nov"}, // iceland offer £7.35 seen 22 Dec, normal price 9.29
   {id:17740, name:"Blossom Hill Soft & Fruity Red Wine 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.85,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17741, name:"Kumala Cape Classic Red Wine 750ml", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:6.3,alliance:0}, upd:"11 Nov", oos:["iceland"]},
   {id:17742, name:"De Vina Non-Alcoholic Sparkling Red Grape Drink 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:2.65,alliance:0}, upd:"11 Nov"},
@@ -18421,9 +18421,9 @@ const BASE_PRODUCTS = [
   {id:17773, name:"Waitrose Free From Millionaire's Brownie Tarts 195g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.25}, upd:"11 Nov"},
   {id:17774, name:"Waitrose Free From 4 Iced Fruit Cake Slices 210g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.25}, upd:"11 Nov"},
   {id:17777, name:"Genius 6 Scotch Pancakes", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.1}, upd:"11 Nov", oos:["alliance"]},
-  {id:17778, name:"Waitrose Long Stem Sorbet Roses", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:8}, upd:"11 Nov"},
-  {id:17779, name:"Waitrose Long Stem Pastel Roses", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:8}, upd:"11 Nov"},
-  {id:17780, name:"Waitrose Long Stem Bright Roses", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:8}, upd:"11 Nov"},
+  {id:17778, name:"Waitrose Long Stem Sorbet Roses", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov"}, // alliance offer £8.00 seen 22 Dec, normal price 10.00
+  {id:17779, name:"Waitrose Long Stem Pastel Roses", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov"}, // alliance offer £8.00 seen 22 Dec, normal price 10.00
+  {id:17780, name:"Waitrose Long Stem Bright Roses", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10}, upd:"11 Nov"}, // alliance offer £8.00 seen 22 Dec, normal price 10.00
   {id:17781, name:"Rose And Lily Bouquet", cat:"💐 Fresh Flowers", icon:"💐", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:16}, upd:"11 Nov", oos:["alliance"]},
   {id:17782, name:"Waitrose 6 Month Matured Christmas Pudding 400g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.8}, upd:"11 Nov"},
   {id:17783, name:"Waitrose Classic Panettone 750g", cat:"🍞 Bread & Bakery", icon:"🍞", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:15.95}, upd:"11 Nov"},
@@ -18631,7 +18631,7 @@ const BASE_PRODUCTS = [
   {id:18008, name:"Waitrose No.1 Santa Domingo Choc Ice 480ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.95}, upd:"11 Nov", oos:["alliance"]},
   {id:18009, name:"Magnum  Ice Cream Sticks Classic 3 x 100ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.85}, upd:"11 Nov"},
   {id:18010, name:"Cornetto Mint Ice Cream Cone 6 Pack", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.9}, upd:"11 Nov", oos:["alliance"]},
-  {id:18011, name:"Walls Twister Pineapple 80ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0.9}, upd:"11 Nov"},
+  {id:18011, name:"Walls Twister Pineapple 80ml", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:1.6}, upd:"11 Nov"}, // alliance offer £0.90 seen 22 Dec, normal price 1.60
   {id:18012, name:"itsu 12 Chicken Gyoza Dinner Dumplings 240g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:5.8}, upd:"11 Nov"},
   {id:18013, name:"Waitrose Pepperoni Pizza 413g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7}, upd:"11 Nov"},
   {id:18014, name:"Waitrose Stonebaked Margherita Pizza 410g", cat:"🧊 Frozen", icon:"🧊", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7}, upd:"11 Nov", oos:["alliance"]},
@@ -18705,7 +18705,7 @@ const BASE_PRODUCTS = [
   {id:18091, name:"Waitrose Complete Balance Chicken & Veg 950g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.1}, upd:"11 Nov"},
   {id:18092, name:"Forthglade Adult Sardines Dog Meal 395g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.55}, upd:"11 Nov"},
   {id:18093, name:"Pedigree Jumbone Adult Medium Dog Treat Chicken & Lamb 2 Chews 180g", cat:"🐾 Pet Care", icon:"🐾", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:2.5}, upd:"11 Nov", oos:["alliance"]},
-  {id:18094, name:"Andrex Family Soft Toilet Tissue Standard Rolls, 16 Rolls", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.6}, upd:"11 Nov"},
+  {id:18094, name:"Andrex Family Soft Toilet Tissue Standard Rolls, 16 Rolls", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.5}, upd:"11 Nov"}, // alliance offer £6.60 seen 22 Dec, normal price 9.50
   {id:18095, name:"Waitrose Essential Ultra Soft Bathroom Tissue 6 Xl Mega Rolls", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.95}, upd:"11 Nov"},
   {id:18099, name:"Waitrose Tie Handle Extra Strong Refuse Bags 15s", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:4.95}, upd:"11 Nov"},
   {id:18100, name:"Waitrose 30 Tie Handle Swing Bin Liners 30pk", cat:"🧹 Household", icon:"🧹", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.85}, upd:"11 Nov"},
@@ -18751,12 +18751,12 @@ const BASE_PRODUCTS = [
   {id:18156, name:"Waitrose Amontillado Sherry 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"},
   {id:18157, name:"Tia Maria Cold Brew Coffee Liqueur 70cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:27.5}, upd:"11 Nov", oos:["alliance"]},
   {id:18160, name:"Yellow Tail Pinot Grigio 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.35}, upd:"11 Nov"},
-  {id:18161, name:"Villa Maria Private Bin Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:7.7}, upd:"11 Nov"},
+  {id:18161, name:"Villa Maria Private Bin Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:10.99}, upd:"11 Nov"}, // alliance offer £7.70 seen 22 Dec, normal price 10.99
   {id:18162, name:"Oyster Bay Marlborough Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:12.65}, upd:"11 Nov"},
-  {id:18163, name:"Waitrose No.1 De Grendel Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"},
+  {id:18163, name:"Waitrose No.1 De Grendel Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:13.49}, upd:"11 Nov"}, // alliance offer £11.00 seen 22 Dec, normal price 13.49
   {id:18164, name:"Waitrose White Burgundy Chardonnay 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:15.4}, upd:"11 Nov"},
   {id:18165, name:"Waitrose Pinot Grigio Bib 1.5ltr", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:12.1}, upd:"11 Nov"},
-  {id:18166, name:"Waitrose No1 Cederberg Chenin Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"},
+  {id:18166, name:"Waitrose No1 Cederberg Chenin Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:12.49}, upd:"11 Nov"}, // alliance offer £11.00 seen 22 Dec, normal price 12.49
   {id:18167, name:"Waitrose New Zealand Sauvignon Blanc 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"},
   {id:18168, name:"Waitrose Muscadet 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.35}, upd:"11 Nov"},
   {id:18169, name:"Waitrose German Dry Riesling 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.9}, upd:"11 Nov"},
@@ -18784,10 +18784,10 @@ const BASE_PRODUCTS = [
   {id:18191, name:"La Vieille Ferme Rose 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:11}, upd:"11 Nov"},
   {id:18192, name:"La Vieille Ferme Rosé Wine", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:20.9}, upd:"11 Nov"},
   {id:18193, name:"Pol Roger Brut Reserve Champagne 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:66}, upd:"11 Nov"},
-  {id:18194, name:"Waitrose No.1 Brut Special Reserve Vintage Champagne 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:27.5}, upd:"11 Nov"},
+  {id:18194, name:"Waitrose No.1 Brut Special Reserve Vintage Champagne 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:34.99}, upd:"11 Nov"}, // alliance offer £27.50 seen 22 Dec, normal price 34.99
   {id:18195, name:"Waitrose Champagne Rose 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:39.6}, upd:"11 Nov"},
   {id:18196, name:"Waitrose Champagne Brut 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:37.4}, upd:"11 Nov"},
-  {id:18197, name:"Waitrose Cava Brut 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:6.6}, upd:"11 Nov"},
+  {id:18197, name:"Waitrose Cava Brut 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:9.49}, upd:"11 Nov"}, // alliance offer £6.60 seen 22 Dec, normal price 9.49
   {id:18198, name:"Waitrose Blanc De Noirs Brut Champagne 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:34.1}, upd:"11 Nov", oos:["alliance"]},
 ];/* ═══════════════════════════════════════════════════════════════════════════
    WEEKLY ESSENTIALS — a relatable 25-item "typical weekly shop" basket, used
@@ -19326,19 +19326,23 @@ function ProductCard({ product, onAddToBasket, pinnedStore, isFavourite, onToggl
 /* ── SPECIAL OFFERS (21 Dec 2026): full-screen list, opened from the Shop screen. Data: src/offersAuto.js + src/offersManual.js ── */
 function OffersPanel({ products, disabledStores, lightMode=false, onAdd, onClose }) {
   const [store, setStore] = useState(null);
+  const [q, setQ] = useState("");
+  const [max, setMax] = useState(60);
   const [added, setAdded] = useState({});   // shown on the button: the usual toast sits behind this screen
   const rows = useMemo(()=>{
     const byId = new Map(products.map(p=>[p.id, p]));
     return liveOffers().filter(o=>!disabledStores.has(o.store)).map(o=>{
       const p = o.id ? byId.get(o.id) : null;
       if (o.id && !p) return null;
-      const normal = p ? p.prices[o.store] || 0 : 0;
+      const normal = o.was || (p ? p.prices[o.store] || 0 : 0);
       const pct = o.price && normal > o.price ? Math.round((1 - o.price/normal)*100) : 0;
       return { o, p, normal, pct, name: o.title || p.name.replace(/ \((as printed|size not confirmed)[^)]*\)/,""), icon: o.icon || p.icon };
     }).filter(Boolean).sort((a,b)=>(a.p?1:0)-(b.p?1:0) || (a.o.text?0:1)-(b.o.text?0:1) || b.pct-a.pct || a.name.localeCompare(b.name));
   },[products, disabledStores]);
   const shops = STORES.filter(s=>rows.some(r=>r.o.store===s.id));
-  const shown = store ? rows.filter(r=>r.o.store===store) : rows;
+  const words = normalizeSearch(q).split(" ").filter(Boolean);
+  const shown = rows.filter(r=>(!store || r.o.store===store) && (!words.length || words.every(w=>normalizeSearch(r.name).includes(w))));
+  useEffect(()=>{ setMax(60); },[store, q]);
   const ink = lightMode?"#0f172a":"#f0f4f8", sub = lightMode?"#475569":"#94a3b8", red = lightMode?"#be123c":"#fda4af";
   useEffect(()=>{
     const esc = e => { if (e.key==="Escape") onClose(); };
@@ -19359,11 +19363,12 @@ function OffersPanel({ products, disabledStores, lightMode=false, onAdd, onClose
               {shops.map(s=><Chip key={s.id} active={store===s.id} onClick={()=>setStore(store===s.id?null:s.id)} color={s.color} lightMode={lightMode}>{s.emoji} {s.short} ({rows.filter(r=>r.o.store===s.id).length})</Chip>)}
             </div>
           )}
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search the offers…" aria-label="Search the offers" autoComplete="off" style={{ width:"100%", boxSizing:"border-box", marginTop:10, padding:"9px 13px", borderRadius:10, fontSize:16, outline:"none", color:ink, background:lightMode?"#fff":"rgba(255,255,255,.07)", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.15)" }} />
         </div>
       </div>
       <div style={{ maxWidth:640, margin:"0 auto", padding:"12px 14px calc(env(safe-area-inset-bottom, 0px) + 28px)" }}>
         <div style={{ fontSize:12, lineHeight:1.5, color:sub, marginBottom:12 }}>Offers can change or sell out, so check in store. Your basket total uses the normal price, as some offers need a loyalty card or more than one item.</div>
-        {shown.map(({ o, p, normal, pct, name, icon })=>{
+        {shown.slice(0, max).map(({ o, p, normal, pct, name, icon })=>{
           const s = STORES.find(x=>x.id===o.store);
           return (
             <div key={`${o.id||o.title}-${o.store}`} style={{ display:"flex", alignItems:"center", gap:10, padding:"11px 12px", marginBottom:8, borderRadius:13, background:lightMode?"rgba(255,255,255,.8)":"rgba(255,255,255,.05)", border:lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.1)" }}>
@@ -19377,7 +19382,8 @@ function OffersPanel({ products, disabledStores, lightMode=false, onAdd, onClose
             </div>
           );
         })}
-        {!shown.length && <div style={{ textAlign:"center", padding:"40px 20px", fontSize:13, color:sub }}>No current offers for the shops you have switched on.</div>}
+        {shown.length>max && <button onClick={()=>setMax(m=>m+60)} style={{ display:"block", width:"100%", padding:"12px", marginTop:4, borderRadius:12, fontSize:13, fontWeight:700, cursor:"pointer", color:ink, background:lightMode?"rgba(0,0,0,.07)":"rgba(255,255,255,.1)", border:lightMode?"1px solid rgba(0,0,0,.15)":"1px solid rgba(255,255,255,.2)" }}>Show more ({shown.length-max} left)</button>}
+        {!shown.length && <div style={{ textAlign:"center", padding:"40px 20px", fontSize:13, color:sub }}>{q ? `No offers found for "${q}".` : "No current offers for the shops you have switched on."}</div>}
       </div>
     </div>,
     document.body
