@@ -49,7 +49,12 @@ const MAP = [
   [/^Baby/, '🍼 Baby & Child', '🍼'], [/^Household/, '🧹 Household', '🧹'], [/^Home & Garden/, '🧹 Household', '🏠'],
   [/^Health & Beauty/, '💊 Health & Beauty', '💊'], [/^Pets/, '🐾 Pet Care', '🐾'], [/^Fresh Flowers/, '💐 Fresh Flowers', '💐'], [/^Halloween/, '🥨 Snacks & Treats', '🎃']
 ];
-function mapCat(f) { const c = ((f.categories || {}).lvl1 || [])[0] || ''; for (const [re, cat, ic] of MAP) if (re.test(c)) return { cat, ic, raw: c }; return { cat: '🍝 Pantry', ic: '🛒', raw: c, unmapped: true }; }
+// seasonal aisle (Christmas > Christmas): use the item's normal aisle if it has one, else go by the words in the name
+const SEASONAL = [[/wine|gin|beer|baileys|vodka|whisky|prosecco|liqueur|cider/i, '🍷 Wine & Beer', '🍷'], [/chocolate|truffle|lindt|cadbury|sweets|candy|fudge|haribo|toffee|selection box|maltesers|quality street|celebrations|roses|heroes|nougat|marzipan/i, '🍫 Confectionery', '🍫'],
+  [/crisps|nuts|biscuit|shortbread|cracker|popcorn|cookie|pretzel|tiffin|florentine/i, '🥨 Snacks & Treats', '🥨'], [/cake|pudding|mince pie|stollen|panettone|loaf|loaves|yule|gingerbread|slices/i, '🍞 Bread & Bakery', '🍞'],
+  [/turkey|gammon|ham\b|pigs in|stuffing|beef|salmon|sausage|bacon/i, '🥩 Meat & Fish', '🥩'], [/candle|wrap|card|bag|decor|light|bauble|tree|napkin|foil|gift/i, '🧹 Household', '🎄'], [/\bdog|\bcat\b|pet/i, '🐾 Pet Care', '🐾']];
+function mapCat(f) { const L1 = (f.categories || {}).lvl1 || []; const c = L1.find(x => !/^Christmas/.test(x)) || L1[0] || '';
+  if (/^Christmas/.test(c)) for (const [re, cat, ic] of SEASONAL) if (re.test(f.description)) return { cat, ic, raw: c }; for (const [re, cat, ic] of MAP) if (re.test(c)) return { cat, ic, raw: c }; return { cat: '🍝 Pantry', ic: '🛒', raw: c, unmapped: true }; }
 
 const fmtDate = d => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(2, 4)}`;
 const money = t => { const m = t.match(/£([\d.]+)/); if (m) return '£' + parseFloat(m[1]).toFixed(2); const p = t.match(/(\d+)p\b/); return p ? '£' + (parseInt(p[1]) / 100).toFixed(2) : null; };
@@ -77,6 +82,17 @@ function setCoop(l, price) {
   const re = /coop:[\d.]+/; if (!re.test(l)) throw new Error('format ' + l);
   return l.replace(re, `coop:${price}`);
 }
+// date Co-op only: rows that also have other shops' prices keep those shops' own dates (per-store 'upds')
+function stampCoop(l, p) {
+  const others = ['morrisons', 'ms', 'waitrose', 'iceland', 'alliance'].filter(s => (p.prices[s] || 0) > 0);
+  if (!others.length) return stamp(l.replace(/,\s*upds:\{[^}]*\}/, ''));
+  const dates = {}, um = l.match(/upds:\{([^}]*)\}/);
+  if (um) um[1].split(',').forEach(kv => { const m = kv.match(/(\w+):"([^"]*)"/); if (m) dates[m[1]] = m[2]; });
+  else { const u = l.match(/upd:"([^"]*)"/); if (u) others.forEach(s => { dates[s] = u[1]; }); }
+  dates.coop = UPD; l = stamp(l.replace(/,\s*upds:\{[^}]*\}/, ''));
+  const txt = ['coop', ...others].filter(s => dates[s]).map(s => s + ':"' + dates[s] + '"').join(',');
+  return l.replace(/upd:"([^"]*)"/, 'upd:"$1", upds:{' + txt + '}');
+}
 function stamp(l) { if (/upd:"[^"]*"/.test(l)) return l.replace(/upd:"[^"]*"/, `upd:"${UPD}"`); const i = l.lastIndexOf('}'); return l.slice(0, i) + `, upd:"${UPD}"` + l.slice(i); }
 function setOos(l, on) {
   const has = l.match(/oos:\[([^\]]*)\]/);
@@ -103,8 +119,9 @@ for (const f of feed) {
   const regular = (f.original_price != null && f.original_price > f.price ? f.original_price : f.price) / 100;
   const oos = !!(f.stock_details && f.stock_details.out_of_stock);
   const seen = new Set(); const targets = [];
-  for (const k of feedKeys(f)) for (const p of (catIndex.get(k) || [])) if (!seen.has(p.id)) { seen.add(p.id); targets.push(p); }
-  const comment = offerComment(f);
+  for (const k of feedKeys(f)) for (const p of (catIndex.get(k) || [])) if (!seen.has(p.id)) { seen.add(p.id); const a = (p.name.match(/\b(\d+)s$/i) || [])[1], b = (String(f.actual_size || '').match(/^(\d+)S$/i) || [])[1]; if (a && b && a !== b) continue; targets.push(p); }   // 12s row is not the 6S pack
+  let comment = offerComment(f);
+  const sd = (f.deals || []).find(d => /^Special Offer/i.test(d.till_description || '')), noNormal = sd && !(f.original_price > f.price) && !/£/.test(sd.till_description.replace('£' + (f.price / 100).toFixed(2), ''));   // on offer, but the feed gives no normal price
   if (targets.length) {
     for (const p of targets) {
       if (touched.has(p.id)) { stats.feedDupKeys++; continue; }
@@ -114,11 +131,12 @@ for (const f of feed) {
       const cur = p.prices.coop || 0;
       const protectedRow = p.id === 10761; // 10761 CK Chicken & Mushroom Lasagne: the feed has three same-named items (6.82 / 11.55 / 20.94), keep 6.82. (Was id 5741: its receipt was really the 12-pack.)
       if (protectedRow && Math.abs(cur - regular) > 0.004) { protectedLog.push(`${p.id} ${p.name}: keep ${cur}, feed ${regular}`); continue; }
-      if (Math.abs(cur - regular) > 0.004) {
+      if (noNormal && cur > regular) { comment = `special offer £${regular.toFixed(2)} until ${fmtDate(String(sd.end_date).slice(0, 10))}`; stats.keptNormal = (stats.keptNormal || 0) + 1; }
+      else if (Math.abs(cur - regular) > 0.004) {
         l = setCoop(l, regular); stats.priceChanged++; changeLog.push(`${p.id} ${p.name}: ${cur} -> ${regular}`);
         if (cur > 0 && (regular / cur > 1.6 || regular / cur < 0.6)) bigMoves.push(`${p.id} ${p.name}: ${cur} -> ${regular}`);
       } else stats.unchanged++;
-      l = stamp(l);
+      l = stampCoop(l, p);
       const hadOos = /oos:\[[^\]]*coop/.test(l);
       l = setOos(l, oos); if (oos && !hadOos) stats.oosSet++; if (!oos && hadOos) stats.oosCleared++;
       const l2 = updateComment(l, comment); if (comment && l2 !== l) stats.comments++; l = l2;

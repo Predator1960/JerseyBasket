@@ -3,6 +3,7 @@
 import { AUTO_OFFERS } from "./offersAuto";
 import { MANUAL_OFFERS } from "./offersManual";
 import { STORE_OFFERS } from "./offersStores";
+import { DEAL_OFFERS } from "./offersDeals";
 
 export const OFFER_DAYS = 14;   // an offer with no end date drops off this many days after it was seen
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -14,11 +15,12 @@ const lastDay = (o) => {
   const end = iso(new Date(y, m-1, d + OFFER_DAYS));
   return o.hideAfter && o.hideAfter < end ? o.hideAfter : end;
 };
+const PRICED = new Set(AUTO_OFFERS.map(o => o.id));   // one Co-op offer per product: a plain offer price wins over a multi-buy
 export const liveOffers = (now = new Date()) => {
   const today = iso(now);
   const manual = MANUAL_OFFERS.filter(o => lastDay(o) >= today);
   const taken = new Set(manual.filter(o => o.id).map(o => `${o.id}-${o.store}`));   // a hand-typed offer beats the automatic one
-  return [...manual, ...[...AUTO_OFFERS, ...STORE_OFFERS].filter(o => lastDay(o) >= today && !taken.has(`${o.id}-${o.store}`))];
+  return [...manual, ...[...AUTO_OFFERS, ...DEAL_OFFERS.filter(o => !PRICED.has(o.id)), ...STORE_OFFERS].filter(o => lastDay(o) >= today && !taken.has(`${o.id}-${o.store}`))];
 };
 export const offerText = (o) => o.text || `£${o.price.toFixed(2)}`;
 export const offerEnds = (o) => o.until ? `until ${offerDate(o.until)}` : `seen ${offerDate(o.seen)}, check in store`;

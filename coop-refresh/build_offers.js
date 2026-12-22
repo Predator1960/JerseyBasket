@@ -22,6 +22,8 @@ for (const l of text.split('\n')) {
   for (const seg of m[3].split(' | ')) {
     const r = seg.match(/receipt (\d{1,2}) ([A-Z][a-z]{2})\b/), p = seg.match(/members £([\d.]+\d)(?! until)/); if (!/Co-op/.test(seg) || !r || !p) continue;
     let d = new Date(now.getFullYear(), MON.indexOf(r[2]), +r[1]); if (d > now) d = new Date(now.getFullYear() - 1, MON.indexOf(r[2]), +r[1]);
+    const cd = String((o.upds && o.upds.coop) || o.upd || '').match(/^(\d+) (\w{3})/), checked = cd && iso(new Date(now.getFullYear(), MON.indexOf(cd[2]), +cd[1]));
+    if (checked && checked > iso(d) && checked <= today) continue;   // price checked again since, and no offer noted: it has ended
     if (iso(d) >= oldest) offer(+p[1], true, undefined, iso(d));
   }
   if (best) out.push(best);
