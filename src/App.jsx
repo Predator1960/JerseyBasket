@@ -20112,6 +20112,18 @@ export default function JerseyGroceryApp() {
               </div>
             </div>
 
+            {/* special offers button */}
+            {(()=>{
+              const n = liveOffers().filter(o=>!disabledStores.has(o.store)).length;
+              return n > 0 && (
+                <button onClick={()=>{ setShowOffers(true); try { window.gtag && window.gtag("event","offers_open"); } catch {} }} style={{ position:"relative",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center",gap:8,width:"100%",marginBottom:14,padding:"11px 14px",borderRadius:12,cursor:"pointer",fontSize:14,fontWeight:800,color:"#fff",textShadow:"0 1px 2px rgba(0,0,0,.45)",background:"linear-gradient(180deg,#f43f5e 0%,#9f1239 100%)",border:"1px solid rgba(255,255,255,.3)",boxShadow:"0 3px 10px rgba(159,18,57,.45),inset 0 1px 0 rgba(255,255,255,.3)" }}>
+                  <span style={{ position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.04) 100%)",pointerEvents:"none" }}/>
+                  <span>🏷️ Special Offers</span><span style={{ fontSize:11.5,padding:"1px 8px",borderRadius:20,background:"rgba(0,0,0,.28)" }}>{n}</span><span>›</span>
+                </button>
+              );
+            })()}
+            {showOffers && <OffersPanel products={allProducts} disabledStores={disabledStores} lightMode={lightMode} onAdd={addToBasket} onClose={closeOffers} />}
+
             {/* ── NOVEMBER PRICE HUNT BANNER (bright yellow so it can't be missed; shown while the competition is on the way or live; results week now gives way to My meals) ── */}
             {(compPh === "soon" || compPh === "live") && (
               <div className="compBanner" onClick={()=>setShowCompetition(true)} style={{ marginBottom:14,background:"linear-gradient(135deg,#FFE74C 0%,#FFD60A 50%,#FFC300 100%)",border:"2px solid #14532d",borderRadius:14,padding:"15px 16px",display:"flex",alignItems:"center",gap:12,cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:"0 4px 16px rgba(255,195,0,.5)",animation:"compPulse 2.2s ease-in-out infinite" }}>
@@ -20162,18 +20174,6 @@ export default function JerseyGroceryApp() {
                 </div>
               </div>
             )}
-
-            {/* special offers button */}
-            {(()=>{
-              const n = liveOffers().filter(o=>!disabledStores.has(o.store)).length;
-              return n > 0 && (
-                <button onClick={()=>{ setShowOffers(true); try { window.gtag && window.gtag("event","offers_open"); } catch {} }} style={{ position:"relative",overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center",gap:8,width:"100%",marginBottom:11,padding:"11px 14px",borderRadius:12,cursor:"pointer",fontSize:14,fontWeight:800,color:"#fff",textShadow:"0 1px 2px rgba(0,0,0,.45)",background:"linear-gradient(180deg,#f43f5e 0%,#9f1239 100%)",border:"1px solid rgba(255,255,255,.3)",boxShadow:"0 3px 10px rgba(159,18,57,.45),inset 0 1px 0 rgba(255,255,255,.3)" }}>
-                  <span style={{ position:"absolute",top:0,left:0,right:0,height:"50%",background:"linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.04) 100%)",pointerEvents:"none" }}/>
-                  <span>🏷️ Special Offers</span><span style={{ fontSize:11.5,padding:"1px 8px",borderRadius:20,background:"rgba(0,0,0,.28)" }}>{n}</span><span>›</span>
-                </button>
-              );
-            })()}
-            {showOffers && <OffersPanel products={allProducts} disabledStores={disabledStores} lightMode={lightMode} onAdd={addToBasket} onClose={closeOffers} />}
 
             {/* search + sort */}
             <div style={{ display:"flex",gap:9,marginBottom:11,flexWrap:"wrap" }}>
