@@ -18,3 +18,6 @@ Notes
 - Rows that already carry other stores' prices get per-store dates (`upds`), so only the imported store is dated today.
 - First Alliance run: 4,665 items -> 2,040 prices set on existing rows, 2,526 new items, 557 flagged out of stock.
 - CAUTION: Alliance's Snappy prices run ~5% above Iceland's for the same barcode (median ratio 1.05, 1,431 of 1,550 shared products dearer). Not yet known whether that is a real Alliance shelf difference or a delivery-site markup - check against an Alliance receipt.
+
+## Delivery mark-up (22 Dec 2026)
+Feed prices carry a delivery mark-up (Alliance 10%, Iceland 5%). The importers convert to shelf price with `shelf_price.js`. "was" prices do not carry it.
