@@ -179,8 +179,8 @@ def draw_page1(c, col):
     draw_text(c, "Advertise where Jersey shops.", M, 117.3, "Helvetica-Bold", 16, col["title"])
     intro = (
         "JerseyBasket.je is the only free app that lets Jersey residents compare grocery prices across all six major "
-        "supermarkets in one place. Launched in May 2026 with zero marketing spend, it has grown to over 3,700 "
-        "active users \u2014 purely through word of mouth."
+        "supermarkets in one place. Launched in May 2026 with zero marketing spend, it has been used by over "
+        "3,700 local people \u2014 purely through word of mouth."
     )
     draw_wrapped(c, intro, M, 143.3, "Helvetica", 11, col["body"], W - M*2, 16)
 
@@ -192,7 +192,7 @@ def draw_page1(c, col):
     card_h_rl = card_bot - card_top
 
     stats = [
-        (USERS,      "Active Users",        "Helvetica-Bold", 20),
+        (USERS,      "Users Since Launch",        "Helvetica-Bold", 20),
         (LAUNCHED,      "Launch",        "Helvetica-Bold", 16),
         (PRODUCTS,   "Products Listed",     "Helvetica-Bold", 20),
         (STORES_NUM, "All Major Supermarkets", "Helvetica-Bold", 16),
@@ -221,8 +221,8 @@ def draw_page1(c, col):
               M, 313.9, "Helvetica-Bold", 14, col["title"])
 
     bullets = [
-        ("Targeted audience", f"\u2014 Every user is an active weekly grocery shopper \u2014 not a casual browser."),
-        ("Island-wide reach",  f"\u2014 1 in 28 Jersey residents already uses the app, growing daily."),
+        ("Targeted audience", f"\u2014 Used by Jersey people planning and pricing their grocery shop."),
+        ("Island-wide reach",  f"\u2014 Used by the equivalent of 1 in 28 Jersey residents since launch, and growing."),
         ("Guaranteed visibility", f"\u2014 Your banner is shown 1,440 times a day \u2014 over 10,000 times a week."),
         ("Zero competition",   "\u2014 The only app of its kind in Jersey \u2014 no comparable advertising opportunity exists."),
         ("Local & trusted",    "\u2014 Built in Jersey, for Jersey. Users trust the platform and act on what they see."),
@@ -264,7 +264,7 @@ def draw_page1(c, col):
     footer_y_top = 824.8
     footer_txt = f"{CONTACT_EMAIL}  |  {CONTACT_PHONE}  |  {CONTACT_WEB}"
     draw_text(c, footer_txt, M, footer_y_top, "Helvetica", 9, (1,1,1))
-    draw_text(c, "Page 1 of 2", W - M, 825.5, "Helvetica", 8, (1,1,1), align="right")
+    draw_text(c, "Page 1 of 3", W - M, 825.5, "Helvetica", 8, (1,1,1), align="right")
 
 # ═══════════════════════════════════════════════════════════
 #  PAGE 2
@@ -277,7 +277,7 @@ PACKAGES = [
             "Banner slide in rotation with other advertisers",
             "Your logo, headline, subtext & CTA button",
             "Links directly to your website",
-            f"Seen by {USERS} active users",
+            f"{USERS} local users since launch",
             "Desktop & mobile optimised",
         ],
     },
@@ -484,7 +484,7 @@ def draw_page3(c, col):
     draw_text(c, "JerseyBasket.je", M + 20, jb_top + 22, "Helvetica-Bold", 16, (1,1,1))
     draw_text(c, "From £99/month \u2014 shown 1,440 times a day, over 10,000 times a week",
               M + 20, jb_top + 42, "Helvetica-Bold", 11, (1,1,1))
-    draw_text(c, "Every viewer is an active grocery shopper mid-decision \u2014 not a passive listener or reader.",
+    draw_text(c, "Seen while people are planning their grocery shop, not while they are listening or reading.",
               M + 20, jb_top + 60, "Helvetica", 9.5, (1,1,1))
     draw_text(c, "No production costs. Category exclusivity available at Platinum.",
               M + 20, jb_top + 74, "Helvetica", 9.5, (1,1,1))
