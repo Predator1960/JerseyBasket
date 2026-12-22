@@ -20,7 +20,7 @@ import math
 #  CONFIG — update these numbers each time
 # ═══════════════════════════════════════════════════════════
 PRODUCTS   = "18,500+"
-USERS      = "3,000+"
+USERS      = "3,700+"
 LAUNCHED   = "May 2026"
 STORES_NUM = "6 stores"
 INTERACTIONS = "7,500+"
@@ -179,7 +179,7 @@ def draw_page1(c, col):
     draw_text(c, "Advertise where Jersey shops.", M, 117.3, "Helvetica-Bold", 16, col["title"])
     intro = (
         "JerseyBasket.je is the only free app that lets Jersey residents compare grocery prices across all six major "
-        "supermarkets in one place. Launched in May 2026 with zero marketing spend, it has grown to over 3,000 "
+        "supermarkets in one place. Launched in May 2026 with zero marketing spend, it has grown to over 3,700 "
         "active users \u2014 purely through word of mouth."
     )
     draw_wrapped(c, intro, M, 143.3, "Helvetica", 11, col["body"], W - M*2, 16)
@@ -222,7 +222,7 @@ def draw_page1(c, col):
 
     bullets = [
         ("Targeted audience", f"\u2014 Every user is an active weekly grocery shopper \u2014 not a casual browser."),
-        ("Island-wide reach",  f"\u2014 1 in 35 Jersey residents already uses the app, growing daily."),
+        ("Island-wide reach",  f"\u2014 1 in 28 Jersey residents already uses the app, growing daily."),
         ("Guaranteed visibility", f"\u2014 Your banner is shown 1,440 times a day \u2014 over 10,000 times a week."),
         ("Zero competition",   "\u2014 The only app of its kind in Jersey \u2014 no comparable advertising opportunity exists."),
         ("Local & trusted",    "\u2014 Built in Jersey, for Jersey. Users trust the platform and act on what they see."),
