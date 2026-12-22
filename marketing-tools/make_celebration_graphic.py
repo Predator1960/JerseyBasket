@@ -1,6 +1,7 @@
 """Celebration graphic (1080x1080 square, or 1080x1350 for Instagram 4:5 with --4x5, 1080x1920 for Stories with --9x16), the navy sunburst + confetti style used for the 2,800+ users post.
 
-Usage:  python marketing-tools/make_celebration_graphic.py [out.png] [--4x5 | --9x16] [--hero-products] [--users "3,700+"] [--products "18,500+"]
+Usage:  python marketing-tools/make_celebration_graphic.py [out.png] [--4x5 | --9x16] [--round] [--hero-products] [--users "3,700+"] [--products "18,500+"]
+--round shrinks the content (not the background) so nothing is cut off by a circular profile-picture crop.
 Default output: C:/Users/eamon/Downloads/JerseyBasket 3000 users celebration.png
 """
 import math
@@ -17,6 +18,9 @@ TALL = "--4x5" in args or STORY
 for _flag in ("--4x5", "--9x16"):
     if _flag in args:
         args.remove(_flag)
+ROUND = "--round" in args
+if ROUND:
+    args.remove("--round")
 W = 1080
 H = 1920 if STORY else (1350 if TALL else 1080)
 KEYS = ("head", "pop", "num", "loc", "box", "thank", "pill")
@@ -66,6 +70,8 @@ conf = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 cols = [(255, 214, 60), (235, 64, 90), (66, 150, 240), (60, 190, 80), (255, 255, 255), (255, 140, 40), (150, 90, 230), (230, 230, 240)]
 for _ in range(int(120 * H / 1080)):
     x, y = random.randint(0, W), random.randint(0, H)
+    if ROUND and 105 < x < 975 and 95 < y < 975:
+        continue
     if 130 < x < 950 and 230 + OFF['num'] < y < 610 + OFF['loc'] and random.random() < 0.85:
         continue
     if (270 < x < 810 and 30 < y < 165 + OFF['head']) or (190 < x < 890 and 840 + OFF['thank'] < y < 935 + OFF['thank']) or (330 < x < 750 and 935 + OFF['pill'] < y < 1035 + OFF['pill']) or (130 < x < 950 and 640 + OFF['box'] < y < 800 + OFF['box'] and random.random() < 0.8):
@@ -82,6 +88,8 @@ for _ in range(int(120 * H / 1080)):
         tile = tile.rotate(random.randint(0, 180), resample=Image.BICUBIC)
     conf.alpha_composite(tile, (max(0, min(W - 40, x - 20)), max(0, min(H - 40, y - 20))))
 img = Image.alpha_composite(img, conf)
+if ROUND:
+    backdrop, img = img, Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
 
 def tracked(draw, xy, text, fnt, fill, track=0, anchor="l"):
@@ -182,5 +190,10 @@ ImageDraw.Draw(mask).rounded_rectangle([0, 0, 395, 77], radius=39, fill=255)
 img.paste(grad, (342, 942 + OFF['pill']), mask)
 d2.text((540, 982 + OFF['pill']), "jerseybasket.je", font=font(ARB, 38), fill="white", anchor="mm")
 
+if ROUND:
+    k = 0.86
+    small = img.resize((round(W * k), round(H * k)), Image.LANCZOS)
+    backdrop.alpha_composite(small, ((W - small.width) // 2, (H - small.height) // 2))
+    img = backdrop
 img.convert("RGB").save(out)
 print("saved", out)
