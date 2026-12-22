@@ -165,7 +165,7 @@ def draw_page1(c, col):
 
     # ── Header ──
     draw_text(c, "JerseyBasket.je", M, 47.8, "Helvetica-Bold", 28, col["title"])
-    draw_text(c, "Jersey\u2019s #1 Free Grocery Price Comparison App",
+    draw_text(c, "Jersey\u2019s Grocery Price Comparison App",
               M, 81.7, "Helvetica", 13, col["subtitle"])
 
     # Divider line under subtitle
@@ -178,8 +178,8 @@ def draw_page1(c, col):
     # ── Intro ──
     draw_text(c, "Advertise where Jersey shops.", M, 117.3, "Helvetica-Bold", 16, col["title"])
     intro = (
-        "JerseyBasket.je is the only free app that lets Jersey residents compare grocery prices across all six major "
-        "supermarkets in one place. Launched in May 2026 with zero marketing spend, it has been used by over "
+        "JerseyBasket.je is Jersey\u2019s grocery price comparison app, covering all six major supermarkets in one place. "
+        "It\u2019s free, with no sign-up. Launched in May 2026 with zero marketing spend, it has been used by over "
         "3,700 local people \u2014 purely through word of mouth."
     )
     draw_wrapped(c, intro, M, 143.3, "Helvetica", 11, col["body"], W - M*2, 16)
@@ -223,8 +223,8 @@ def draw_page1(c, col):
     bullets = [
         ("Targeted audience", f"\u2014 Used by Jersey people planning and pricing their grocery shop."),
         ("Island-wide reach",  f"\u2014 Used by the equivalent of 1 in 28 Jersey residents since launch, and growing."),
-        ("Guaranteed visibility", f"\u2014 Your banner is shown 1,440 times a day \u2014 over 10,000 times a week."),
-        ("Zero competition",   "\u2014 The only app of its kind in Jersey \u2014 no comparable advertising opportunity exists."),
+        ("Guaranteed visibility", f"\u2014 Your banner comes round about once a minute while the app is open."),
+        ("Every big shop",     "\u2014 Co-op, Morrisons, M&S, Waitrose, Iceland and Alliance, compared in one place."),
         ("Local & trusted",    "\u2014 Built in Jersey, for Jersey. Users trust the platform and act on what they see."),
     ]
     bullet_tops = [339.1, 357.1, 375.1, 393.1, 411.1]
@@ -482,7 +482,7 @@ def draw_page3(c, col):
     jb_bot = jb_top + 90
     rounded_rect(c, M, rl_y(jb_bot), W - M*2, jb_bot - jb_top, 10, col["cta_bg"])
     draw_text(c, "JerseyBasket.je", M + 20, jb_top + 22, "Helvetica-Bold", 16, (1,1,1))
-    draw_text(c, "From £99/month \u2014 shown 1,440 times a day, over 10,000 times a week",
+    draw_text(c, "From £99/month \u2014 on screen about once a minute while the app is open",
               M + 20, jb_top + 42, "Helvetica-Bold", 11, (1,1,1))
     draw_text(c, "Seen while people are planning their grocery shop, not while they are listening or reading.",
               M + 20, jb_top + 60, "Helvetica", 9.5, (1,1,1))
