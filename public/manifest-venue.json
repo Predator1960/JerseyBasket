@@ -4,7 +4,7 @@
   "description": "JerseyBasket's hands-off rotating screen for venues: price comparisons, no adverts.",
   "start_url": "/?display=venue",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#050d1a",
   "theme_color": "#16a34a",
   "categories": [
