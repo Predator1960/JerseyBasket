@@ -19716,6 +19716,17 @@ function ProductCard({ product, onAddToBasket, pinnedStore, isFavourite, onToggl
 }
 
 // ── Formspree form ID ───────────────────────────────────────────────────────
+// The X inside a search box. The tap area is much bigger than the circle, and
+// preventDefault on mousedown keeps the phone keyboard open for the next search.
+function ClearSearchButton({ onClear, lightMode }) {
+  return (
+    <button type="button" onMouseDown={e=>e.preventDefault()} onClick={onClear} title="Clear search" aria-label="Clear search"
+      style={{ position:"absolute", right:0, top:0, bottom:0, width:42, padding:0, background:"none", border:"none", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>
+      <span aria-hidden="true" style={{ width:24, height:24, borderRadius:"50%", background:lightMode?"#475569":"#cbd5e1", color:lightMode?"#fff":"#0f172a", fontSize:13, fontWeight:800, lineHeight:1, display:"flex", alignItems:"center", justifyContent:"center" }}>✕</span>
+    </button>
+  );
+}
+
 /* ── SPECIAL OFFERS (21 Dec 2026): full-screen list, opened from the Shop screen. Data: src/offersAuto.js + src/offersManual.js ── */
 function OffersPanel({ products, disabledStores, lightMode=false, onAdd, onClose }) {
   const [store, setStore] = useState(null);
@@ -19758,7 +19769,10 @@ function OffersPanel({ products, disabledStores, lightMode=false, onAdd, onClose
               {shops.map(s=><Chip key={s.id} active={store===s.id} onClick={()=>setStore(store===s.id?null:s.id)} color={s.color} lightMode={lightMode}>{s.emoji} {s.short} ({rows.filter(r=>r.o.store===s.id).length})</Chip>)}
             </div>
           )}
-          <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search the offers…" aria-label="Search the offers" autoComplete="off" style={{ width:"100%", boxSizing:"border-box", marginTop:10, padding:"9px 13px", borderRadius:10, fontSize:16, outline:"none", color:ink, background:lightMode?"#fff":"rgba(255,255,255,.07)", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.15)" }} />
+          <div style={{ position:"relative", marginTop:10 }}>
+            <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search the offers…" aria-label="Search the offers" autoComplete="off" style={{ width:"100%", boxSizing:"border-box", padding:"9px 42px 9px 13px", borderRadius:10, fontSize:16, outline:"none", color:ink, background:lightMode?"#fff":"rgba(255,255,255,.07)", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.15)" }} />
+            {q && <ClearSearchButton onClear={()=>setQ("")} lightMode={lightMode} />}
+          </div>
           {(words.length>0 || store) && shown.length>0 && <div role="status" style={{ marginTop:8, fontSize:13.5, fontWeight:700, color:ink }}>{shown.length.toLocaleString("en-GB")} {shown.length===1?"offer":"offers"} found{words.length>0 ? ` for "${q.trim()}"` : ""}{store ? ` at ${STORES.find(x=>x.id===store).short}` : ""}</div>}
         </div>
       </div>
@@ -20594,17 +20608,9 @@ export default function JerseyGroceryApp() {
                   autoCorrect="off"
                   autoCapitalize="off"
                   spellCheck="false"
-                  style={{ width:"100%",padding:"8px 32px 8px 34px",background:lightMode?"rgba(0,0,0,.06)":"rgba(255,255,255,.06)",border:`1px solid ${searchQuery?"rgba(34,197,94,.4)":lightMode?"rgba(0,0,0,.2)":"rgba(255,255,255,.10)"}`,borderRadius:9,color:lightMode?"#0f172a":"#fff",fontSize:16,outline:"none",boxSizing:"border-box",transition:"border-color .2s",WebkitAppearance:"none" }}
+                  style={{ width:"100%",padding:"8px 42px 8px 34px",background:lightMode?"rgba(0,0,0,.06)":"rgba(255,255,255,.06)",border:`1px solid ${searchQuery?"rgba(34,197,94,.4)":lightMode?"rgba(0,0,0,.2)":"rgba(255,255,255,.10)"}`,borderRadius:9,color:lightMode?"#0f172a":"#fff",fontSize:16,outline:"none",boxSizing:"border-box",transition:"border-color .2s",WebkitAppearance:"none" }}
                 />
-                {searchQuery && (
-                  <button
-                    onClick={()=>setSearchQuery("")}
-                    title="Clear search"
-                    style={{ position:"absolute",right:8,top:"50%",transform:"translateY(-50%)",background:"rgba(255,255,255,.12)",border:"none",borderRadius:"50%",width:18,height:18,color:"#94a3b8",cursor:"pointer",fontSize:11,display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1,fontWeight:700,transition:"background .15s" }}
-                    onMouseEnter={e=>e.currentTarget.style.background="rgba(239,68,68,.25)"}
-                    onMouseLeave={e=>e.currentTarget.style.background="rgba(255,255,255,.12)"}
-                  >✕</button>
-                )}
+                {searchQuery && <ClearSearchButton onClear={()=>setSearchQuery("")} lightMode={lightMode} />}
               </div>
               {/* Background must be a SOLID color, not the app's usual translucent rgba overlay: the
                   native option popup is a separate OS-level surface, not composited over the page,
