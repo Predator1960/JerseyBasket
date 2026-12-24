@@ -4,6 +4,8 @@
    TVs and counter screens. Nobody taps it, so instead of the shop view it
    rotates through: intro → verified price gaps → Price Hunt leaderboard → QR.
    The real AdBanner runs along the bottom so advertisers get seen too.
+   ?display=venue is the version for libraries, parish halls, cafes etc: no
+   adverts, no Price Hunt leaderboard and no alcohol in the price examples.
    Loaded from index.js instead of the main app when the URL has ?display.
 ═══════════════════════════════════════════════════════════════════════════ */
 import React, { useEffect, useMemo, useState } from "react";
@@ -16,11 +18,14 @@ const fmt = n => n.toLocaleString("en-GB");
 
 // Only prices someone has actually checked (listed in upds) go on screen —
 // estimates never do. Needs 3+ checked stores and a gap worth showing.
+const VENUE = new URLSearchParams(window.location.search).get("display") === "venue";
 const EXCLUDE = /durex|condom|tampon|incontinence|pregnancy test/i;
+const ALCOHOL = /\b(vodka|gin|whisky|whiskey|rum|brandy|cognac|wine|beer|lager|cider|prosecco|champagne|cava|liqueur|baileys|port|sherry|stout|ale)\b/i;
 function buildGapPool() {
   const pool = [];
   for (const p of BASE_PRODUCTS) {
     if (!p.upds || EXCLUDE.test(p.name)) continue;
+    if (VENUE && (/wine|beer/i.test(p.cat) || ALCOHOL.test(p.name))) continue;
     const rows = Object.keys(p.upds)
       // Alliance prices come from Snappy Shopper (not yet receipt-verified) — keep off screen
       .filter(id => STORE_BY_ID[id] && id !== "alliance" && p.prices[id] > 0)
@@ -89,7 +94,7 @@ export default function DisplayMode() {
     return () => { clearTimeout(timer); window.removeEventListener("mousemove", wake); window.removeEventListener("keydown", key); };
   }, []);
 
-  const hasHunt = !!board?.entries?.length;
+  const hasHunt = !VENUE && !!board?.entries?.length;
   const order = hasHunt ? SCENES : SCENES.filter(s => s !== "hunt");
   const scene = order[step % order.length];
   // Each "gaps" scene takes the next 3 products (1 on phones) from the pool
@@ -149,7 +154,7 @@ export default function DisplayMode() {
         ))}
       </div>
 
-      <AdBanner onEnquiry={() => {}} externalPause={false} />
+      {!VENUE && <AdBanner onEnquiry={() => {}} externalPause={false} />}
     </div>
   );
 }
@@ -219,7 +224,7 @@ function Gaps({ items }) {
           );
         })}
       </div>
-      <div style={{ ...SUB, fontSize: "clamp(11px,1.1vw,18px)", marginTop: "3vh" }}>Shelf prices checked in Jersey stores. Prices change, so always verify in-store.</div>
+      <div style={{ ...SUB, fontSize: "clamp(11px,1.1vw,18px)", marginTop: "3vh" }}>Prices can change, so always check in store.</div>
     </div>
   );
 }
@@ -277,7 +282,7 @@ function Facebook({ narrow }) {
       <img src="/qr-facebook.png" alt="QR code for JerseyBasket on Facebook" style={{ width: "min(32vh,30vw)", height: "min(32vh,30vw)", background: "#fff", padding: "1.5vh", borderRadius: 20 }} />
       <div>
         <h2 style={{ ...H1, textAlign: "left", fontSize: "clamp(26px,4.4vw,74px)" }}>Follow us on<br /><span style={{ color: "#1877f2" }}>Facebook</span></h2>
-        <div style={{ ...SUB, textAlign: "left" }}>Price gaps, Price Hunt news and the best deals, first.</div>
+        <div style={{ ...SUB, textAlign: "left" }}>{VENUE ? "Price gaps and ways to save on your weekly shop." : "Price gaps, Price Hunt news and the best deals, first."}</div>
         <div style={{ marginTop: "3vh", display: "inline-flex", alignItems: "center", gap: narrow ? 12 : "1.4vw",
           padding: narrow ? "12px 16px" : "1.6vh 1.6vw", borderRadius: 16,
           background: "linear-gradient(180deg,rgba(24,119,242,.22) 0%,rgba(24,119,242,.1) 100%)",
