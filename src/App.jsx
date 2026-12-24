@@ -23334,7 +23334,7 @@ function WelcomeModal({ onDismiss, onEasy, onLight, lightMode=false }) {
     {
       emoji: "🛍️",
       title: "Welcome to JerseyBasket.je",
-      subtitle: `Join 3,700+ Jersey shoppers saving money every week`,
+      subtitle: `Join 3,800+ Jersey shoppers saving money every week`,
       body: `${BASE_PRODUCTS.length.toLocaleString('en-GB')} products listed and growing. See which shop is cheapest where more than one sells it, and build your shopping list before you leave the house.`,
       bodyJsx: true,
       bg: "linear-gradient(135deg,#052e16 0%,#14532d 50%,#16a34a 100%)",
