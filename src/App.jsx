@@ -7890,7 +7890,7 @@ const BASE_PRODUCTS = [
   {id:6198, name:"Estrella Damm Original 660ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6199, name:"Thatchers Vintage Founder's Cider 500ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:3.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:3.3}, upd:"22 Dec", upds:{coop:"22 Dec",alliance:"11 Nov"}},
   {id:6200, name:"Carlsberg Export Lager Beer 4 x 568ml Pint Cans", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:7.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
-  {id:6201, name:"Carlsberg Danish Pilsner 568ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:6.5,morrisons:6.3,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec", upds:{coop:"22 Dec",morrisons:"24 Dec"}}, // special offer £5.50 until 05/01/27 | Morrisons Haute Croix (receipt 24 Dec 15:30): CARLSBERG PILSNER LAGER 5.50 on offer, normal 6.30 from price saving 0.80 (4 x 568ml pack assumed)
+  {id:6201, name:"Carlsberg Danish Pilsner 568ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:6.5,morrisons:6.3,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec", upds:{coop:"22 Dec",morrisons:"24 Dec"}}, // special offer £5.50 until 05/01/27 | Morrisons Haute Croix (receipt 24 Dec 15:30): CARLSBERG PILSNER LAGER 5.50 on offer, normal 6.30 from price saving 0.80 (4 x 568ml confirmed by Eamonn)
   {id:6202, name:"Carling Black Label 4 x 568ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:7.25,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6203, name:"Stiegl Radler Grapefruit 0.5L", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:2.75,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"},
   {id:6204, name:"Asahi Super Dry Beer 4 x 440ml", cat:"🍷 Wine & Beer", icon:"🍺", prices:{coop:8.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"22 Dec"}, // special offer £7.00 until 05/01/27
@@ -19178,7 +19178,7 @@ const BASE_PRODUCTS = [
   {id:19689, name:"Gallo Family Vineyards White Zinfandel 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:8.9,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec"}, // Morrisons Haute Croix (receipt 24 Dec 09:09): GALLO FAMILY VINEYARDS WHITE Z 8.90 (75cl taken from the price)
   {id:19690, name:"Morrisons Bag for Life", cat:"🧹 Household", icon:"🛍️", prices:{coop:0,morrisons:0.75,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec"}, // Morrisons Haute Croix (receipt 24 Dec 09:09): MORRISONS BAG FOR LIFE 0.75
   {id:19691, name:"Morrisons Strawberry Jam 420g", cat:"🍝 Pantry", icon:"🍓", prices:{coop:0,morrisons:1.5,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec"}, // Morrisons Haute Croix (receipt 24 Dec 15:30): MORRISONS JAM STRAWBERRY 1.50 (420g from the Morrisons website)
-  {id:19692, name:"Morrisons Seasoned Southern Fries (size not confirmed)", cat:"🧊 Frozen", icon:"🍟", prices:{coop:0,morrisons:2.25,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec"}, // Morrisons Haute Croix (receipt 24 Dec 15:30): MORRISONS SEASONED SOUTHERN FR 2.25
+  {id:19692, name:"Morrisons Seasoned Southern Fries 750g", cat:"🧊 Frozen", icon:"🍟", prices:{coop:0,morrisons:2.25,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec"}, // Morrisons Haute Croix (receipt 24 Dec 15:30): MORRISONS SEASONED SOUTHERN FR 2.25 (750g confirmed by Eamonn)
 ];/* ═══════════════════════════════════════════════════════════════════════════
    WEEKLY ESSENTIALS — a relatable 25-item "typical weekly shop" basket, used
    as the default landing sort so new visitors see a real comparison (milk,
