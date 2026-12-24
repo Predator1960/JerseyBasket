@@ -19175,6 +19175,8 @@ const BASE_PRODUCTS = [
   {id:19686, name:"Müller Corner Crunch Biscuit (as printed Mllr Crnr Crnch Bsct, pack size not confirmed)", cat:"🥛 Dairy & Eggs", icon:"🥛", prices:{coop:3.5,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"23 Dec"}, // Co-op Millennium Park (receipt 23 Dec 12:12): Mllr Crnr Crnch Bsct 3.50
   {id:19687, name:"Costa Salted Caramel Latte Single Sachet (as printed Cst Sltcrmllt Sngsch)", cat:"🥤 Drinks", icon:"☕", prices:{coop:0.55,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"23 Dec"}, // Co-op Millennium Park (receipt 23 Dec 12:17): Cst Sltcrmllt Sngsch 0.55
   {id:19688, name:"Half Coated Dutch Shortcake (as printed Hfcoatdtch Shrtk, brand and size not confirmed)", cat:"🍪 Biscuits", icon:"🍪", prices:{coop:1.6,morrisons:0,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"23 Dec"}, // Co-op Millennium Park (receipt 23 Dec 12:17): Hfcoatdtch Shrtk 1.60
+  {id:19689, name:"Gallo Family Vineyards White Zinfandel 75cl", cat:"🍷 Wine & Beer", icon:"🍷", prices:{coop:0,morrisons:8.9,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec"}, // Morrisons Haute Croix (receipt 24 Dec 09:09): GALLO FAMILY VINEYARDS WHITE Z 8.90 (75cl taken from the price)
+  {id:19690, name:"Morrisons Bag for Life", cat:"🧹 Household", icon:"🛍️", prices:{coop:0,morrisons:0.75,ms:0,waitrose:0,iceland:0,alliance:0}, upd:"24 Dec"}, // Morrisons Haute Croix (receipt 24 Dec 09:09): MORRISONS BAG FOR LIFE 0.75
 ];/* ═══════════════════════════════════════════════════════════════════════════
    WEEKLY ESSENTIALS — a relatable 25-item "typical weekly shop" basket, used
    as the default landing sort so new visitors see a real comparison (milk,
