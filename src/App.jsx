@@ -19823,7 +19823,7 @@ const RECEIPT_SHARED_SECRET = "2bf2c87b3d5bd1bd57bcc8dee5818ab8f75f238d509471b1"
    Set enabled:false to hide everything. Standings live in public/leaderboard.json
    (see COMPETITION-NOV2026-RUNBOOK.md).
 ═══════════════════════════════════════════════════════════════════════════ */
-const COMP = {
+export const COMP = {
   enabled: true,
   id: "nov2026",
   title: "November Price Hunt",
@@ -19851,7 +19851,7 @@ const COMP_PRIZES = {
 };
 const PRIZE = COMP_TICKETS ? COMP_PRIZES.tickets : COMP_PRIZES.vouchers;
 // "off" (not public), "soon" (teaser only), "live" (open for entries) or "ended" (results week)
-function compPhase() {
+export function compPhase() {
   if (!COMP.enabled) return "off";
   try {
     if (typeof window !== "undefined") {

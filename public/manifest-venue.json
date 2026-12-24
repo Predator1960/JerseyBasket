@@ -1,0 +1,49 @@
+{
+  "name": "JerseyBasket Venue Screen",
+  "short_name": "JB Venue",
+  "description": "JerseyBasket's hands-off rotating screen for venues: price comparisons, no adverts.",
+  "start_url": "/?display=venue",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050d1a",
+  "theme_color": "#16a34a",
+  "categories": [
+    "shopping",
+    "food",
+    "lifestyle"
+  ],
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/icons/screen-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/screen-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/screen-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/screen-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/screen-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
