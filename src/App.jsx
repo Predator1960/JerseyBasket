@@ -19759,6 +19759,7 @@ function OffersPanel({ products, disabledStores, lightMode=false, onAdd, onClose
             </div>
           )}
           <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search the offers…" aria-label="Search the offers" autoComplete="off" style={{ width:"100%", boxSizing:"border-box", marginTop:10, padding:"9px 13px", borderRadius:10, fontSize:16, outline:"none", color:ink, background:lightMode?"#fff":"rgba(255,255,255,.07)", border:lightMode?"1px solid rgba(0,0,0,.2)":"1px solid rgba(255,255,255,.15)" }} />
+          {(words.length>0 || store) && shown.length>0 && <div role="status" style={{ marginTop:8, fontSize:13.5, fontWeight:700, color:ink }}>{shown.length.toLocaleString("en-GB")} {shown.length===1?"offer":"offers"} found{words.length>0 ? ` for "${q.trim()}"` : ""}{store ? ` at ${STORES.find(x=>x.id===store).short}` : ""}</div>}
         </div>
       </div>
       <div style={{ maxWidth:640, margin:"0 auto", padding:"12px 14px calc(env(safe-area-inset-bottom, 0px) + 28px)" }}>
