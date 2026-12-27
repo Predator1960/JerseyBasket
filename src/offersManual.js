@@ -13,4 +13,5 @@ export const MANUAL_OFFERS = [
   { id:64,    store:"ms", text:"2 for £6.83", seen:"2026-12-20", note:"Sausage mix and match" },
   { id:19079, store:"ms", text:"2 for £6.83", seen:"2026-12-20", note:"Sausage mix and match" },
   { id:6201,  store:"morrisons", price:5.5, seen:"2026-12-24", note:"4 pint cans" },
+  { id:10328, store:"morrisons", price:6.25, seen:"2026-12-26", note:"4 pack" },
 ];
