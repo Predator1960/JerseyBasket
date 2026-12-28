@@ -1,11 +1,12 @@
 /**
+ * @OnlyCurrentDoc  (the script may only use this one sheet)
  * JerseyBasket January Quiz (28 Dec 2026). Belongs to its own Google Sheet, "JerseyBasket Quiz".
  * Two quizzes a week: "main" (full app) and "easy" (Easy view). One person can only enter one of them.
- *   POST {quiz,week,name,mobile,email,answers[5]} -> saves (or replaces) that person's entry for the week
+ *   POST {quiz,week,name,mobile,email,answers[5],guess} -> saves (or replaces) that person's entry for the week
  *   GET ?board=1 -> {main:{players,weeks}, easy:{players,weeks}}, for weeks that have CLOSED only
  * Tab "Key":     Quiz | Week | Opens | Closes | Answer 1-5 (more than one accepted answer: 2.39|2.45) | Shown 1-5 (wording shown afterwards)
  *                Type * as an answer to give everyone that point.
- * Tab "Entries": Sent | Quiz | Week | Name | Mobile | Email | Answer 1-5 | Hide (type x to keep a row off the leaderboard)
+ * Tab "Entries": Sent | Quiz | Week | Name | Mobile | Email | Answer 1-5 | Hide (type x to keep a row off the leaderboard) | Guess (week 4 tie-breaker, main quiz)
  * To move someone to the other quiz, delete their rows and ask them to enter again.
  * Opens and Closes are text such as 2027-01-04T00:00:00Z. Points are worked out from the Key each time, so correcting
  * the Key corrects every score.
@@ -14,7 +15,7 @@
 const N = 5, BONUS = 5;
 const HEAD = {
   Key: ['Quiz', 'Week', 'Opens', 'Closes', 'Answer 1', 'Answer 2', 'Answer 3', 'Answer 4', 'Answer 5', 'Shown 1', 'Shown 2', 'Shown 3', 'Shown 4', 'Shown 5'],
-  Entries: ['Sent', 'Quiz', 'Week', 'Name', 'Mobile', 'Email', 'Answer 1', 'Answer 2', 'Answer 3', 'Answer 4', 'Answer 5', 'Hide'],
+  Entries: ['Sent', 'Quiz', 'Week', 'Name', 'Mobile', 'Email', 'Answer 1', 'Answer 2', 'Answer 3', 'Answer 4', 'Answer 5', 'Hide', 'Guess'],
 };
 function tab_(name) {
   const ss = SpreadsheetApp.getActive();
@@ -60,6 +61,7 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, error: 'bad' }); }
   const quiz = d.quiz === 'easy' ? 'easy' : 'main', week = String(d.week || ''), name = clean_(d.name, 30), mobile = mobile_(d.mobile), email = email_(d.email);
   const a = []; for (let i = 0; i < N; i++) a.push(clean_((d.answers || [])[i], 60));
+  const guess = quiz === 'main' ? String(d.guess || '').replace(/\D/g, '').slice(0, 7) : '';
   if (!name || !mobile || (String(d.email || '').trim() && !email) || !a.join('')) return json_({ ok: false, error: 'missing' });
   const k = keys_()[quiz + week], now = Date.now();
   if (!k || !(now >= k.opens && now < k.closes)) return json_({ ok: false, error: 'closed' });
@@ -75,7 +77,7 @@ function doPost(e) {
       if (sameMobile && v[i][2] === week) { row = i + 1; hide = v[i][11]; }
     }
     if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 200);
-    sh.getRange(row, 1, 1, 12).setNumberFormat('@').setValues([[new Date().toISOString(), quiz, week, name, mobile, email].concat(a, [hide])]);
+    sh.getRange(row, 1, 1, 13).setNumberFormat('@').setValues([[new Date().toISOString(), quiz, week, name, mobile, email].concat(a, [hide, guess])]);
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   return json_({ ok: true });

@@ -6,8 +6,8 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
    Private preview: add ?quiz=preview to the address. Public link for posts: jerseybasket.je/?quiz
    Nothing shows to the public until QUIZ.enabled is true, QUIZ.url is filled in and QUIZ.start has passed. */
 export const QUIZ = {
-  enabled: false,          // switch on once the rules are approved and the test entry has worked
-  url: "",                 // the quiz Google Apps Script web app (/exec)
+  enabled: false,          // switch on just before 4 January, once question 2 is chosen and every question has been played through
+  url: "https://script.google.com/macros/s/AKfycbxqAY13DEEcrvn4yLQr0z8Ll0dG4387o8Mg8HKifnuDjcuXEx3F0gLVmr9CAMTl4t-CFw/exec",                 // the quiz Google Apps Script web app (/exec)
   title: "January Quiz",
   start: Date.UTC(2027, 0, 4),
   end: Date.UTC(2027, 1, 1),         // last quiz closes at midnight on Sunday 31 January
@@ -54,6 +54,7 @@ export function useQuiz(active) {
   }, [active]);
   return week;
 }
+const TIE = 5;     // the tie-breaker guess (week 4, main quiz: "tie" in quiz.json) is kept after the five answers; it scores nothing
 const lastQ = {};   // the question each quiz was left at, so it reopens there and not at question 1
 // The week as one of its two quizzes: "main" (full app) or "easy" (Easy view)
 export const quizFor = (week, kind) => {
@@ -94,8 +95,10 @@ export const QUIZ_RULES = [
     "In the draws you get one chance, however many weeks you enter.",
     "Each voucher is for one of the six supermarkets in the app, the winner's choice, subject to availability. There is no cash alternative, and prizes cannot be transferred or exchanged. The store's own voucher terms apply."]],
   ["7. How winners are chosen and told", [
-    "If two or more people share the top score in a quiz, its winner is drawn at random from them.",
-    "Draws use a random number generator and are recorded.",
+    "Main quiz: if two or more people share the top score, the closest guess to the tie-breaker question wins. It is asked in the week 4 quiz (25 to 31 January): how many users will JerseyBasket have had, from its launch to midnight at the end of Sunday 31 January 2027? The answer is the total shown in our own app statistics when we check it on 2 February, and we publish it with the results. A guess can be too high or too low. The last guess sent before week 4 closes is the one that counts.",
+    "If the closest guesses are equally close, or nobody who tied made a guess, the winner is drawn at random from those people.",
+    "Easier quiz: if two or more people share the top score, the winner is drawn at random from them.",
+    "Random draws are made with a prize wheel and are recorded.",
     "We contact winners using the details they gave. Winners are named by name or alias only, and only if they agree. If a winner does not reply within 7 days, or cannot win under section 2, the prize passes to the next eligible entrant."]],
   ["8. Your data", [
     `JerseyBasket.je (Eamonn O'Shea, sole trader) decides how your data is used. We are registered with the Jersey Office of the Information Commissioner, registration number ${QUIZ.joicReg}.`,
@@ -200,13 +203,14 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
   const put = (i, v) => { lastQ[spot] = i; setA(o => { const n = [...o]; n[i] = v; save(D, { week: week.n, a: n }); return n; }); };
   const n = week ? week.questions.filter((_, i) => String(a[i] || "").trim()).length : 0;
   const email = who.email.trim();
+  const tie = !easy && week && week.tie;
   const ready = n > 0 && who.name.trim() && mobileOk(who.mobile) && (!email || emailOk(email)) && adult && state !== "sending";
   const send = async () => {
     if (!ready) return;
     setState("sending");
     try {
       if (!QUIZ.url) throw new Error("no address yet");
-      const r = await fetch(QUIZ.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ quiz: easy ? "easy" : "main", week: week.n, name: who.name.trim(), mobile: who.mobile, email, answers: week.questions.map((_, i) => String(a[i] || "").trim()) }) });
+      const r = await fetch(QUIZ.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ quiz: easy ? "easy" : "main", week: week.n, name: who.name.trim(), mobile: who.mobile, email, answers: week.questions.map((_, i) => String(a[i] || "").trim()), ...(tie ? { guess: a[TIE] || "" } : {}) }) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || "failed");
       save(WHO, { name: who.name.trim(), mobile: who.mobile, email });
@@ -266,6 +270,13 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
                   <button onClick={() => { ga("quiz_find", { week: week.n, question: i + 1 }); lastQ[spot] = i; onFind(); }} style={{ ...glossy, marginTop: 9, padding: "8px 13px", fontSize: fs(12.5), background: "rgba(20,83,45,.14)", color: G }}>🔍 Go and find it</button>
                 </div>
               ))}
+              {tie && (
+                <div ref={el => { qRefs.current[TIE] = el; }} data-q="tie" style={{ ...box, border: `2px dashed ${G}` }}>
+                  <div style={{ fontSize: fs(14.5), fontWeight: 800, color: INK, lineHeight: 1.4 }}>🎯 Tie-breaker: {tie.q}</div>
+                  <div style={{ ...small, margin: "4px 0 9px" }}>Just your best guess: you can't look this one up. It scores no points. If there's a tie for first place, the closest guess wins.{tie.hint ? ` ${tie.hint}` : ""}</div>
+                  <input aria-label="Your tie-breaker guess" inputMode="numeric" value={a[TIE] || ""} onChange={e => put(TIE, e.target.value.replace(/\D/g, "").slice(0, 7))} placeholder="Your guess" style={inp} />
+                </div>
+              )}
               <div style={box}>
                 <label style={{ ...small, display: "block", fontSize: fs(13), fontWeight: 800 }}>Name or alias (shown on the leaderboard)
                   <input value={who.name} maxLength={30} autoComplete="name" onChange={e => setWho({ ...who, name: e.target.value })} style={{ ...inp, margin: "4px 0 10px" }} /></label>
