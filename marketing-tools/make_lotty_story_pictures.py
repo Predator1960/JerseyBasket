@@ -20,7 +20,7 @@ PAGES = [
     "Looking at the screen, Lotty beamed. One supermarket came out cheapest for her basket. She had found her store without leaving the sofa.",
     "With a good idea of where to find the best prices on the island, Lotty preferred to do her shopping in person. She grabbed her reusable tote bags and car keys, ready to go.",
     "Arriving at her chosen supermarket in Jersey, Lotty pushed a trolley into the bright, cheerful store aisles. Guided by her JerseyBasket.je list on her phone, she walked right to the shelves with complete confidence.",
-    "She picked out her fresh produce, dairy, and household goods, enjoying the hands-on satisfaction of selecting her own items while knowing she’d checked the prices before she left home. Also marking the items off as she put them in the basket.",
+    "She picked out her fresh produce, dairy, and household goods, enjoying the hands-on satisfaction of selecting her own items while knowing she’d checked the prices before she left home. She marked each item off as she put it in the basket.",
     "Back home in her sunlit kitchen, Lotty unpacked her smart haul. As her little Gizmo happily enjoyed his treat, Lotty felt a deep sense of accomplishment. Try it free at JerseyBasket.je. No sign-up needed. Prices can change, so check in store.",
 ]
 
