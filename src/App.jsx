@@ -182,7 +182,7 @@ const STORES = [
   { id:"morrisons", name:"Morrisons", short:"Morrisons",tag:"Convenience",color:"#eab308", emoji:"🛒", note:"The Parade, Benest's & branches" },
   { id:"ms",        name:"M&S Food",  short:"M&S",      tag:"Premium",    color:"#94a3b8", emoji:"✨", note:"St John (recent) · St Helier (older)" },
   { id:"waitrose",  name:"Waitrose",  short:"Waitrose", tag:"Organic",    color:"#0d9488", emoji:"🌱", note:"St Saviour" },
-  { id:"iceland",   name:"Iceland",   short:"Iceland",  tag:"Frozen",     color:"#dc2626", emoji:"🧊", note:"Bath St, The Parade, St Peter & more (Morrisons-owned)" },
+  { id:"iceland",   name:"Iceland",   short:"Iceland",  tag:"Frozen",     color:"#dc2626", emoji:"🧊", note:"Bath St, The Parade, St Peter & more" },
   { id:"alliance",  name:"Alliance",  short:"Alliance", tag:"Great Value · Local Choice", color:"#cc0000", emoji:"🎯", note:"Multiple locations across Jersey" },
 ];
 
@@ -21318,7 +21318,7 @@ export default function JerseyGroceryApp() {
                         {store.id==="morrisons"&&"⚠️ Prices ~45% above UK Morrisons. Convenience format across multiple branches."}
                         {store.id==="ms"&&"✨ Premium quality. Freight surcharge applied. Best for special occasions."}
                         {store.id==="waitrose"&&"🌱 Excellent organic & ethical range. Great health-conscious choice."}
-                        {store.id==="iceland"&&"🧊 Best for frozen & freezer staples. Owned by Morrisons (Food Retail Ltd), with 6 Jersey stores."}
+                        {store.id==="iceland"&&"🧊 Best for frozen & freezer staples, with stores across Jersey."}
                         {store.id==="alliance"&&"🎯 Jersey's local supermarket group. Multiple convenient locations island-wide."}
                       </div>
                     </div>
