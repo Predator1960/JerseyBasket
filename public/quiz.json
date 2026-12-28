@@ -37,6 +37,45 @@
           "q": "This one is separate from your basket. In My Meals, how much is the ready-made \"Spaghetti bolognese for 4\"?",
           "hint": "Tap Saved, then Everyday meals, then the meal's name. The price shows under it. You don't need to add it to your basket."
         }
+      ],
+      "easy": [
+        {
+          "type": "store",
+          "q": "Which shop is cheapest for Mr Kipling 6 Cherry Bakewells?",
+          "hint": "Search for \"cherry bakewells\" and look for Mr Kipling. The cheapest shop is in the green box."
+        },
+        {
+          "type": "store",
+          "q": "Which shop is cheapest for Hilltop Blossom Honey 340g?",
+          "hint": "Search for \"hilltop honey 340g\"."
+        },
+        {
+          "type": "choice",
+          "options": [
+            "£2.25",
+            "£2.95",
+            "£3.25",
+            "£3.95"
+          ],
+          "q": "What is the lowest price for Branston Small Chunk Pickle 520g?",
+          "hint": "Search for \"branston small chunk 520g\"."
+        },
+        {
+          "type": "store",
+          "q": "Which shop is cheapest for Anchor Salted Spreadable 400g?",
+          "hint": "Search for \"anchor salted spreadable 400g\"."
+        },
+        {
+          "type": "choice",
+          "options": [
+            "£1.95",
+            "£2.55",
+            "£3.35",
+            "£3.50"
+          ],
+          "q": "What is the lowest price for Galaxy Instant Hot Chocolate 250g?",
+          "hint": "Search for \"galaxy hot chocolate 250g\"."
+        }
       ]
     }
   ]

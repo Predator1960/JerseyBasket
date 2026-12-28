@@ -173,7 +173,7 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { liveOffers, offersFor, offerText, offerEnds } from "./offers";
-import { QUIZ_LINK, quizPhase, quizFound, useQuiz, QuizBanner, QuizMealsRow, QuizPill, QuizModal } from "./Quiz";
+import { QUIZ_LINK, quizPhase, quizFound, useQuiz, QuizBanner, QuizMealsRow, QuizEasyButton, QuizPill, QuizModal, quizFor } from "./Quiz";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    STORES
@@ -19947,7 +19947,8 @@ export default function JerseyGroceryApp() {
   const compPh   = compPhase();
   // January Quiz (src/Quiz.jsx)
   const quizPh   = quizPhase();
-  const quizWeek = useQuiz(quizPh === "live");
+  const quizWk   = useQuiz(quizPh === "live");
+  const quizWeek = quizFor(quizWk, "main"), quizEasy = quizFor(quizWk, "easy");
   const [showQuiz, setShowQuiz] = useState(QUIZ_LINK);
   const quizShown = quizPh === "ended" || (quizPh === "live" && !!quizWeek);
   const mealsPromo = compPh !== "soon" && compPh !== "live" && Date.now() < MEALS_PROMO_UNTIL;
@@ -20026,12 +20027,12 @@ export default function JerseyGroceryApp() {
   const [easyMode, setEasyMode] = useState(()=>{
     try {
       if (new URLSearchParams(window.location.search).has("easy")) { localStorage.setItem("jb_easy","1"); return true; }
-      if (QUIZ_LINK) return false;
       if (HUNT_LINK && compPhase() !== "off") return false;   // show the leaderboard on this visit; the saved Easy view setting is kept
       return localStorage.getItem("jb_easy")==="1";
     } catch { return false; }
   });
   const setEasy = (on) => {
+    setShowQuiz(false); setQuizHunting(false);
     setEasyMode(on);
     setShowWelcome(false);
     try { localStorage.setItem("jb_easy", on ? "1" : "0"); } catch {}
@@ -20392,7 +20393,12 @@ export default function JerseyGroceryApp() {
     </div>
   );
 
-  if (easyMode && !mealImport) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} collected={collectedItems} setCollected={setCollectedItems} onExit={()=>setEasy(false)} />;
+  if (easyMode && !mealImport) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} collected={collectedItems} setCollected={setCollectedItems} onExit={()=>setEasy(false)}
+    quizButton={quizPh !== "off" && <QuizEasyButton week={quizEasy} found={quizFound(quizEasy)} phase={quizPh} onOpen={()=>setShowQuiz(true)} />}
+    quizLayer={quizPh !== "off" && <>
+      {quizHunting && !showQuiz && quizEasy && <QuizPill easy week={quizEasy} found={quizFound(quizEasy)} onOpen={()=>setShowQuiz(true)} />}
+      {showQuiz && <QuizModal easy key={quizEasy ? quizEasy.n : 0} week={quizEasy} phase={quizPh} onClose={()=>{ setShowQuiz(false); setQuizHunting(false); }} onFind={()=>{ setShowQuiz(false); setQuizHunting(true); }} onSwitch={()=>{ setEasy(false); setShowQuiz(true); }} />}
+    </>} />;
 
   // "Easy view" bar shown at the top of the Shop page and above Your Basket
   const easyBar = (margin) => (
@@ -21601,7 +21607,7 @@ export default function JerseyGroceryApp() {
 
       {/* ── JANUARY QUIZ ── */}
       {quizHunting && !showQuiz && quizWeek && <QuizPill week={quizWeek} found={quizFound(quizWeek)} onOpen={()=>setShowQuiz(true)} />}
-      {showQuiz && quizPh !== "off" && <QuizModal key={quizWeek ? quizWeek.n : 0} week={quizWeek} phase={quizPh} onClose={()=>{ setShowQuiz(false); setQuizHunting(false); }} onFind={()=>{ setShowQuiz(false); setQuizHunting(true); }} />}
+      {showQuiz && quizPh !== "off" && <QuizModal key={quizWeek ? quizWeek.n : 0} week={quizWeek} phase={quizPh} onClose={()=>{ setShowQuiz(false); setQuizHunting(false); }} onFind={()=>{ setShowQuiz(false); setQuizHunting(true); }} onSwitch={quizEasy ? ()=>{ setEasy(true); setShowQuiz(true); } : undefined} />}
 
       {/* ── NOVEMBER PRICE HUNT MODAL ── */}
       {showCompetition && compPh === "soon" && <CompSoonModal onClose={()=>setShowCompetition(false)} onPractise={()=>{ setShowCompetition(false); setShowSubmitPrice(true); }} />}
@@ -22873,7 +22879,7 @@ function SendListPanel({ basket, products, easy = false, lightMode = false }) {
   );
 }
 
-function EasyView({ products, basket, setBasket, collected=new Set(), setCollected=()=>{}, onExit }) {
+function EasyView({ products, basket, setBasket, collected=new Set(), setCollected=()=>{}, onExit, quizButton=null, quizLayer=null }) {
   const [tab, setTab]       = useState("find");     // find | list
   const [query, setQuery]   = useState("");
   const [shown, setShown]   = useState(12);
@@ -23059,6 +23065,7 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
 
   return (
     <div style={{ minHeight:"100vh", background:EASY_C.bg, color:EASY_C.ink, fontFamily:"Arial, Helvetica, sans-serif", fontSize:18, paddingTop:"env(safe-area-inset-top, 0px)", paddingBottom:"env(safe-area-inset-bottom, 0px)" }}>
+      {quizLayer}
       {/* The app draws under the phone's status bar (black-translucent), whose clock/battery are white:
           keep a dark strip behind them so they stay readable, and push content below it */}
       <div style={{ position:"fixed", top:0, left:0, right:0, height:"env(safe-area-inset-top, 0px)", background:EASY_C.greenDark, zIndex:50 }} />
@@ -23081,6 +23088,7 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
           </button>
         </div>
 
+        {quizButton}
         {/* Two big tabs */}
         <div style={{ display:"flex", gap:10, marginBottom:18 }}>
           {[["find","🔍 Find a price"],["list",`📝 My list${listCount?` (${listCount})`:""}`]].map(([k,l])=>(
