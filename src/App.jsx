@@ -19221,6 +19221,23 @@ const ESSENTIALS_IDS = new Set([
 // Strips punctuation (brackets, hyphens, etc.) and collapses whitespace so search
 // isn't broken by things like "Butter (1kg)" vs "Butter 1kg" or "Coca-Cola" vs "Coca Cola"
 const normalizeSearch = (s="") => s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+// 28 Dec 2026: shop search. Every word must be in the name; if nothing fits (e.g. "tea cakes, 6 pack" when the name says
+// "6 x 24g", or "tunnocks" without the apostrophe), show the products sharing the most words instead, marked as closest.
+const SEARCH_FILLER = new Set(["pack","packs","pk","pck","multipack","of","the","and","a","x","s"]);
+const searchProducts = (list, query) => {
+  const terms = normalizeSearch(query).split(" ").filter(Boolean);
+  if (!terms.length) return { list, closest: false };
+  const names = list.map(p => normalizeSearch(p.name));
+  const exact = list.filter((p, i) => terms.every(t => names[i].includes(t)));
+  if (exact.length) return { list: exact, closest: false };
+  const words = [...new Set(terms.filter(t => !SEARCH_FILLER.has(t)))];
+  if (!words.some(w => /[a-z]{3}/.test(w))) return { list: [], closest: false };
+  const need = Math.max(Math.min(2, words.length), Math.ceil(words.length * .6));
+  const stem = (w) => w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w;
+  const score = names.map(n => { const ws = n.split(" "); return words.reduce((c, w) => c + (/^\d+$/.test(w) ? ws.includes(w) : n.includes(stem(w))), 0); });
+  const top = score.reduce((a, b) => Math.max(a, b), 0);
+  return top < need ? { list: [], closest: false } : { list: list.filter((p, i) => score[i] === top), closest: true };
+};
 
 // 23 Dec 2026: an estimate never beats a checked price. If any shop has a checked price only those are ranked;
 // estimates are ranked only when nothing else is known.
@@ -20179,16 +20196,9 @@ export default function JerseyGroceryApp() {
   const removeFromFavBasket   = useCallback(key=>setFavBasket(p=>{const n={...p};n[key]>1?n[key]--:delete n[key];return n;}), []);
   const deleteFromFavBasket   = useCallback(key=>setFavBasket(p=>{const n={...p};delete n[key];return n;}), []);
 
+  const searched = useMemo(()=>searchProducts(activeCategory==="All" ? allProducts : allProducts.filter(p=>p.cat===activeCategory), searchQuery),[allProducts,activeCategory,searchQuery]);
   const filteredProducts = useMemo(()=>{
-    let list = allProducts;
-    if(activeCategory!=="All") list = list.filter(p=>p.cat===activeCategory);
-    if(searchQuery) {
-      const searchTerms = normalizeSearch(searchQuery).split(" ").filter(Boolean);
-      list = list.filter(p=>{
-        const normName = normalizeSearch(p.name);
-        return searchTerms.every(term=>normName.includes(term));
-      });
-    }
+    let list = searched.list;
     if(pinnedStore) list = list.filter(p=>p.prices[pinnedStore]>0);
     list = list.filter(p=>STORES.some(s=>!disabledStores.has(s.id) && p.prices[s.id]>0));
     if(sortBy==="essentials") {
@@ -20201,7 +20211,7 @@ export default function JerseyGroceryApp() {
     if(sortBy==="az")        return [...list].sort((a,b)=>a.name.localeCompare(b.name));
     if(sortBy==="cat")       return [...list].sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
     return list;
-  },[allProducts,activeCategory,searchQuery,pinnedStore,sortBy,disabledStores]);
+  },[searched,pinnedStore,sortBy,disabledStores]);
 
   useEffect(() => { setVisibleCount(60); }, [filteredProducts]);
 
@@ -20696,6 +20706,7 @@ export default function JerseyGroceryApp() {
               </div>
             ) : (
               <div style={{ fontSize:10.5,fontWeight:700,color:lightMode?"#0f172a":"#ffffff",marginBottom:10 }}>
+                {searched.closest && filteredProducts.length>0 && <div style={{ fontSize:13,marginBottom:5,color:lightMode?"#92400e":"#fcd34d" }}>No exact match, so here {filteredProducts.length===1?"is the closest one":"are the closest ones"}:</div>}
                 {filteredProducts.length} product{filteredProducts.length!==1?"s":""}
                 {searchQuery&&` · "${searchQuery}"`}
                 {activeCategory!=="All"&&` · ${activeCategory.replace(/^[^\s]+\s/,"")}`}
