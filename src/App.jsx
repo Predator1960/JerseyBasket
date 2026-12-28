@@ -21329,7 +21329,7 @@ export default function JerseyGroceryApp() {
             <div style={{ marginTop:16,background:lightMode?"rgba(180,120,0,.07)":"rgba(234,179,8,.06)",border:lightMode?"1px solid rgba(180,120,0,.2)":"1px solid rgba(234,179,8,.17)",borderRadius:12,padding:15 }}>
               <div style={{ fontSize:11,color:lightMode?"#78350f":"#fbbf24",fontWeight:700,marginBottom:6 }}>ℹ️ Jersey Pricing Context</div>
               <div style={{ fontSize:10.5,color:lightMode?"#334155":"#94a3b8",lineHeight:1.85 }}>
-                Groceries in Jersey average <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>14–19% more</strong> than UK mainland prices due to freight costs, the small market size, and higher labour costs. Without Aldi or Lidl, low-income households can pay up to <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>49% more</strong> than their UK counterparts. No single shop is cheapest for everything, so it pays to compare.
+                The same shopping at the same supermarket costs about <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>14% more</strong> in Jersey than in the UK, because of freight, labour and tax. Without Aldi or Lidl, low-income families could be paying as much as <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>49% more</strong> than families in the UK (source: Policy Centre Jersey, July 2025). No single shop is cheapest for everything, so it pays to compare.
               </div>
             </div>
           </div>
