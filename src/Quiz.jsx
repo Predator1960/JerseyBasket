@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 
 /* January Quiz (built 28 Dec 2026). Five questions a week, answered by finding things in the app.
    Questions: public/quiz.json (only the week that is open is shown). Correct answers are NEVER in the app or on
@@ -54,6 +54,7 @@ export function useQuiz(active) {
   }, [active]);
   return week;
 }
+const lastQ = {};   // the question each quiz was left at, so it reopens there and not at question 1
 // The week as one of its two quizzes: "main" (full app) or "easy" (Easy view)
 export const quizFor = (week, kind) => {
   if (!week) return week;
@@ -177,6 +178,12 @@ export function QuizPill({ week, found, onOpen, easy = false }) {
 
 export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false }) {
   const fs = (n) => (easy ? Math.max(18, Math.round(n * 1.4)) : n);   // Easy view: nothing smaller than 18
+  const scroller = useRef(null), qRefs = useRef([]);
+  const spot = easy ? "easy" : "main";
+  useLayoutEffect(() => {
+    const box = scroller.current, el = qRefs.current[lastQ[spot]];
+    if (box && el) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+  }, [spot]);
   const D = keyOf(DRAFT, week), S = keyOf(SENT, week);
   const [a, setA] = useState(() => { const d = load(D, {}); return week && d.week === week.n ? d.a || [] : []; });
   const [who, setWho] = useState(() => ({ name: "", mobile: "", email: "", ...load(WHO, {}) }));
@@ -190,7 +197,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
     fetch(`${QUIZ.url}?board=1`).then(r => r.json()).then(j => { if (!dead && j && j.ok) setBoard(j[easy ? "easy" : "main"] || null); }).catch(() => {});
     return () => { dead = true; };
   }, [easy]);
-  const put = (i, v) => setA(o => { const n = [...o]; n[i] = v; save(D, { week: week.n, a: n }); return n; });
+  const put = (i, v) => { lastQ[spot] = i; setA(o => { const n = [...o]; n[i] = v; save(D, { week: week.n, a: n }); return n; }); };
   const n = week ? week.questions.filter((_, i) => String(a[i] || "").trim()).length : 0;
   const email = who.email.trim();
   const ready = n > 0 && who.name.trim() && mobileOk(who.mobile) && (!email || emailOk(email)) && adult && state !== "sending";
@@ -204,6 +211,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
       if (!j.ok) throw new Error(j.error || "failed");
       save(WHO, { name: who.name.trim(), mobile: who.mobile, email });
       save(S, [...new Set([...load(S, []), week.n])]);
+      delete lastQ[spot];
       setState("sent");
       ga("quiz_send", { quiz: easy ? "easy" : "main", week: week.n, answered: n });
     } catch (e) { setState(["closed", "other", "email"].includes(e.message) ? e.message : "error"); }
@@ -229,7 +237,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
           </div>
           <button aria-label={rules ? "Back to the quiz" : "Close the quiz"} onClick={() => (rules ? setRules(false) : onClose())} style={{ ...glossy, width: 38, height: 38, background: "rgba(20,83,45,.15)", color: G, fontSize: fs(17) }}>✕</button>
         </div>
-        <div style={{ overflowY: "auto", padding: "14px 18px 26px" }}>
+        <div ref={scroller} style={{ overflowY: "auto", padding: "14px 18px 26px" }}>
           {rules ? QUIZ_RULES.map(([h, ls]) => (
             <div key={h} style={{ marginBottom: 13 }}>
               <div style={{ fontSize: fs(13.5), fontWeight: 900, color: INK, marginBottom: 3 }}>{h}</div>
@@ -241,7 +249,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
               <div style={{ ...box, ...small, fontSize: fs(13) }}>{easy ? "There is also a harder quiz in the normal view, with bigger prizes. " : "Prefer something simpler? There's an easier quiz in Easy view, with big text and its own prizes. "}<strong>You can only enter one of them.</strong>
                 {onSwitch && <button onClick={onSwitch} style={{ ...glossy, display: "block", marginTop: 8, padding: "8px 13px", fontSize: fs(12.5), background: "rgba(20,83,45,.14)", color: G }}>{easy ? "See the harder quiz" : "Try the easier quiz"}</button>}</div>
               {week.questions.map((q, i) => (
-                <div key={i} style={box}>
+                <div key={i} ref={el => { qRefs.current[i] = el; }} data-q={i + 1} style={box}>
                   <div style={{ fontSize: fs(14.5), fontWeight: 800, color: INK, lineHeight: 1.4 }}>{i + 1}. {q.q}</div>
                   {q.items && <ul style={{ margin: "8px 0 8px", paddingLeft: 22, fontSize: fs(14), fontWeight: 700, color: INK, lineHeight: 1.7 }}>{q.items.map(x => <li key={x}>{x}</li>)}</ul>}
                   {q.hint && <div style={{ ...small, margin: "4px 0 9px" }}>💡 {q.hint}</div>}
@@ -255,7 +263,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
                       <input aria-label={`Answer to question ${i + 1}`} inputMode={q.type === "price" ? "decimal" : q.type === "number" ? "numeric" : "text"} maxLength={60} value={a[i] || ""} onChange={e => put(i, e.target.value)} placeholder={q.type === "price" ? "0.00" : "Your answer"} style={inp} />
                     </div>
                   )}
-                  <button onClick={() => { ga("quiz_find", { week: week.n, question: i + 1 }); onFind(); }} style={{ ...glossy, marginTop: 9, padding: "8px 13px", fontSize: fs(12.5), background: "rgba(20,83,45,.14)", color: G }}>🔍 Go and find it</button>
+                  <button onClick={() => { ga("quiz_find", { week: week.n, question: i + 1 }); lastQ[spot] = i; onFind(); }} style={{ ...glossy, marginTop: 9, padding: "8px 13px", fontSize: fs(12.5), background: "rgba(20,83,45,.14)", color: G }}>🔍 Go and find it</button>
                 </div>
               ))}
               <div style={box}>

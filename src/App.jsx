@@ -19952,6 +19952,7 @@ export default function JerseyGroceryApp() {
   const [showQuiz, setShowQuiz] = useState(QUIZ_LINK);
   const quizShown = quizPh === "ended" || (quizPh === "live" && !!quizWeek);
   const mealsPromo = compPh !== "soon" && compPh !== "live" && Date.now() < MEALS_PROMO_UNTIL;
+  const [quizFindNo, setQuizFindNo] = useState(0);   // Easy view: each "Go and find it" starts with an empty search box
   const [quizHunting, setQuizHunting] = useState(false);   // closed the quiz to look for an answer: show the "Back to quiz" button
   const compData = useCompData(compPh !== "off");
   // "Estimated price" pop-out on a product card asks for a receipt via this event
@@ -20393,11 +20394,11 @@ export default function JerseyGroceryApp() {
     </div>
   );
 
-  if (easyMode && !mealImport) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} collected={collectedItems} setCollected={setCollectedItems} onExit={()=>setEasy(false)}
+  if (easyMode && !mealImport) return <EasyView products={allProducts} basket={basket} setBasket={setBasket} collected={collectedItems} setCollected={setCollectedItems} onExit={()=>setEasy(false)} quizFindNo={quizFindNo}
     quizButton={quizPh !== "off" && <QuizEasyButton week={quizEasy} found={quizFound(quizEasy)} phase={quizPh} onOpen={()=>setShowQuiz(true)} />}
     quizLayer={quizPh !== "off" && <>
       {quizHunting && !showQuiz && quizEasy && <QuizPill easy week={quizEasy} found={quizFound(quizEasy)} onOpen={()=>setShowQuiz(true)} />}
-      {showQuiz && <QuizModal easy key={quizEasy ? quizEasy.n : 0} week={quizEasy} phase={quizPh} onClose={()=>{ setShowQuiz(false); setQuizHunting(false); }} onFind={()=>{ setShowQuiz(false); setQuizHunting(true); }} onSwitch={()=>{ setEasy(false); setShowQuiz(true); }} />}
+      {showQuiz && <QuizModal easy key={quizEasy ? quizEasy.n : 0} week={quizEasy} phase={quizPh} onClose={()=>{ setShowQuiz(false); setQuizHunting(false); }} onFind={()=>{ setShowQuiz(false); setQuizHunting(true); setQuizFindNo(n=>n+1); }} onSwitch={()=>{ setEasy(false); setShowQuiz(true); }} />}
     </>} />;
 
   // "Easy view" bar shown at the top of the Shop page and above Your Basket
@@ -22879,12 +22880,13 @@ function SendListPanel({ basket, products, easy = false, lightMode = false }) {
   );
 }
 
-function EasyView({ products, basket, setBasket, collected=new Set(), setCollected=()=>{}, onExit, quizButton=null, quizLayer=null }) {
+function EasyView({ products, basket, setBasket, collected=new Set(), setCollected=()=>{}, onExit, quizButton=null, quizLayer=null, quizFindNo=0 }) {
   const [tab, setTab]       = useState("find");     // find | list
   const [query, setQuery]   = useState("");
   const [shown, setShown]   = useState(12);
   const [confirmClear, setConfirmClear] = useState(false);
   useEffect(()=>{ setShown(12); }, [query]);
+  useEffect(()=>{ if (!quizFindNo) return; setTab("find"); setQuery(""); try { window.scrollTo(0,0); } catch {} }, [quizFindNo]);
   useEffect(()=>{ try { window.gtag && window.gtag("event","easy_view_open"); } catch {} }, []);
   // index.html gives html/body/#root overflow-x:hidden, which turns them into scroll boxes and
   // stops position:sticky working. "clip" hides sideways overflow the same way without that, so
