@@ -48,14 +48,15 @@ def wrap(text, f, width):
     return out + [line]
 
 
-# cover
-g.init()
-place_art(0, (70, 44, 1010, 1130))
-g.card3d((44, 1040, 1036, 1256), *g.GOLD, r=36, lift=1.1)
-g.d.text((540, 1110), "Smart Shopping", font=g.font("georgiab.ttf", 76), fill=g.INK_GOLD, anchor="mm")
-g.d.text((540, 1196), "with JerseyBasket", font=g.font("georgiab.ttf", 62), fill=g.INK_GOLD, anchor="mm")
-g.d.text((540, 1304), "Swipe to read Lotty’s story  ›", font=g.font("segoeuib.ttf", 36), fill=(255, 255, 255), anchor="mm")
-g.img.save(os.path.join(OUT, "00 Cover.png"))
+# covers: one for posts, one for the video
+for name, line in [("00 Cover.png", "Swipe to read Lotty’s story  ›"), ("00 Video cover.png", "Listen to Lotty’s story")]:
+    g.init()
+    place_art(0, (70, 44, 1010, 1130))
+    g.card3d((44, 1040, 1036, 1256), *g.GOLD, r=36, lift=1.1)
+    g.d.text((540, 1110), "Smart Shopping", font=g.font("georgiab.ttf", 76), fill=g.INK_GOLD, anchor="mm")
+    g.d.text((540, 1196), "with JerseyBasket", font=g.font("georgiab.ttf", 62), fill=g.INK_GOLD, anchor="mm")
+    g.d.text((540, 1304), line, font=g.font("segoeuib.ttf", 36), fill=(255, 255, 255), anchor="mm")
+    g.img.save(os.path.join(OUT, name))
 
 for i, text in enumerate(PAGES, 1):
     g.init()
