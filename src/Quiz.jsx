@@ -187,6 +187,7 @@ export function QuizModal({ week, phase, onClose, onFind }) {
               {week.questions.map((q, i) => (
                 <div key={i} style={box}>
                   <div style={{ fontSize: 14.5, fontWeight: 800, color: INK, lineHeight: 1.4 }}>{i + 1}. {q.q}</div>
+                  {q.items && <ul style={{ margin: "8px 0 8px", paddingLeft: 22, fontSize: 14, fontWeight: 700, color: INK, lineHeight: 1.7 }}>{q.items.map(x => <li key={x}>{x}</li>)}</ul>}
                   {q.hint && <div style={{ ...small, margin: "4px 0 9px" }}>💡 {q.hint}</div>}
                   {q.type === "store" ? (
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 7 }}>
