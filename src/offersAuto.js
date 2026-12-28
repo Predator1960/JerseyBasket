@@ -1206,7 +1206,6 @@ export const AUTO_OFFERS = [
   { id:16514, store:"coop", price:1.42, until:"2026-12-29" },
   { id:16515, store:"coop", price:1.26, until:"2026-12-29" },
   { id:16576, store:"coop", price:7.5, until:"2027-01-05" },
-  { id:16589, store:"coop", price:6.5, card:"Co-op members", seen:"2026-12-13" },
   { id:16590, store:"coop", price:13, card:"Co-op members", until:"2027-01-05" },
   { id:16591, store:"coop", price:23, until:"2027-01-05" },
   { id:16598, store:"coop", price:8, until:"2027-01-05" },
