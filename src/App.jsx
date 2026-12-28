@@ -21315,7 +21315,7 @@ export default function JerseyGroceryApp() {
                       {/* description — inline on desktop, full width below on mobile */}
                       <div style={{ background:lightMode?"rgba(0,0,0,.04)":"rgba(255,255,255,.03)",border:lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.1)",borderRadius:10,padding:"7px 12px",flex:1,minWidth:"100%",fontSize:11,fontWeight:700,color:lightMode?"#1e293b":"#e2e8f0",lineHeight:1.6 }}>
                         {store.id==="coop"&&"✅ Best overall value. Family-friendly. Open on Sundays, with shorter hours."}
-                        {store.id==="morrisons"&&"⚠️ Prices ~45% above UK Morrisons. Convenience format across multiple branches."}
+                        {store.id==="morrisons"&&"🏪 Convenience stores with multiple branches across Jersey."}
                         {store.id==="ms"&&"✨ Premium quality. Freight surcharge applied. Best for special occasions."}
                         {store.id==="waitrose"&&"🌱 Excellent organic & ethical range. Great health-conscious choice."}
                         {store.id==="iceland"&&"🧊 Best for frozen & freezer staples, with stores across Jersey."}
