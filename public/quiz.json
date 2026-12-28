@@ -34,8 +34,8 @@
         },
         {
           "type": "price",
-          "q": "This one is separate from your basket. In My Meals, how much is the ready-made \"Spaghetti bolognese for 4\"?",
-          "hint": "Tap Saved, then Everyday meals, then the meal's name. The price shows under it. You don't need to add it to your basket."
+          "q": "This one is separate from your basket. In My Meals, what \"about\" price is shown for the ready-made \"Spaghetti bolognese for 4\"?",
+          "hint": "Tap Saved, then Everyday meals, then the meal's name. Look under its name for \"about £\" and type that amount. You don't need to add it to your basket."
         }
       ],
       "easy": [
