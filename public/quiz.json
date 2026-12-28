@@ -29,13 +29,13 @@
         },
         {
           "type": "price",
-          "q": "Add the ready-made \"Spaghetti bolognese for 4\" to My Meals. What price does it show?",
-          "hint": "Tap Saved, then Everyday meals."
+          "q": "Keep the same five items in your basket. What would they cost in total if you used two shops instead of one?",
+          "hint": "In your basket, scroll down to Split & Save and look at \"2 stores\"."
         },
         {
           "type": "price",
-          "q": "Same basket: what would all five cost if you used two shops instead of one?",
-          "hint": "Scroll down to Split & Save in your basket."
+          "q": "This one is separate from your basket. In My Meals, how much is the ready-made \"Spaghetti bolognese for 4\"?",
+          "hint": "Tap Saved, then Everyday meals, then the meal's name. The price shows under it. You don't need to add it to your basket."
         }
       ]
     }
