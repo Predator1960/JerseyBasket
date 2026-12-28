@@ -3,7 +3,7 @@
 Big words on dark green, then the real app (Easy view) on a phone, then the web address.
 Usage:  python marketing-tools/make_price_video.py <folder with e00.png .. e11.png and final.png> <out.mp4>
 """
-import os, sys, subprocess
+import glob, os, sys, subprocess
 import numpy as np
 import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -57,6 +57,7 @@ def background(t):
     return Image.fromarray(np.clip(np.stack(chans, -1) + noise + .5, 0, 255).astype(np.uint8))
 BGS = [background(i * .5) for i in range(SECS * 2 + 1)]
 def bg(t):
+    t = t % (2 * SECS); t = min(t, 2 * SECS - t)   # drift there and back in longer videos
     i = min(len(BGS) - 2, int(t * 2)); return Image.blend(BGS[i], BGS[i + 1], t * 2 - i)
 
 
@@ -78,8 +79,8 @@ def phone(sc):
     im.paste(full, (B, B), m)
     ImageDraw.Draw(im).rounded_rectangle([im.width / 2 - 90, 30, im.width / 2 + 90, 52], 11, fill=(12, 14, 16, 255))
     return im
-TYPED = [phone(screen(f"e{i:02d}", blur=262 if i else 0)) for i in range(12)]
-FINAL = phone(screen("final", blur=641))   # only the first result stays sharp
+TYPED = [phone(screen(f"e{i:02d}", blur=262 if i else 0)) for i in range(len(glob.glob(os.path.join(SRC, "e[0-9][0-9].png"))))]
+FINAL = phone(screen("final", blur=float(open(os.path.join(SRC, "cut.txt")).read())))   # only the first result stays sharp
 
 # ---- words
 A1, A2 = text("Same", 210), text("8 cans.", 210); A3 = text(ITEM, 54, SOFT, "segoeui.ttf")
@@ -111,7 +112,7 @@ def frame(t):
     if T4 <= t < T5:
         u = t - T4
         show(fr, Q, t, T4, T4 + 2.1, 300); show(fr, Q2, t, T4 + .1, T4 + 2.1, 400)
-        im = FINAL if u > 1.75 else TYPED[min(11, max(0, int((u - .55) / .095) + 1))] if u > .55 else TYPED[0]
+        im = FINAL if u > 1.75 else TYPED[min(len(TYPED) - 1, max(0, int((u - .55) / .095) + 1))] if u > .55 else TYPED[0]
         z = 1 + .1 * smooth((u - 1.9) / 1.2)
         k = ease(u / .7); top = 500 + (1 - k) * 700 - 430 * smooth((u - 1.9) / .8)   # lift the answer clear of Instagram's caption
         put(fr, im, CX, top + im.height * z / 2, min(1, k * 1.5) * smooth((T5 - t) / .22), z)
@@ -122,9 +123,12 @@ def frame(t):
     return fr
 
 
-if __name__ == "__main__":
+def render(frame, secs, out):
     ff = subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "4",
-        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
-    for i in range(FPS * SECS): ff.stdin.write(frame(i / FPS).tobytes())
-    ff.stdin.close(); sys.exit(ff.wait())
+        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for i in range(round(FPS * secs)): ff.stdin.write(frame(i / FPS).tobytes())
+    ff.stdin.close(); return ff.wait()
+
+
+if __name__ == "__main__": sys.exit(render(frame, SECS, OUT))
