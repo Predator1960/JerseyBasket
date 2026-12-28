@@ -173,7 +173,7 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { liveOffers, offersFor, offerText, offerEnds } from "./offers";
-import { QUIZ_LINK, quizPhase, quizFound, useQuiz, QuizBanner, QuizPill, QuizModal } from "./Quiz";
+import { QUIZ_LINK, quizPhase, quizFound, useQuiz, QuizBanner, QuizMealsRow, QuizPill, QuizModal } from "./Quiz";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    STORES
@@ -19949,6 +19949,8 @@ export default function JerseyGroceryApp() {
   const quizPh   = quizPhase();
   const quizWeek = useQuiz(quizPh === "live");
   const [showQuiz, setShowQuiz] = useState(QUIZ_LINK);
+  const quizShown = quizPh === "ended" || (quizPh === "live" && !!quizWeek);
+  const mealsPromo = compPh !== "soon" && compPh !== "live" && Date.now() < MEALS_PROMO_UNTIL;
   const [quizHunting, setQuizHunting] = useState(false);   // closed the quiz to look for an answer: show the "Back to quiz" button
   const compData = useCompData(compPh !== "off");
   // "Estimated price" pop-out on a product card asks for a receipt via this event
@@ -20564,11 +20566,12 @@ export default function JerseyGroceryApp() {
               </div>
             )}
 
-            {/* ── JANUARY QUIZ BANNER: takes the My meals spot while the quiz is on ── */}
-            {quizPh !== "off" && <QuizBanner week={quizWeek} found={quizFound(quizWeek)} phase={quizPh} onOpen={()=>setShowQuiz(true)} />}
+            {/* ── JANUARY QUIZ: shares the My meals spot, half each, while both are on ── */}
+            {quizShown && mealsPromo && <QuizMealsRow week={quizWeek} found={quizFound(quizWeek)} phase={quizPh} onQuiz={()=>setShowQuiz(true)} onMeals={openMyMeals} />}
+            {quizShown && !mealsPromo && <QuizBanner week={quizWeek} found={quizFound(quizWeek)} phase={quizPh} onOpen={()=>setShowQuiz(true)} />}
 
             {/* ── MY MEALS BANNER (3 Dec 2026): same bright yellow spot, shown when no competition is running ── */}
-            {compPh !== "soon" && compPh !== "live" && quizPh === "off" && Date.now() < MEALS_PROMO_UNTIL && (
+            {mealsPromo && !quizShown && (
               <div className="compBanner" role="button" tabIndex={0} onClick={openMyMeals} onKeyDown={e=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openMyMeals(); } }} style={{ marginBottom:18,background:"linear-gradient(180deg,#FFF27A 0%,#FFD60A 45%,#F5A700 100%)",border:"1px solid rgba(255,255,255,.55)",borderRadius:16,padding:"16px 44px 16px 16px",display:"flex",alignItems:"center",justifyContent:"center",gap:12,cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:"0 5px 0 #B45309, 0 9px 22px rgba(245,167,0,.55), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -3px 6px rgba(180,83,9,.25)",animation:"mealPulse 2.4s ease-in-out infinite" }}>
                 <style>{`@keyframes mealPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes compShine{0%{left:-60%}100%{left:120%}}@media (prefers-reduced-motion: reduce){.compBanner,.compBanner span{animation:none!important}}`}</style>
                 {/* glossy top half, like the store buttons */}

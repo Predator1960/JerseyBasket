@@ -118,6 +118,27 @@ export function QuizBanner({ week, found, phase, onOpen }) {
   );
 }
 
+// Quiz (yellow) and My meals (purple) side by side, half the width each, while both are being promoted
+export function QuizMealsRow({ week, found, phase, onQuiz, onMeals }) {
+  const sent = week && load(SENT, []).includes(week.n);
+  const tile = { ...glossy, minWidth: 0, padding: "13px 8px 12px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", borderRadius: 16 };
+  const title = { fontSize: 16, lineHeight: 1.2, marginTop: 4 }, sub = { fontSize: 12, fontWeight: 700, lineHeight: 1.35, marginTop: 4 };
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 18 }}>
+      <button onClick={onQuiz} style={{ ...tile, background: "linear-gradient(180deg,#FFF27A 0%,#FFD60A 45%,#F5A700 100%)", boxShadow: "0 4px 0 #b45309, 0 8px 20px rgba(245,167,0,.3)", color: INK }}>
+        <span style={{ fontSize: 30, lineHeight: 1.1 }} aria-hidden="true">🧠</span>
+        <span style={title}>January Quiz</span>
+        <span style={{ ...sub, color: "#3f2a00" }}>{phase === "ended" ? "See the results" : sent ? "✅ Answers sent" : found ? `${found} of ${week.questions.length} done. Carry on` : "Win a £25 voucher"}</span>
+      </button>
+      <button onClick={onMeals} style={{ ...tile, background: "linear-gradient(180deg,#9333ea 0%,#7e22ce 50%,#581c87 100%)", boxShadow: "0 4px 0 #3b0764, 0 8px 20px rgba(126,34,206,.35), inset 0 1px 0 rgba(255,255,255,.35)", color: "#fff" }}>
+        <span style={{ fontSize: 30, lineHeight: 1.1 }} aria-hidden="true">🍽️</span>
+        <span style={title}>My Meals</span>
+        <span style={sub}>Shop your dinners in one tap</span>
+      </button>
+    </div>
+  );
+}
+
 export function QuizPill({ week, found, onOpen }) {
   return (
     <button onClick={onOpen} style={{ ...glossy, position: "fixed", left: 12, bottom: "calc(150px + env(safe-area-inset-bottom, 0px))", zIndex: 240, padding: "11px 15px", borderRadius: 30, fontSize: 13.5, color: INK, background: "linear-gradient(180deg,#FFF27A,#F5A700)", boxShadow: "0 3px 0 #b45309, 0 6px 18px rgba(0,0,0,.45)" }}>
