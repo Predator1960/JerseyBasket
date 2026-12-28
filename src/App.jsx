@@ -183,7 +183,7 @@ const STORES = [
   { id:"ms",        name:"M&S Food",  short:"M&S",      tag:"Premium",    color:"#94a3b8", emoji:"✨", note:"St John (recent) · St Helier (older)" },
   { id:"waitrose",  name:"Waitrose",  short:"Waitrose", tag:"Organic",    color:"#0d9488", emoji:"🌱", note:"St Saviour" },
   { id:"iceland",   name:"Iceland",   short:"Iceland",  tag:"Frozen",     color:"#dc2626", emoji:"🧊", note:"Bath St, The Parade, St Peter & more" },
-  { id:"alliance",  name:"Alliance",  short:"Alliance", tag:"Great Value · Local Choice", color:"#cc0000", emoji:"🎯", note:"Multiple locations across Jersey" },
+  { id:"alliance",  name:"Alliance",  short:"Alliance", tag:"Local Choice", color:"#cc0000", emoji:"🎯", note:"Multiple locations across Jersey" },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════════
