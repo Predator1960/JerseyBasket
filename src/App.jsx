@@ -178,7 +178,7 @@ import { liveOffers, offersFor, offerText, offerEnds } from "./offers";
    STORES
 ═══════════════════════════════════════════════════════════════════════════ */
 const STORES = [
-  { id:"coop",      name:"CI Co-op",  short:"Co-op",    tag:"Best Value", color:"#1d4ed8", emoji:"🌿", note:"Grande Marché, St Peter & branches" },
+  { id:"coop",      name:"CI Co-op",  short:"Co-op",    tag:"Member Prices", color:"#1d4ed8", emoji:"🌿", note:"Grande Marché, St Peter & branches" },
   { id:"morrisons", name:"Morrisons", short:"Morrisons",tag:"Convenience",color:"#eab308", emoji:"🛒", note:"The Parade, Benest's & branches" },
   { id:"ms",        name:"M&S Food",  short:"M&S",      tag:"Premium",    color:"#94a3b8", emoji:"✨", note:"St John (recent) · St Helier (older)" },
   { id:"waitrose",  name:"Waitrose",  short:"Waitrose", tag:"Organic",    color:"#0d9488", emoji:"🌱", note:"St Saviour" },
@@ -21314,7 +21314,7 @@ export default function JerseyGroceryApp() {
                       </div>
                       {/* description — inline on desktop, full width below on mobile */}
                       <div style={{ background:lightMode?"rgba(0,0,0,.04)":"rgba(255,255,255,.03)",border:lightMode?"1px solid rgba(0,0,0,.1)":"1px solid rgba(255,255,255,.1)",borderRadius:10,padding:"7px 12px",flex:1,minWidth:"100%",fontSize:11,fontWeight:700,color:lightMode?"#1e293b":"#e2e8f0",lineHeight:1.6 }}>
-                        {store.id==="coop"&&"✅ Best overall value. Family-friendly. Open on Sundays, with shorter hours."}
+                        {store.id==="coop"&&"🛒 Large stores and member prices. Open on Sundays, with shorter hours."}
                         {store.id==="morrisons"&&"🏪 Convenience stores with multiple branches across Jersey."}
                         {store.id==="ms"&&"✨ Premium quality. Freight surcharge applied. Best for special occasions."}
                         {store.id==="waitrose"&&"🌱 Excellent organic & ethical range. Great health-conscious choice."}
@@ -21329,7 +21329,7 @@ export default function JerseyGroceryApp() {
             <div style={{ marginTop:16,background:lightMode?"rgba(180,120,0,.07)":"rgba(234,179,8,.06)",border:lightMode?"1px solid rgba(180,120,0,.2)":"1px solid rgba(234,179,8,.17)",borderRadius:12,padding:15 }}>
               <div style={{ fontSize:11,color:lightMode?"#78350f":"#fbbf24",fontWeight:700,marginBottom:6 }}>ℹ️ Jersey Pricing Context</div>
               <div style={{ fontSize:10.5,color:lightMode?"#334155":"#94a3b8",lineHeight:1.85 }}>
-                Groceries in Jersey average <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>14–19% more</strong> than UK mainland prices due to freight costs, the small market size, and higher labour costs. Without Aldi or Lidl, low-income households can pay up to <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>49% more</strong> than their UK counterparts. The CI Co-op (Grande Marché) consistently offers the best everyday value for Jersey residents.
+                Groceries in Jersey average <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>14–19% more</strong> than UK mainland prices due to freight costs, the small market size, and higher labour costs. Without Aldi or Lidl, low-income households can pay up to <strong style={{ color:lightMode?"#78350f":"#fbbf24" }}>49% more</strong> than their UK counterparts. No single shop is cheapest for everything, so it pays to compare.
               </div>
             </div>
           </div>
