@@ -12,16 +12,16 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.expanduser("~")
 os.makedirs(OUT, exist_ok=True)
 INK = (28, 44, 38)
 PAGES = [
-    "Managing a household budget in Jersey could be a tricky puzzle. Sitting at her kitchen table with her monthly expenses, Lotty frowned gently at a stack of grocery receipts. Beside her chair, her loyal black-and-tan dog tilted his head in sympathy. There had to be a smarter way to handle the weekly shop.",
+    "Managing a household budget in Jersey could be a tricky puzzle. Sitting at her kitchen table with her monthly expenses, Lotty frowned gently at a stack of grocery receipts. Beside her chair, her loyal black-and-tan dog Gizmo tilted his head in sympathy. There had to be a smarter way to handle the weekly shop.",
     "Lotty picked up her phone and opened JerseyBasket.je. Built specifically for island residents, the site allowed users to build a complete grocery list and instantly compare total basket prices across Jersey’s major supermarkets.",
     "She started by adding her weekly basics: fresh milk, whole-grain bread, and free-range eggs. As each item dropped into her digital basket, JerseyBasket.je dynamically calculated which local store would offer the best overall deal.",
     "Next came the produce aisle. Lotty added local Jersey Royal potatoes, crisp carrots, and fresh apples. Comparing overall basket totals meant she didn’t have to guess which supermarket had the best value for money.",
-    "She added cleaning supplies, pantry essentials, and couldn’t forget a bag of crunchy treats for her companion. With her entire shopping list complete, JerseyBasket.je clearly highlighted the supermarket offering the lowest total bill.",
+    "She added cleaning supplies, pantry essentials, and couldn’t forget a bag of crunchy treats for Gizmo. With her entire shopping list complete, JerseyBasket.je clearly highlighted the supermarket offering the lowest total bill.",
     "Looking at the screen, Lotty beamed. One supermarket came out cheapest for her basket. She had found her store without leaving the sofa.",
     "With a good idea of where to find the best prices on the island, Lotty preferred to do her shopping in person. She grabbed her reusable tote bags and car keys, ready to go.",
     "Arriving at her chosen supermarket in Jersey, Lotty pushed a trolley into the bright, cheerful store aisles. Guided by her JerseyBasket.je list on her phone, she walked right to the shelves with complete confidence.",
-    "She picked out her fresh produce, dairy, and household goods, enjoying the hands-on satisfaction of selecting her own items while knowing she’d checked the prices before she left home.",
-    "Back home in her sunlit kitchen, Lotty unpacked her smart haul. As her pup happily enjoyed his treat, Lotty felt a deep sense of accomplishment. Try it free at JerseyBasket.je. No sign-up needed. Prices can change, so check in store.",
+    "She picked out her fresh produce, dairy, and household goods, enjoying the hands-on satisfaction of selecting her own items while knowing she’d checked the prices before she left home. Also marking the items off as she put them in the basket.",
+    "Back home in her sunlit kitchen, Lotty unpacked her smart haul. As her little Gizmo happily enjoyed his treat, Lotty felt a deep sense of accomplishment. Try it free at JerseyBasket.je. No sign-up needed. Prices can change, so check in store.",
 ]
 
 
@@ -49,7 +49,7 @@ def wrap(text, f, width):
 
 
 # covers: one for posts, one for the video
-for name, line in [("00 Cover.png", "Swipe to read Lotty’s story  ›"), ("00 Video cover.png", "Listen to Lotty’s story")]:
+for name, line in [("00 Cover.png", "Swipe to read Lotty’s story  ›"), ("00 Video cover.png", "Listen to Lotty and Gizmo’s story")]:
     g.init()
     place_art(0, (70, 44, 1010, 1130))
     g.card3d((44, 1040, 1036, 1256), *g.GOLD, r=36, lift=1.1)
