@@ -1,0 +1,36 @@
+{
+  "weeks": [
+    {
+      "n": 1,
+      "opens": "2027-01-04T00:00:00Z",
+      "closes": "2027-01-11T00:00:00Z",
+      "questions": [
+        {
+          "type": "store",
+          "q": "In the app, which shop has the lowest price for the Old El Paso Smoky BBQ Fajita Kit 500g?",
+          "hint": "Type \"fajita kit\" in the search bar. The cheapest shop is shown first."
+        },
+        {
+          "type": "price",
+          "q": "DRAFT: chosen after the 30 December offers update. What is the offer price?",
+          "hint": "Tap Special Offers near the top of the home screen."
+        },
+        {
+          "type": "store",
+          "q": "Start with an empty basket and add one of each: Tunnock's Milk Chocolate Tea Cakes 6 pack, Carnation Condensed Milk 397g, 7Up Zero Sugar 8 x 330ml, Quorn Mince 300g and Galaxy Instant Hot Chocolate 250g. Which single shop has the lowest total for all five?",
+          "hint": "Open the Basket tab to see each shop's total. Already have a basket? Tap \"Save this basket as a meal\" first, so you can get it back."
+        },
+        {
+          "type": "price",
+          "q": "Add the ready-made \"Spaghetti bolognese for 4\" to My Meals. What price does it show?",
+          "hint": "Tap Saved, then Everyday meals."
+        },
+        {
+          "type": "price",
+          "q": "Same basket: what would all five cost if you used two shops instead of one?",
+          "hint": "Scroll down to Split & Save in your basket."
+        }
+      ]
+    }
+  ]
+}

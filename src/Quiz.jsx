@@ -1,0 +1,253 @@
+import React, { useState, useEffect } from "react";
+
+/* January Quiz (built 28 Dec 2026). Five questions a week, answered by finding things in the app.
+   Questions: public/quiz.json (only the week that is open is shown). Correct answers are NEVER in the app or on
+   GitHub: they live in the "Key" tab of the quiz Google Sheet, and apps-script/quiz.gs marks and adds up the points.
+   Private preview: add ?quiz=preview to the address. Public link for posts: jerseybasket.je/?quiz
+   Nothing shows to the public until QUIZ.enabled is true, QUIZ.url is filled in and QUIZ.start has passed. */
+export const QUIZ = {
+  enabled: false,          // switch on once the rules are approved and the test entry has worked
+  url: "",                 // the quiz Google Apps Script web app (/exec)
+  title: "January Quiz",
+  start: Date.UTC(2027, 0, 4),
+  end: Date.UTC(2027, 1, 1),         // last quiz closes at midnight on Sunday 31 January
+  hideAfter: Date.UTC(2027, 1, 9),   // results stay up for a week
+  announce: "Tuesday 2 February 2027",
+  first: "£25 shopping voucher", draw: "£10 shopping voucher",
+  joicReg: "104262",
+};
+const q_ = (() => { try { return new URLSearchParams(window.location.search); } catch { return new URLSearchParams(""); } })();
+export const QUIZ_PREVIEW = q_.get("quiz") === "preview";
+export const quizPhase = () => {
+  if (QUIZ_PREVIEW) return "live";
+  if (!QUIZ.enabled || !QUIZ.url) return "off";
+  const n = Date.now();
+  return n < QUIZ.start ? "off" : n < QUIZ.end ? "live" : n < QUIZ.hideAfter ? "ended" : "off";
+};
+export const QUIZ_LINK = q_.has("quiz") && quizPhase() !== "off";
+
+const DRAFT = "jb_quiz_draft", SENT = "jb_quiz_sent", WHO = "jb_quiz_details";
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const ga = (ev, p) => { try { !QUIZ_PREVIEW && window.gtag && window.gtag("event", ev, p || {}); } catch {} };
+const day = (iso) => new Date(iso).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const lastDay = (iso) => day(new Date(iso).getTime() - 1);
+const STORES = [["coop", "Co-op"], ["morrisons", "Morrisons"], ["ms", "M&S"], ["waitrose", "Waitrose"], ["iceland", "Iceland"], ["alliance", "Alliance"]];
+export const contactOk = (s) => {
+  const t = String(s || "").trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t) || /^(07\d{9}|(00)?447\d{9})$/.test(t.replace(/\D/g, ""));
+};
+
+export function useQuiz(active) {
+  const [week, setWeek] = useState(null);     // null = loading, false = none open
+  useEffect(() => {
+    if (!active) return undefined;
+    let dead = false;
+    fetch(`/quiz.json?v=${Math.floor(Date.now() / 300000)}`).then(r => (r.ok ? r.json() : null)).then(j => {
+      if (dead) return;
+      const ws = (j && j.weeks) || [], n = Date.now();
+      setWeek(ws.find(w => n >= Date.parse(w.opens) && n < Date.parse(w.closes)) || (QUIZ_PREVIEW && ws[0]) || false);
+    }).catch(() => { if (!dead) setWeek(false); });
+    return () => { dead = true; };
+  }, [active]);
+  return week;
+}
+export const quizFound = (week) => {
+  if (!week) return 0;
+  const d = load(DRAFT, {});
+  return d.week === week.n ? week.questions.filter((_, i) => String((d.a || [])[i] || "").trim()).length : 0;
+};
+
+export const QUIZ_RULES = [
+  ["1. Who is running it", [
+    "The January Quiz (\"the quiz\") is run by JerseyBasket.je (\"we\", \"us\"), a sole-trader business operated by Eamonn O'Shea, The Mews, Hauteville, La Rue Coutanche, Trinity, Jersey JE3 5DW.",
+    "Contact: hello@jerseybasket.je"]],
+  ["2. Who can enter", [
+    "You must live in Jersey and be aged 18 or over.",
+    "The organiser, members of their family and anyone living in the same household cannot win.",
+    "Entry is free. No purchase is necessary."]],
+  ["3. When it runs", [
+    "There are four quizzes, opening on Mondays 4, 11, 18 and 25 January 2027. Each closes at midnight at the end of the following Sunday (10, 17, 24 and 31 January).",
+    `Winners are announced on ${QUIZ.announce}.`]],
+  ["4. How to enter", [
+    "Open the quiz in the JerseyBasket app, find the answers in the app, and send them before that week's quiz closes. Answers in social media comments, messages or emails do not count.",
+    "Give a name or alias, and a mobile number or email address so we can contact you if you win. Use the same mobile or email every week so your points are added together.",
+    "One entry per person per week. You can change your answers until the quiz closes: the last answers you send are the ones that count."]],
+  ["5. How scores work", [
+    "Each correct answer scores 1 point. Getting all five right scores 5 extra points, so the most you can score is 10 a week and 40 over the month.",
+    "Prices in the app can change during the week. We accept any answer that the app showed while that week's quiz was open.",
+    "Answers and scores are published after each quiz closes. If a question turns out to be wrong or unclear, everyone who entered that week gets the point for it."]],
+  ["6. The prizes", [
+    `Top score prize: a ${QUIZ.first} for the entrant with the most points over the four weeks.`,
+    `Prize draw: a ${QUIZ.draw} for one entrant drawn at random from everyone else who entered at least one quiz. You get one chance however many weeks you enter.`,
+    "Each voucher is for one of the six supermarkets in the app, the winner's choice, subject to availability. There is no cash alternative, and prizes cannot be transferred or exchanged. The store's own voucher terms apply."]],
+  ["7. How winners are chosen and told", [
+    "If two or more people share the top score, the winner is drawn at random from them.",
+    "Draws use a random number generator and are recorded.",
+    "We contact winners using the details they gave. Winners are named by name or alias only, and only if they agree. If a winner does not reply within 7 days, or cannot win under section 2, the prize passes to the next eligible entrant."]],
+  ["8. Your data", [
+    `JerseyBasket.je (Eamonn O'Shea, sole trader) decides how your data is used. We are registered with the Jersey Office of the Information Commissioner, registration number ${QUIZ.joicReg}.`,
+    "We collect your name or alias, your mobile number or email address, your answers and the time you sent them. We use them only to run the quiz, work out the scores and contact winners.",
+    "The leaderboard and our social media posts show names or aliases and points only. We never publish phone numbers or email addresses.",
+    "Entries are kept in a Google Sheet that only we can open. Google may store data outside Jersey, including in the EU and the USA; we rely on its standard data protection terms. We do not share or sell your details.",
+    "The app remembers your name and contact detail on your own phone so you don't have to type them each week. Tap \"Forget my details\" in the quiz to remove them.",
+    "Contact details are deleted within 30 days after the prizes have been handed over, and by 31 March 2027 at the latest. Names or aliases and points may stay in the published results.",
+    "You can ask to see, correct or delete your data, object to how we use it, or withdraw, by emailing hello@jerseybasket.je. If you're unhappy with how we handle it, you can complain to the Jersey Office of the Information Commissioner (jerseyoic.org)."]],
+  ["9. General", [
+    "We may disqualify anyone who breaks these rules or tries to cheat, for example by entering under several names.",
+    "We may change or cancel the quiz if something outside our control makes that necessary. If so, we will say so in the app and on our social media pages.",
+    "The quiz is not run by, sponsored by or connected with any of the supermarkets, or with Facebook, Instagram or LinkedIn.",
+    "These rules are governed by the law of Jersey. Our decision on all matters to do with the quiz is final."]],
+];
+
+const G = "#14532d", INK = "#0b1f12";
+const glossy = { border: "none", borderRadius: 12, fontWeight: 900, cursor: "pointer", fontFamily: "inherit" };
+const input = { width: "100%", padding: "11px 12px", borderRadius: 10, border: "1.5px solid rgba(20,83,45,.45)", background: "#fff", color: INK, fontSize: 16, boxSizing: "border-box", fontFamily: "inherit" };
+
+export function QuizBanner({ week, found, phase, onOpen }) {
+  if (phase === "live" && !week) return null;
+  return (
+    <button onClick={onOpen} style={{ ...glossy, width: "100%", marginBottom: 18, padding: "15px 16px", display: "flex", alignItems: "center", gap: 12, textAlign: "left", background: "linear-gradient(180deg,#FFF27A 0%,#FFD60A 45%,#F5A700 100%)", borderRadius: 16, boxShadow: "0 4px 0 #b45309, 0 8px 20px rgba(245,167,0,.35)" }}>
+      <span style={{ fontSize: 34 }} aria-hidden="true">🧠</span>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: "block", fontSize: 17, color: INK, lineHeight: 1.25 }}>{phase === "ended" ? "January Quiz: the results" : `January Quiz: win a ${QUIZ.first}`}</span>
+        <span style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "#3f2a00", marginTop: 3 }}>{phase === "ended" ? "Tap to see the leaderboard" : load(SENT, []).includes(week.n) ? "✅ Your answers are in. Tap to see or change them" : found ? `${found} of ${week.questions.length} answered so far. Tap to carry on` : `Find 5 answers in the app. Closes ${lastDay(week.closes)}`}</span>
+      </span>
+      <span style={{ fontSize: 28, color: "#78350f" }} aria-hidden="true">›</span>
+    </button>
+  );
+}
+
+export function QuizPill({ week, found, onOpen }) {
+  return (
+    <button onClick={onOpen} style={{ ...glossy, position: "fixed", left: 12, bottom: "calc(150px + env(safe-area-inset-bottom, 0px))", zIndex: 240, padding: "11px 15px", borderRadius: 30, fontSize: 13.5, color: INK, background: "linear-gradient(180deg,#FFF27A,#F5A700)", boxShadow: "0 3px 0 #b45309, 0 6px 18px rgba(0,0,0,.45)" }}>
+      🧠 Back to quiz ({found}/{week.questions.length})
+    </button>
+  );
+}
+
+export function QuizModal({ week, phase, onClose, onFind }) {
+  const [a, setA] = useState(() => { const d = load(DRAFT, {}); return week && d.week === week.n ? d.a || [] : []; });
+  const [who, setWho] = useState(() => ({ name: "", contact: "", ...load(WHO, {}) }));
+  const [state, setState] = useState(() => (week && load(SENT, []).includes(week.n) ? "sent" : "idle"));
+  const [board, setBoard] = useState(null);
+  const [rules, setRules] = useState(false);
+  const [adult, setAdult] = useState(false);
+  useEffect(() => {
+    if (!QUIZ.url) return undefined;
+    let dead = false;
+    fetch(`${QUIZ.url}?board=1`).then(r => r.json()).then(j => { if (!dead && j && j.ok) setBoard(j); }).catch(() => {});
+    return () => { dead = true; };
+  }, []);
+  const put = (i, v) => setA(o => { const n = [...o]; n[i] = v; save(DRAFT, { week: week.n, a: n }); return n; });
+  const n = week ? week.questions.filter((_, i) => String(a[i] || "").trim()).length : 0;
+  const ready = n > 0 && who.name.trim() && contactOk(who.contact) && adult && state !== "sending";
+  const send = async () => {
+    if (!ready) return;
+    setState("sending");
+    try {
+      if (!QUIZ.url) throw new Error("no address yet");
+      const r = await fetch(QUIZ.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ week: week.n, name: who.name.trim(), contact: who.contact.trim(), answers: week.questions.map((_, i) => String(a[i] || "").trim()) }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "failed");
+      save(WHO, { name: who.name.trim(), contact: who.contact.trim() });
+      save(SENT, [...new Set([...load(SENT, []), week.n])]);
+      setState("sent");
+      ga("quiz_send", { week: week.n, answered: n });
+    } catch (e) { setState(e.message === "closed" ? "closed" : "error"); }
+  };
+  const share = () => {
+    const text = `I'm doing the JerseyBasket ${QUIZ.title}. Find 5 answers in the app and you could win a ${QUIZ.first}. Free to enter: https://jerseybasket.je/?quiz`;
+    if (navigator.share) navigator.share({ text }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+    ga("quiz_share");
+  };
+  const box = { background: "rgba(255,255,255,.62)", border: "1px solid rgba(20,83,45,.3)", borderRadius: 13, padding: "13px 14px", marginBottom: 12 };
+  const small = { fontSize: 12, fontWeight: 600, color: G, lineHeight: 1.55 };
+  return (
+    <div role="dialog" aria-modal="true" aria-label={QUIZ.title} onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+      style={{ position: "fixed", top: 0, left: 0, right: 0, height: "var(--app-height, 100%)", zIndex: 560, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "rgba(0,0,0,.8)" }}>
+      <div style={{ width: "100%", maxWidth: 520, maxHeight: "94%", display: "flex", flexDirection: "column", background: "linear-gradient(160deg,#FFE74C 0%,#FFD60A 55%,#FFC300 100%)", border: `3px solid ${G}`, borderBottom: "none", borderRadius: "20px 20px 0 0" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "14px 18px 11px", borderBottom: "2px solid rgba(20,83,45,.35)" }}>
+          <div>
+            <div style={{ fontSize: 19, fontWeight: 900, color: INK }}>{rules ? "📜 Quiz rules" : `🧠 ${QUIZ.title}`}</div>
+            {!rules && week && phase === "live" && <div style={{ fontSize: 12, fontWeight: 700, color: G }}>Week {week.n} of 4 · closes {lastDay(week.closes)}</div>}
+          </div>
+          <button aria-label={rules ? "Back to the quiz" : "Close the quiz"} onClick={() => (rules ? setRules(false) : onClose())} style={{ ...glossy, width: 38, height: 38, background: "rgba(20,83,45,.15)", color: G, fontSize: 17 }}>✕</button>
+        </div>
+        <div style={{ overflowY: "auto", padding: "14px 18px 26px" }}>
+          {rules ? QUIZ_RULES.map(([h, ls]) => (
+            <div key={h} style={{ marginBottom: 13 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 900, color: INK, marginBottom: 3 }}>{h}</div>
+              {ls.map((l, i) => <div key={i} style={{ ...small, marginBottom: 3 }}>• {l}</div>)}
+            </div>
+          )) : (<>
+            {phase === "live" && week && state !== "sent" && (<>
+              <div style={{ ...small, fontSize: 13, marginBottom: 12 }}>Every answer is somewhere in the app. Tap <strong>Go and find it</strong>, then come back: your answers are kept. <strong>1 point each, plus 5 more if you get them all.</strong></div>
+              {week.questions.map((q, i) => (
+                <div key={i} style={box}>
+                  <div style={{ fontSize: 14.5, fontWeight: 800, color: INK, lineHeight: 1.4 }}>{i + 1}. {q.q}</div>
+                  {q.hint && <div style={{ ...small, margin: "4px 0 9px" }}>💡 {q.hint}</div>}
+                  {q.type === "store" ? (
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 7 }}>
+                      {STORES.map(([id, nm]) => <button key={id} aria-pressed={a[i] === id} onClick={() => put(i, id)} style={{ ...glossy, padding: "11px 4px", fontSize: 13, color: a[i] === id ? "#fff" : INK, background: a[i] === id ? G : "#fff", border: "1.5px solid rgba(20,83,45,.4)" }}>{nm}</button>)}
+                    </div>
+                  ) : (
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      {q.type === "price" && <span style={{ fontSize: 19, fontWeight: 900, color: INK }}>£</span>}
+                      <input aria-label={`Answer to question ${i + 1}`} inputMode={q.type === "price" ? "decimal" : q.type === "number" ? "numeric" : "text"} maxLength={60} value={a[i] || ""} onChange={e => put(i, e.target.value)} placeholder={q.type === "price" ? "0.00" : "Your answer"} style={input} />
+                    </div>
+                  )}
+                  <button onClick={() => { ga("quiz_find", { week: week.n, question: i + 1 }); onFind(); }} style={{ ...glossy, marginTop: 9, padding: "8px 13px", fontSize: 12.5, background: "rgba(20,83,45,.14)", color: G }}>🔍 Go and find it</button>
+                </div>
+              ))}
+              <div style={box}>
+                <label style={{ ...small, display: "block", fontSize: 13, fontWeight: 800 }}>Name or alias (shown on the leaderboard)
+                  <input value={who.name} maxLength={30} autoComplete="name" onChange={e => setWho({ ...who, name: e.target.value })} style={{ ...input, margin: "4px 0 10px" }} /></label>
+                <label style={{ ...small, display: "block", fontSize: 13, fontWeight: 800 }}>Mobile or email (only used if you win)
+                  <input value={who.contact} maxLength={80} onChange={e => setWho({ ...who, contact: e.target.value })} style={{ ...input, marginTop: 4 }} /></label>
+                {who.contact.trim() && !contactOk(who.contact) && <div style={{ ...small, color: "#991b1b", marginTop: 4 }}>Please check this: a UK or Jersey mobile, or an email address.</div>}
+                <div style={{ ...small, marginTop: 6 }}>Use the same one every week so your points add up.</div>
+                <label style={{ ...small, display: "flex", gap: 9, alignItems: "flex-start", marginTop: 10 }}>
+                  <input type="checkbox" checked={adult} onChange={e => setAdult(e.target.checked)} style={{ width: 20, height: 20, flexShrink: 0, accentColor: G }} />
+                  <span>I'm 18 or over, I live in Jersey and I agree to the quiz rules.</span></label>
+                {(who.name || who.contact) && <button onClick={() => { try { localStorage.removeItem(WHO); } catch {} setWho({ name: "", contact: "" }); }} style={{ background: "none", border: "none", padding: "8px 0 0", fontSize: 12, fontWeight: 700, textDecoration: "underline", color: G, cursor: "pointer" }}>Forget my details</button>}
+              </div>
+              {state === "error" && <div role="alert" style={{ ...small, color: "#991b1b", fontSize: 13, marginBottom: 8 }}>Sorry, that didn't send. Your answers are still here, so please try again.</div>}
+              {state === "closed" && <div role="alert" style={{ ...small, color: "#991b1b", fontSize: 13, marginBottom: 8 }}>Sorry, this week's quiz has closed. Close the app and open it again for the next one.</div>}
+              <button disabled={!ready} onClick={send} style={{ ...glossy, width: "100%", padding: 15, fontSize: 16, color: "#fff", background: ready ? "linear-gradient(180deg,#22c55e,#14532d)" : "rgba(20,83,45,.4)", cursor: ready ? "pointer" : "default" }}>
+                {state === "sending" ? "Sending..." : `Send my answers (${n} of ${week.questions.length})`}</button>
+            </>)}
+            {phase === "live" && week && state === "sent" && (
+              <div style={{ ...box, textAlign: "center" }}>
+                <div style={{ fontSize: 40 }} aria-hidden="true">🎉</div>
+                <div style={{ fontSize: 18, fontWeight: 900, color: INK }}>Your answers are in!</div>
+                <div style={{ ...small, fontSize: 13, margin: "6px 0 12px" }}>Answers and scores appear here after {lastDay(week.closes)}. You can change your answers until then.</div>
+                <button onClick={share} style={{ ...glossy, width: "100%", padding: 13, fontSize: 14.5, color: "#fff", background: "linear-gradient(180deg,#22c55e,#14532d)", marginBottom: 8 }}>📣 Challenge a friend</button>
+                <button onClick={() => setState("idle")} style={{ ...glossy, width: "100%", padding: 11, fontSize: 13, background: "rgba(20,83,45,.14)", color: G }}>Change my answers</button>
+              </div>
+            )}
+            {phase === "live" && !week && <div style={{ ...box, ...small, fontSize: 13 }}>{week === null ? "Loading the quiz..." : "The next quiz opens on Monday."}</div>}
+            {board && board.weeks && board.weeks.length > 0 && board.weeks.slice(-1).map(w => (
+              <div key={w.week} style={box}>
+                <div style={{ fontSize: 14, fontWeight: 900, color: INK, marginBottom: 5 }}>✅ Week {w.week} answers</div>
+                {w.answers.map((x, i) => <div key={i} style={{ ...small, fontSize: 13 }}>{i + 1}. {x}</div>)}
+              </div>
+            ))}
+            {board && board.players && board.players.length > 0 && (
+              <div style={box}>
+                <div style={{ fontSize: 14, fontWeight: 900, color: INK, marginBottom: 6 }}>🏆 Leaderboard</div>
+                {board.players.map((p, i) => <div key={i} style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 700, color: G, padding: "4px 0", borderTop: i ? "1px solid rgba(20,83,45,.18)" : "none" }}><span>{p.rank}. {p.name}</span><span>{p.points}</span></div>)}
+              </div>
+            )}
+            <div style={box}>
+              <div style={{ fontSize: 14, fontWeight: 900, color: INK, marginBottom: 4 }}>🎁 Prizes</div>
+              <div style={{ ...small, fontSize: 13 }}>Most points in January: <strong>{QUIZ.first}</strong><br />Drawn from everyone else who plays: <strong>{QUIZ.draw}</strong><br />Your choice of supermarket. Winners announced {QUIZ.announce}.</div>
+              <button onClick={() => setRules(true)} style={{ ...glossy, marginTop: 9, padding: "8px 13px", fontSize: 12.5, background: "rgba(20,83,45,.14)", color: G }}>📜 Full rules and your data</button>
+            </div>
+          </>)}
+        </div>
+      </div>
+    </div>
+  );
+}
