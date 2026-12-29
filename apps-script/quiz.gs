@@ -7,6 +7,8 @@
  * Tab "Key":     Quiz | Week | Opens | Closes | Answer 1-5 (more than one accepted answer: 2.39|2.45) | Shown 1-5 (wording shown afterwards)
  *                Type * as an answer to give everyone that point.
  * Tab "Entries": Sent | Quiz | Week | Name | Mobile | Email | Answer 1-5 | Hide (type x to keep a row off the leaderboard) | Guess (week 4 tie-breaker, main quiz)
+ * Tab "Scores":  private table for Eamonn, one row per person. Cell A1 holds =QUIZSCORES(Entries!A2:M, Key!A2:N) and works itself out.
+ *                It includes the week still open, so it can run ahead of the leaderboard in the app until that week closes.
  * To move someone to the other quiz, delete their rows and ask them to enter again.
  * Opens and Closes are text such as 2027-01-04T00:00:00Z. Points are worked out from the Key each time, so correcting
  * the Key corrects every score.
@@ -98,4 +100,28 @@ function board_(quiz, keys, entries) {
 function doGet() {
   const keys = keys_(), entries = rows_('Entries');
   return json_({ ok: true, main: board_('main', keys, entries), easy: board_('easy', keys, entries) });
+}
+/**
+ * One row per person: points for each week, total, place and tie-breaker guess. Main quiz first, then the easier one.
+ * @customfunction
+ */
+function QUIZSCORES(entries, key) {
+  const text = r => r.map(x => String(x == null ? '' : x)), keys = {}, who = {};
+  key.map(text).forEach(r => { if (r[0]) keys[r[0] + r[1]] = { ok: r.slice(4, 4 + N).map(x => x.split('|').map(norm_)) }; });
+  entries.map(text).forEach(r => {
+    const k = keys[r[1] + r[2]], w = Number(r[2]);
+    if (!r[4] || !k || r[11]) return;
+    const p = who[r[1] + r[4]] = who[r[1] + r[4]] || { quiz: r[1], weeks: ['', '', '', ''], total: 0, guess: '' };
+    const s = score_(r.slice(6, 6 + N), k);
+    p.name = r[3]; p.mobile = r[4]; p.email = r[5] || p.email || ''; p.weeks[w - 1] = s; p.total += s; if (r[12]) p.guess = r[12];
+  });
+  const out = [['Quiz', 'Place', 'Name', 'Mobile', 'Email', 'Week 1', 'Week 2', 'Week 3', 'Week 4', 'Total', 'Tie-breaker guess']];
+  ['main', 'easy'].forEach(q => {
+    const list = Object.keys(who).map(c => who[c]).filter(p => p.quiz === q).sort((x, y) => y.total - x.total || x.name.localeCompare(y.name));
+    list.forEach((p, i) => {
+      p.rank = i && list[i - 1].total === p.total ? list[i - 1].rank : i + 1;
+      out.push([q === 'main' ? 'Main' : 'Easier', p.rank, p.name, p.mobile, p.email].concat(p.weeks, [p.total, p.guess]));
+    });
+  });
+  return out;
 }
