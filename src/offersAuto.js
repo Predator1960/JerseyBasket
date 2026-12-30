@@ -1,11 +1,12 @@
 // Written by coop-refresh/build_offers.js, do not edit by hand (use offersManual.js)
 export const AUTO_OFFERS = [
-  { id:18799, store:"coop", price:5.25, card:"Co-op members", seen:"2026-12-19" },
+  { id:18245, store:"coop", price:1.05, card:"Co-op members", until:"2027-01-26" },
   { id:599, store:"coop", price:0.74, card:"Co-op members", until:"2027-01-19" },
   { id:919, store:"coop", price:1.16, card:"Co-op members", until:"2027-01-19" },
+  { id:926, store:"coop", price:1.32, until:"2027-01-26" },
   { id:984, store:"coop", price:1.1, until:"2027-01-19" },
   { id:1088, store:"coop", price:1.16, card:"Co-op members", until:"2027-01-19" },
-  { id:1094, store:"coop", price:1.5, card:"Co-op members", seen:"2026-12-23" },
+  { id:1094, store:"coop", price:1.55, card:"Co-op members", seen:"2026-12-30" },
   { id:1184, store:"coop", price:3.41, card:"Co-op members", until:"2027-01-03" },
   { id:1194, store:"coop", price:1.1, until:"2027-01-19" },
   { id:1203, store:"coop", price:3.41, card:"Co-op members", until:"2027-01-03" },
@@ -345,6 +346,7 @@ export const AUTO_OFFERS = [
   { id:4637, store:"coop", price:1.35, until:"2027-01-26" },
   { id:4639, store:"coop", price:1.58, until:"2027-01-26" },
   { id:4652, store:"coop", price:1.58, until:"2027-01-26" },
+  { id:4653, store:"coop", price:1.6, until:"2027-01-26" },
   { id:4654, store:"coop", price:1.6, until:"2027-01-26" },
   { id:4664, store:"coop", price:1.84, until:"2027-01-26" },
   { id:4665, store:"coop", price:1.6, until:"2027-01-26" },
