@@ -11,7 +11,7 @@ const STORE_IDX = { coop: 0, morrisons: 1, ms: 2, waitrose: 3, iceland: 4, allia
 const STORE_LABEL = STORE_KEY[0].toUpperCase() + STORE_KEY.slice(1);
 const DEFAULT_FEED = { iceland: 'iceland-all.json', alliance: 'alliance-supermarket-all.json' }[STORE_KEY];
 const pricesObj = v => '{' + ['coop', 'morrisons', 'ms', 'waitrose', 'iceland', 'alliance'].map(s => s + ':' + (s === STORE_KEY ? v : 0)).join(',') + '}';
-const feed = JSON.parse(fs.readFileSync(ROOT + (process.env.FEED || DEFAULT_FEED), 'utf8'));
+const feed = JSON.parse(fs.readFileSync(require('path').resolve(ROOT, process.env.FEED || DEFAULT_FEED), 'utf8'));
 let text = fs.readFileSync(ROOT + 'src/App.jsx', 'utf8');
 if (text.includes('\r')) throw new Error('CRLF present');
 const spMatch = text.match(/const sp = \(base,\[c,m,ms2,w,i,a=0\]\) => \(\{[\s\S]*?\}\);/);
@@ -34,11 +34,15 @@ function catKeys(name) {
   return ks;
 }
 const catIndex = new Map();
+// website names that belong to a row with a different name (same barcode, or reworded): name -> row id
+const ALIAS = (JSON.parse(fs.readFileSync(__dirname + '/aliases.json', 'utf8'))[STORE_KEY]) || {}, aliasRow = f => P.find(p => p.id === ALIAS[f.name.replace(/[\x00-\x1f]/g, '').trim()]);
 P.forEach(p => catKeys(p.name).forEach(k => { const a = catIndex.get(k) || []; if (!a.includes(p)) a.push(p); catIndex.set(k, a); }));
 
-const SKIP = /^(Cigarettes|Rolling - Tobacco|Nicotine Pouches|Rolling - Papers & Tips|Vaping|Fuel)$/;
+const SKIP = /^(Cigarettes|Rolling - Tobacco|Nicotine Pouches|Rolling - Papers & Tips|Vaping|Fuel|Newspapers & Magazines)$/;
+const SKIP_NEW = /christmas|santa|festive|snowman|snowball|yule|mince ?pie|cecil|nordic noel|teacher|halloween|hallow figure|light bulb|gls bulb|football|flag/i;
 const BUNDLE = /^(Big Roast Energy|£11 Harry Ramsden Meal Deal|Frozen - Mix&Match)/;
 const MAP = [
+  [/^Wrapping Paper/, '🧹 Household', '🎁'],
   [/^(Applied Nutrition)/, '🥨 Snacks & Treats', '💪'], [/^(Potatoes|Vegetables)$/, '🥦 Fruit & Veg', '🥔'], [/^(Savoury, Meat & Fish|Multipack Lollies|Lollies|Pizza & Garlic Bread)$/, '🧊 Frozen', '🧊'],
   [/^Baby$/, '🍼 Baby & Child', '🍼'], [/^Vitamins/, '💊 Health & Beauty', '💊'], [/^Flowers/, '💐 Fresh Flowers', '💐'], [/^Electrical/, '🧹 Household', '🔌'],
   [/Wine|Lager|Ale|Cider|Vodka|Gin|Whisky|Rum|Brandy|Spirits|Premixed/, '🍷 Wine & Beer', '🍷'],
@@ -93,20 +97,35 @@ function setOos(l, on) {
 const storePrice = p => p.prices[STORE_KEY] || 0;
 
 const stats = { feed: feed.length, matchedRows: 0, priceChanged: 0, unchanged: 0, newItems: 0, skippedCat: 0, skippedBundle: 0, oosSet: 0, oosCleared: 0, feedDupKeys: 0, unmapped: 0 };
+const receiptChecked = l => l.split(/\}\s*,?\s*\/\/ ?/).slice(1).join(' ').split(' | ').some(s => new RegExp('^\\s*' + STORE_LABEL + ' (branch|receipt|Sand|Broad|St )').test(s) && /receipt/i.test(s));
+const receiptDiff = [], wasOdd = [], dropped = [];
 const newRows = [], changeLog = [], bigMoves = [], seenNewKeys = new Set(), touched = new Set();
+// The same product is sometimes listed twice at different prices: in stock first, then the one nearest the price we hold
+const normalOf = f => { const s = require('./shelf_price.js')(STORE_KEY, f.price); return f.was > s + 0.04 ? f.was : s; };
+const curOf = f => { const p = aliasRow(f) || (catIndex.get(key(toks(f.name))) || [])[0]; return p ? p.prices[STORE_KEY] || 0 : 0; };
+feed.sort((a, b) => key(toks(a.name)) === key(toks(b.name)) ? (!!a.outOfStock - !!b.outOfStock) || (curOf(a) ? Math.abs(normalOf(a) - curOf(a)) - Math.abs(normalOf(b) - curOf(b)) : 0) : key(toks(a.name)) < key(toks(b.name)) ? -1 : 1);
 for (const f of feed) {
   const c = mapCat(f);
   if (SKIP.test(c.raw)) { stats.skippedCat++; continue; }
   if (BUNDLE.test(c.raw)) { stats.skippedBundle++; continue; }
-  const price = require('./shelf_price.js')(STORE_KEY, f.price), oos = !!f.outOfStock;
+  const offerPrice = require('./shelf_price.js')(STORE_KEY, f.price), oos = !!f.outOfStock;
+  // "was" prices carry no delivery mark-up. On offer now: the normal price is the "was" price, the offer itself goes in store_offers.js
+  const onOffer = f.was > offerPrice + 0.04, price = onOffer ? f.was : offerPrice; if (onOffer) stats.onOffer = (stats.onOffer || 0) + 1;
   const seen = new Set(), targets = [];
   for (const k of [key(toks(f.name))]) for (const p of (catIndex.get(k) || [])) if (!seen.has(p.id)) { seen.add(p.id); targets.push(p); }
+  if (!targets.length && aliasRow(f)) targets.push(aliasRow(f));
   if (targets.length) {
     for (const p of targets) {
       if (touched.has(p.id)) { stats.feedDupKeys++; continue; }
       touched.add(p.id); stats.matchedRows++;
       const i = idLine.get(p.id); let l = lines[i]; const cur = storePrice(p);
-      if (cur > 0 && price < cur * 0.65) {
+      if (cur > 0 && receiptChecked(l)) {   // a receipt beats the website: keep it, list any difference for a look
+        if (Math.abs(cur - price) > 0.004) receiptDiff.push(`${p.id} ${p.name}: receipt ${cur}, feed ${price}`);
+        stats.receiptKept = (stats.receiptKept || 0) + 1; const had = new RegExp('oos:\\[[^\\]]*' + STORE_KEY).test(l); l = setOos(l, oos); if (oos && !had) stats.oosSet++; if (!oos && had) stats.oosCleared++; lines[i] = l; continue;
+      }
+      if (onOffer && cur > offerPrice + 0.04 && f.was > cur * 1.15) { wasOdd.push(`${p.id} ${p.name}: ours ${cur}, offer ${offerPrice}, "was" ${f.was}`); lines[i] = setOos(stampStore(l, p), oos); continue; }   // "was" out of line with the price we know: keep ours
+      if (cur > 0 && !onOffer && price < cur * 0.65) {
+        dropped.push(`${p.id} ${p.name}: ${cur}, feed ${price}`);
         // feed has no "was" price; a big drop is most likely an offer, so keep the regular price and note the offer
         l = l.replace(new RegExp('\\s*\\|?\\s*' + STORE_KEY + ' offer £[\\d.]+ seen \\d+ \\w+'), '');
         const note = `${STORE_KEY} offer £${price} seen ${UPD}`;
@@ -123,8 +142,9 @@ for (const f of feed) {
     }
   } else {
     const ks = key(toks(f.name)); if (seenNewKeys.has(ks)) { stats.feedDupKeys++; continue; } seenNewKeys.add(ks);
+    if (oos || SKIP_NEW.test(f.name)) { stats.newLeftOut = (stats.newLeftOut || 0) + 1; continue; }   // new but out of stock, or seasonal
     if (c.unmapped) stats.unmapped++;
-    newRows.push({ name: f.name.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').trim(), price, oos, icon: c.ic, cat: c.cat, raw: c.raw });
+    newRows.push({ name: f.name.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').trim(), price, oos, icon: /toothpaste/i.test(f.name) ? '💊' : c.ic, cat: /toothpaste/i.test(f.name) ? '💊 Health & Beauty' : c.cat, raw: c.raw });
     stats.newItems++;
   }
 }
@@ -139,6 +159,8 @@ console.log(JSON.stringify(stats));
 console.log('catalogue rows with an ' + STORE_LABEL + ' price NOT in this feed (left untouched):', notInFeed.length);
 const byCat = {}; newRows.forEach(r => byCat[r.cat] = (byCat[r.cat] || 0) + 1); console.log('new by app category', JSON.stringify(byCat));
 console.log('\nBIG MOVES (>1.6x or <0.6x) ' + bigMoves.length); bigMoves.slice(0, 60).forEach(x => console.log('  ' + x));
+for (const [t, a] of [['RECEIPT PRICES KEPT that differ from the feed', receiptDiff], ['ODD "was" PRICES, ours kept', wasOdd], ['BIG DROPS with no "was" price, ours kept and noted as an offer', dropped]]) { console.log('\n' + t + ' ' + a.length); a.slice(0, 40).forEach(x => console.log('  ' + x)); }
+if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify({ changeLog, bigMoves, newRows, receiptDiff, wasOdd, dropped, notInFeed: notInFeed.map(p => [p.id, p.name, storePrice(p), (p.upds || {})[STORE_KEY] || p.upd]) }));
 if (process.argv.includes('--list')) { console.log('\nNEW:'); newRows.forEach(r => console.log(`  [${r.cat}] ${r.name} £${r.price}${r.oos ? ' [OOS]' : ''}`)); console.log('\nCHANGES:'); changeLog.forEach(x => console.log('  ' + x)); }
 if (APPLY) {
   const s = lines.findIndex(l => l.startsWith('const BASE_PRODUCTS = ['));
