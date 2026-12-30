@@ -7,13 +7,13 @@
       "questions": [
         {
           "type": "store",
-          "q": "In the app, which shop has the lowest price for the Old El Paso Smoky BBQ Fajita Kit 500g?",
-          "hint": "Type \"fajita kit\" in the search bar. The cheapest shop is shown first."
+          "q": "In the app, which shop has the lowest price for the Walkers Baked Cheese & Onion Grab Bag, 37.5g?",
+          "hint": "Type \"walkers baked grab bag\" in the search bar and look for Cheese & Onion. The cheapest shop is shown first."
         },
         {
           "type": "price",
-          "q": "DRAFT: chosen after the 30 December offers update. What is the offer price?",
-          "hint": "Tap Special Offers near the top of the home screen."
+          "q": "The Co-op has a special offer on Weetabix 48 Biscuits. What is the offer price?",
+          "hint": "Tap Special Offers near the top of the home screen, then search for \"weetabix\"."
         },
         {
           "type": "store",
@@ -22,8 +22,8 @@
             "Tunnock's Milk Chocolate Tea Cakes, 6 x 24g",
             "Carnation Condensed Milk, 397g",
             "7Up Zero Sugar, 8 x 330ml",
-            "Quorn Mince, 300g",
-            "Galaxy Instant Hot Chocolate, 250g"
+            "Birds Eye 22 Chicken Dippers, 403g",
+            "Tilda Coconut Basmati Rice, 250g"
           ],
           "hint": "Open the Basket tab to see each shop's total. Already have a basket? Tap \"Save this basket as a meal\" first, so you can get it back."
         },
@@ -52,29 +52,29 @@
         {
           "type": "choice",
           "options": [
-            "£2.25",
             "£2.95",
             "£3.25",
-            "£3.95"
+            "£3.70",
+            "£4.15"
           ],
-          "q": "What is the lowest price for Branston Small Chunk Pickle 520g?",
-          "hint": "Search for \"branston small chunk 520g\"."
+          "q": "What is the lowest price for Kellogg's 8 Variety Packs?",
+          "hint": "Search for \"variety packs\"."
         },
         {
           "type": "store",
-          "q": "Which shop is cheapest for Anchor Salted Spreadable 400g?",
-          "hint": "Search for \"anchor salted spreadable 400g\"."
+          "q": "Which shop is cheapest for Costa Signature Blend Ground Coffee 200g?",
+          "hint": "Search for \"costa signature ground\"."
         },
         {
           "type": "choice",
           "options": [
-            "£1.95",
-            "£2.55",
-            "£3.35",
-            "£3.50"
+            "£2.50",
+            "£2.99",
+            "£3.50",
+            "£4.00"
           ],
-          "q": "What is the lowest price for Galaxy Instant Hot Chocolate 250g?",
-          "hint": "Search for \"galaxy hot chocolate 250g\"."
+          "q": "What is the lowest price for Walkers Quavers Cheese, 12 pack?",
+          "hint": "Search for \"quavers 12x16g\"."
         }
       ]
     }

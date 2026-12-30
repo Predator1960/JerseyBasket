@@ -21,3 +21,11 @@ Notes
 
 ## Delivery mark-up (22 Dec 2026)
 Feed prices carry a delivery mark-up (Alliance 10%, Iceland 5%). The importers convert to shelf price with `shelf_price.js`. "was" prices do not carry it.
+
+## Update routine (30 Dec 2026 run: 2,015 prices, 112 new, 521 offers)
+1. Collect the category pages (3 at a time), keeping name, price, wasPrice, stock, main category and barcode.
+2. `STORE=alliance FEED=<file> node iceland-refresh/snappy_apply.js` (dry run), then the same for iceland. Add `--apply` to write, Alliance first.
+   On offer: the "was" price is stored as the normal price. Receipt-checked prices are kept. Products listed twice: in stock first, then nearest our price.
+3. New products that are really repeats (same barcode, or reworded) go in `aliases.json` (name -> row id).
+4. `store_offers.js <offers.txt> <date> --apply`, then `coop-refresh/export_csv.js` (NEW near-dups must be 0).
+5. Show Eamonn the big moves before going live, and recheck every open quiz question, offers included.
