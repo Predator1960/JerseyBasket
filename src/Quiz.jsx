@@ -6,7 +6,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
    Private preview: add ?quiz=preview to the address. Public link for posts: jerseybasket.je/?quiz
    Nothing shows to the public until QUIZ.enabled is true, QUIZ.url is filled in and QUIZ.start has passed. */
 export const QUIZ = {
-  enabled: false,          // switch on just before 4 January, once question 2 is chosen and every question has been played through
+  enabled: true,           // on since 30 Dec 2026: stays hidden until QUIZ.start, then opens by itself
   url: "https://script.google.com/macros/s/AKfycbxqAY13DEEcrvn4yLQr0z8Ll0dG4387o8Mg8HKifnuDjcuXEx3F0gLVmr9CAMTl4t-CFw/exec",                 // the quiz Google Apps Script web app (/exec)
   title: "January Quiz",
   start: Date.UTC(2027, 0, 4),
@@ -114,6 +114,9 @@ export const QUIZ_RULES = [
     "The quiz is not run by, sponsored by or connected with any of the supermarkets, or with Facebook, Instagram or LinkedIn.",
     "These rules are governed by the law of Jersey. Our decision on all matters to do with the quiz is final."]],
 ];
+
+// 04.73 becomes 4.73 as it is typed; 0.95 is left alone
+export const tidyPrice = v => v.replace(/^(\s*£?\s*)0+(?=\d)/, "$1");
 
 const G = "#14532d", INK = "#0b1f12";
 const glossy = { border: "none", borderRadius: 12, fontWeight: 900, cursor: "pointer", fontFamily: "inherit" };
@@ -264,7 +267,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
                   ) : (
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       {q.type === "price" && <span style={{ fontSize: fs(19), fontWeight: 900, color: INK }}>£</span>}
-                      <input aria-label={`Answer to question ${i + 1}`} inputMode={q.type === "price" ? "decimal" : q.type === "number" ? "numeric" : "text"} maxLength={60} value={a[i] || ""} onChange={e => put(i, e.target.value)} placeholder={q.type === "price" ? "0.00" : "Your answer"} style={inp} />
+                      <input aria-label={`Answer to question ${i + 1}`} inputMode={q.type === "price" ? "decimal" : q.type === "number" ? "numeric" : "text"} maxLength={60} value={a[i] || ""} onChange={e => put(i, q.type === "price" ? tidyPrice(e.target.value) : e.target.value)} placeholder={q.type === "price" ? "Type the price" : "Your answer"} style={inp} />
                     </div>
                   )}
                   <button onClick={() => { ga("quiz_find", { week: week.n, question: i + 1 }); lastQ[spot] = i; onFind(); }} style={{ ...glossy, marginTop: 9, padding: "8px 13px", fontSize: fs(12.5), background: "rgba(20,83,45,.14)", color: G }}>🔍 Go and find it</button>

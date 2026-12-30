@@ -173,7 +173,7 @@
 import React, { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { liveOffers, offersFor, offerText, offerEnds } from "./offers";
-import { QUIZ_LINK, quizPhase, quizFound, useQuiz, QuizBanner, QuizMealsRow, QuizEasyButton, QuizPill, QuizModal, quizFor } from "./Quiz";
+import { QUIZ_LINK, quizPhase, quizFound, useQuiz, QuizBanner, QuizMealsRow, QuizEasyButton, QuizPill, QuizModal, quizFor, tidyPrice } from "./Quiz";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    STORES
@@ -19696,7 +19696,7 @@ function EstimateNote({ product, lightMode=false }) {
                     <select value={store} onChange={e=>setStore(e.target.value)} style={{ ...inputStyle, marginBottom:8 }}>
                       {STORES.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                     </select>
-                    <input value={price} onChange={e=>setPrice(e.target.value)} inputMode="decimal" placeholder="Price you saw, e.g. 1.85" style={{ ...inputStyle, marginBottom:6 }} />
+                    <input value={price} onChange={e=>setPrice(tidyPrice(e.target.value))} inputMode="decimal" placeholder="Price you saw, e.g. 1.85" style={{ ...inputStyle, marginBottom:6 }} />
                     {err && <div style={{ fontSize:11, color:"#ef4444", marginBottom:6 }}>{err}</div>}
                     {mode === "error" && <div style={{ fontSize:11, color:"#ef4444", marginBottom:6 }}>Couldn't send, please try again.</div>}
                     <div style={{ display:"flex", gap:8, marginTop:4 }}>
@@ -21568,7 +21568,7 @@ export default function JerseyGroceryApp() {
                         <div style={{ display:"flex",alignItems:"center",gap:3 }}>
                           <span style={{ fontSize:11,color:"#64748b" }}>£</span>
                           <input type="number" step="0.01" min="0" placeholder="—" value={newItem.prices[store.id]}
-                            onChange={e=>setNewItem(p=>({...p,prices:{...p.prices,[store.id]:e.target.value}}))}
+                            onChange={e=>setNewItem(p=>({...p,prices:{...p.prices,[store.id]:tidyPrice(e.target.value)}}))}
                             style={{ width:"100%",background:"transparent",border:"none",borderBottom:lightMode?"1px solid rgba(0,0,0,.15)":"1px solid rgba(255,255,255,.13)",color:lightMode?"#0f172a":"#fff",fontSize:12.5,fontWeight:600,outline:"none",padding:"1px 0" }} />
                         </div>
                       </div>
@@ -23299,6 +23299,17 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
             )}
             {listItems.length>0 && (
               <>
+                {!confirmClear ? (
+                  <button onClick={()=>setConfirmClear(true)} style={easyBtn("#fff",EASY_C.red,{ display:"block", marginLeft:"auto", marginBottom:14, border:`2px solid ${EASY_C.red}`, fontSize:18, padding:"10px 16px", minHeight:48 })}>Clear my list</button>
+                ) : (
+                  <div style={{ border:`2px solid ${EASY_C.red}`, borderRadius:14, padding:14, marginBottom:14 }}>
+                    <div style={{ fontSize:19, marginBottom:12 }}>Remove everything from your list?</div>
+                    <div style={{ display:"flex", gap:10 }}>
+                      <button onClick={()=>{ setBasket({}); setCollected(new Set()); setConfirmClear(false); }} style={easyBtn(EASY_C.red,"#fff",{ flex:1 })}>Yes, clear it</button>
+                      <button onClick={()=>setConfirmClear(false)} style={easyBtn("#e5e7eb",EASY_C.ink,{ flex:1 })}>No, keep it</button>
+                    </div>
+                  </div>
+                )}
                 <div style={{ border:`3px solid ${EASY_C.green}`, background:EASY_C.greenBg, borderRadius:16, padding:16, marginBottom:18, fontSize:20, lineHeight:1.5 }}>
                   {shopTotals.length ? (
                     <>Your whole list is cheapest at <b>{easyStore(shopTotals[0].id)}</b>: <b style={{ fontSize:26 }}>£{shopTotals[0].total.toFixed(2)}</b></>
@@ -23340,17 +23351,6 @@ function EasyView({ products, basket, setBasket, collected=new Set(), setCollect
                     {grp.items.map(i=><React.Fragment key={i.p.id}>{PriceCard({ p:i.p, inList:i.qty, item:i })}</React.Fragment>)}
                   </React.Fragment>
                 ))}
-                {!confirmClear ? (
-                  <button onClick={()=>setConfirmClear(true)} style={easyBtn("#fff",EASY_C.red,{ width:"100%", border:`2px solid ${EASY_C.red}`, fontSize:18 })}>Clear my list</button>
-                ) : (
-                  <div style={{ border:`2px solid ${EASY_C.red}`, borderRadius:14, padding:14 }}>
-                    <div style={{ fontSize:19, marginBottom:12 }}>Remove everything from your list?</div>
-                    <div style={{ display:"flex", gap:10 }}>
-                      <button onClick={()=>{ setBasket({}); setCollected(new Set()); setConfirmClear(false); }} style={easyBtn(EASY_C.red,"#fff",{ flex:1 })}>Yes, clear it</button>
-                      <button onClick={()=>setConfirmClear(false)} style={easyBtn("#e5e7eb",EASY_C.ink,{ flex:1 })}>No, keep it</button>
-                    </div>
-                  </div>
-                )}
               </>
             )}
           </div>
