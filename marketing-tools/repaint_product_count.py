@@ -5,12 +5,12 @@ Always starts from the November originals, so nothing gets blurrier each time.
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = "C:/JerseyBasket/JERSEYBASKET/"
-PRODUCTS, USERS = "18,500+", "3,700+"
+PRODUCTS, USERS = "18,500+", "4,000+"
 JOBS = [  # source, output, [(text, box to clear, box for the number, clean background sample point)]
-    ("Facebook Cover Photo - 17000 products + 3000 users.jpg", "Facebook Cover Photo - 18500 products + 3700 users.jpg",
+    ("Facebook Cover Photo - 17000 products + 3000 users.jpg", "Facebook Cover Photo - 18500 products + 4000 users.jpg",
      [(PRODUCTS, (155, 122, 200, 138), (156.7, 124.2, 197.3, 136.6), (208, 130)),
       (USERS, (572, 286, 682, 326), (575, 289, 680, 323.4), (690, 291))]),
-    ("Advert fb instagram Tracy Lee 15-11-26.jpg", "Advert fb instagram Tracy Lee 22-12-26.jpg",
+    ("Advert fb instagram Tracy Lee 15-11-26.jpg", "Advert fb instagram Tracy Lee 01-01-27.jpg",
      [(PRODUCTS, (114, 203, 226, 239), (116.9, 206.3, 221.3, 237.2), (232, 220)),
       (USERS, (361, 212, 462, 249), (363.7, 214.7, 459, 246), (468, 225))]),
 ]

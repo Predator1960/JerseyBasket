@@ -193,7 +193,7 @@ function Intro() {
   const stats = [
     [`${fmt(Math.floor(BASE_PRODUCTS.length / 100) * 100)}+`, "products"],
     [`${STORES.length}`, "supermarkets"],
-    ["3,800+", "local users"],
+    ["4,000+", "local users"],
     ["Free", "no sign-up"],
   ];
   return (

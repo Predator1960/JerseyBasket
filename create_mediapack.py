@@ -20,7 +20,7 @@ import math
 #  CONFIG — update these numbers each time
 # ═══════════════════════════════════════════════════════════
 PRODUCTS   = "18,500+"
-USERS      = "3,700+"
+USERS      = "4,000+"
 LAUNCHED   = "May 2026"
 STORES_NUM = "6 stores"
 INTERACTIONS = "7,500+"
@@ -180,7 +180,7 @@ def draw_page1(c, col):
     intro = (
         "JerseyBasket.je is Jersey\u2019s grocery price comparison app, covering all six major supermarkets in one place. "
         "It\u2019s free, with no sign-up. Launched in May 2026 with zero marketing spend, it has been used by over "
-        "3,700 local people \u2014 purely through word of mouth."
+        "4,000 local people \u2014 purely through word of mouth."
     )
     draw_wrapped(c, intro, M, 143.3, "Helvetica", 11, col["body"], W - M*2, 16)
 
@@ -222,7 +222,7 @@ def draw_page1(c, col):
 
     bullets = [
         ("Targeted audience", f"\u2014 Used by Jersey people planning and pricing their grocery shop."),
-        ("Island-wide reach",  f"\u2014 Used by the equivalent of 1 in 28 Jersey residents since launch, and growing."),
+        ("Island-wide reach",  f"\u2014 Used by the equivalent of 1 in 26 Jersey residents since launch, and growing."),
         ("Guaranteed visibility", f"\u2014 Your banner comes round about once a minute while the app is open."),
         ("Every big shop",     "\u2014 Co-op, Morrisons, M&S, Waitrose, Iceland and Alliance, compared in one place."),
         ("Local & trusted",    "\u2014 Built in Jersey, for Jersey. Users trust the platform and act on what they see."),

@@ -15,7 +15,7 @@ const idLine = new Map(); lines.forEach((l, i) => { const m = l.match(/^\s*\{id:
 const S = ['coop', 'morrisons', 'ms', 'waitrose', 'iceland', 'alliance'];
 const IDX = Object.fromEntries(S.map((s, i) => [s, i]));
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const dval = d => { if (!d) return -1; const m = String(d).match(/^(\d+)\s+(\w+)/); if (!m) return -1; return MONTHS.indexOf(m[2].slice(0, 3)) * 40 + (+m[1]); };
+const dval = d => { if (!d) return -999; const m = String(d).match(/^(\d+)\s+(\w+)/); if (!m) return -999; const v = MONTHS.indexOf(m[2].slice(0, 3)) * 40 + (+m[1]), t = new Date(); return v > t.getMonth() * 40 + t.getDate() ? v - 480 : v; };   // later than today = last year
 
 // ---------- signature: words + pack ----------
 const BASE = { kg: ['g', 1000], g: ['g', 1], l: ['ml', 1000], ltr: ['ml', 1000], ml: ['ml', 1], cl: ['ml', 10] };

@@ -9,6 +9,8 @@ const spDef = text.match(/const sp = \(base,\[c,m,ms2,w,i,a=0\]\) => \(\{[\s\S]*
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const now = new Date(), today = iso(now), oldest = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 14));
+// dates on rows have no year: take the latest one that isn't in the future (so "30 Dec" read in January is last year)
+const recent = (day, mon) => { const d = new Date(now.getFullYear(), MON.indexOf(mon), +day); return d > now ? new Date(now.getFullYear() - 1, MON.indexOf(mon), +day) : d; };
 const SKIP = new Set([16291]);            // same fruit as 10584
 const out = [];
 for (const l of text.split('\n')) {
@@ -21,8 +23,8 @@ for (const l of text.split('\n')) {
   for (const x of m[3].matchAll(/(members|special offer) £([\d.]+) until (\d\d)\/(\d\d)\/(\d\d)/g)) { const u = `20${x[5]}-${x[4]}-${x[3]}`; if (u >= today) offer(+x[2], x[1] === 'members', u); }
   for (const seg of m[3].split(' | ')) {
     const r = seg.match(/receipt (\d{1,2}) ([A-Z][a-z]{2})\b/), p = seg.match(/members £([\d.]+\d)(?! until)/); if (!/Co-op/.test(seg) || !r || !p) continue;
-    let d = new Date(now.getFullYear(), MON.indexOf(r[2]), +r[1]); if (d > now) d = new Date(now.getFullYear() - 1, MON.indexOf(r[2]), +r[1]);
-    const cd = String((o.upds && o.upds.coop) || o.upd || '').match(/^(\d+) (\w{3})/), checked = cd && iso(new Date(now.getFullYear(), MON.indexOf(cd[2]), +cd[1]));
+    const d = recent(r[1], r[2]);
+    const cd = String((o.upds && o.upds.coop) || o.upd || '').match(/^(\d+) (\w{3})/), checked = cd && iso(recent(cd[1], cd[2]));
     if (checked && checked > iso(d) && checked <= today) continue;   // price checked again since, and no offer noted: it has ended
     if (iso(d) >= oldest) offer(+p[1], true, undefined, iso(d));
   }
