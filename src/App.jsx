@@ -20681,7 +20681,7 @@ export default function JerseyGroceryApp() {
               <span style={{ fontSize:15,flexShrink:0 }}>⚠️</span>
               <div style={{ fontSize:11,color: lightMode ? "#92400e" : "#fcd34d",lineHeight:1.5 }}>
                 <ReadMore head={<strong>Prices are for guidance only.</strong>} color={lightMode ? "#b45309" : "#f59e0b"}>
-                  We source prices from in-store shelf checks and Snappy Shopper (a delivery platform used by Iceland and Alliance) — these can differ from actual shelf prices. Prices may also change at any time.
+                  Prices can differ from those in store and may change at any time.
                   {" "}<span style={{ color: lightMode ? "#b45309" : "#f59e0b" }}>Always verify the price in-store before you shop.</span>
                 </ReadMore>
               </div>
