@@ -9,6 +9,7 @@ export const QUIZ = {
   enabled: true,           // on since 30 Dec 2026: stays hidden until QUIZ.start, then opens by itself
   url: "https://script.google.com/macros/s/AKfycbxqAY13DEEcrvn4yLQr0z8Ll0dG4387o8Mg8HKifnuDjcuXEx3F0gLVmr9CAMTl4t-CFw/exec",                 // the quiz Google Apps Script web app (/exec)
   title: "January Quiz",
+  soonFrom: Date.UTC(2027, 0, 1),   // "Starts Monday" teaser shows from here until start
   start: Date.UTC(2027, 0, 4),
   end: Date.UTC(2027, 1, 1),         // last quiz closes at midnight on Sunday 31 January
   hideAfter: Date.UTC(2027, 1, 9),   // results stay up for a week
@@ -23,8 +24,9 @@ export const quizPhase = () => {
   if (QUIZ_PREVIEW) return "live";
   if (!QUIZ.enabled || !QUIZ.url) return "off";
   const n = Date.now();
-  return n < QUIZ.start ? "off" : n < QUIZ.end ? "live" : n < QUIZ.hideAfter ? "ended" : "off";
+  return n < QUIZ.soonFrom ? "off" : n < QUIZ.start ? "soon" : n < QUIZ.end ? "live" : n < QUIZ.hideAfter ? "ended" : "off";
 };
+export const startsWhen = () => (Date.now() >= QUIZ.start - 86400000 ? "Starts tomorrow" : "Starts Monday");
 export const QUIZ_LINK = q_.has("quiz") && quizPhase() !== "off";
 
 const DRAFT = "jb_quiz_draft", SENT = "jb_quiz_sent", WHO = "jb_quiz_details";
@@ -128,8 +130,8 @@ export function QuizBanner({ week, found, phase, onOpen }) {
     <button onClick={onOpen} style={{ ...glossy, width: "100%", marginBottom: 18, padding: "15px 16px", display: "flex", alignItems: "center", gap: 12, textAlign: "left", background: "linear-gradient(180deg,#FFF27A 0%,#FFD60A 45%,#F5A700 100%)", borderRadius: 16, boxShadow: "0 4px 0 #b45309, 0 8px 20px rgba(245,167,0,.35)" }}>
       <span style={{ fontSize: 34 }} aria-hidden="true">🧠</span>
       <span style={{ flex: 1, minWidth: 0 }}>
-        <span style={{ display: "block", fontSize: 17, color: INK, lineHeight: 1.25 }}>{phase === "ended" ? "January Quiz: the results" : `January Quiz: win a ${QUIZ.first}`}</span>
-        <span style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "#3f2a00", marginTop: 3 }}>{phase === "ended" ? "Tap to see the leaderboard" : load(keyOf(SENT, week), []).includes(week.n) ? "✅ Your answers are in. Tap to see or change them" : found ? `${found} of ${week.questions.length} answered so far. Tap to carry on` : `Find 5 answers in the app. Closes ${lastDay(week.closes)}`}</span>
+        <span style={{ display: "block", fontSize: 17, color: INK, lineHeight: 1.25 }}>{phase === "ended" ? "January Quiz: the results" : phase === "soon" ? `January Quiz: ${startsWhen().toLowerCase()}` : `January Quiz: win a ${QUIZ.first}`}</span>
+        <span style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "#3f2a00", marginTop: 3 }}>{phase === "ended" ? "Tap to see the leaderboard" : phase === "soon" ? `Win a ${QUIZ.first}. Tap to find out more` : load(keyOf(SENT, week), []).includes(week.n) ? "✅ Your answers are in. Tap to see or change them" : found ? `${found} of ${week.questions.length} answered so far. Tap to carry on` : `Find 5 answers in the app. Closes ${lastDay(week.closes)}`}</span>
       </span>
       <span style={{ fontSize: 28, color: "#78350f" }} aria-hidden="true">›</span>
     </button>
@@ -146,7 +148,7 @@ export function QuizMealsRow({ week, found, phase, onQuiz, onMeals }) {
       <button onClick={onQuiz} style={{ ...tile, background: "linear-gradient(180deg,#FFF27A 0%,#FFD60A 45%,#F5A700 100%)", boxShadow: "0 4px 0 #b45309, 0 8px 20px rgba(245,167,0,.3)", color: INK }}>
         <span style={{ fontSize: 30, lineHeight: 1.1 }} aria-hidden="true">🧠</span>
         <span style={title}>January Quiz</span>
-        <span style={{ ...sub, color: "#3f2a00" }}>{phase === "ended" ? "See the results" : sent ? "✅ Answers sent" : found ? `${found} of ${week.questions.length} done. Carry on` : "Win a £25 voucher"}</span>
+        <span style={{ ...sub, color: "#3f2a00" }}>{phase === "ended" ? "See the results" : phase === "soon" ? <>{startsWhen()}<br />Win a £25 voucher</> : sent ? "✅ Answers sent" : found ? `${found} of ${week.questions.length} done. Carry on` : "Win a £25 voucher"}</span>
       </button>
       <button onClick={onMeals} style={{ ...tile, background: "linear-gradient(180deg,#9333ea 0%,#7e22ce 50%,#581c87 100%)", boxShadow: "0 4px 0 #3b0764, 0 8px 20px rgba(126,34,206,.35), inset 0 1px 0 rgba(255,255,255,.35)", color: "#fff" }}>
         <span style={{ fontSize: 30, lineHeight: 1.1 }} aria-hidden="true">🍽️</span>
@@ -164,7 +166,7 @@ export function QuizEasyButton({ week, found, phase, onOpen }) {
   return (
     <button onClick={onOpen} style={{ width: "100%", marginBottom: 18, padding: "14px 16px", borderRadius: 14, border: "2px solid #92400e", background: "#FFE14D", color: "#111827", textAlign: "left", cursor: "pointer", fontFamily: "inherit" }}>
       <span style={{ display: "block", fontSize: 21, fontWeight: 700 }}>🧠 January Quiz</span>
-      <span style={{ display: "block", fontSize: 18, marginTop: 3, lineHeight: 1.4 }}>{phase === "ended" ? "See the results" : sent ? "✓ Your answers are in" : found ? `${found} of ${week.questions.length} answered. Tap to carry on` : `5 easy questions. Win a ${QUIZ.easyFirst}`}</span>
+      <span style={{ display: "block", fontSize: 18, marginTop: 3, lineHeight: 1.4 }}>{phase === "ended" ? "See the results" : phase === "soon" ? `${startsWhen()}. Win a ${QUIZ.easyFirst}` : sent ? "✓ Your answers are in" : found ? `${found} of ${week.questions.length} answered. Tap to carry on` : `5 easy questions. Win a ${QUIZ.easyFirst}`}</span>
     </button>
   );
 }
@@ -224,7 +226,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
     } catch (e) { setState(["closed", "other", "email"].includes(e.message) ? e.message : "error"); }
   };
   const share = () => {
-    const text = `I'm doing the JerseyBasket ${QUIZ.title}. Find 5 answers in the app and you could win a ${easy ? QUIZ.easyFirst : QUIZ.first}. Free to enter: https://jerseybasket.je/?quiz`;
+    const text = phase === "soon" ? `The JerseyBasket ${QUIZ.title} starts on Monday 4 January. Find 5 answers in the app and you could win a ${easy ? QUIZ.easyFirst : QUIZ.first}. Free to enter: https://jerseybasket.je/?quiz` : `I'm doing the JerseyBasket ${QUIZ.title}. Find 5 answers in the app and you could win a ${easy ? QUIZ.easyFirst : QUIZ.first}. Free to enter: https://jerseybasket.je/?quiz`;
     if (navigator.share) navigator.share({ text }).catch(() => {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
     ga("quiz_share");
@@ -309,6 +311,14 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
                 <div style={{ ...small, fontSize: fs(13), margin: "6px 0 12px" }}>Answers and scores appear here after {lastDay(week.closes)}. You can change your answers until then.</div>
                 <button onClick={share} style={{ ...glossy, width: "100%", padding: 13, fontSize: fs(14.5), color: "#fff", background: "linear-gradient(180deg,#22c55e,#14532d)", marginBottom: 8 }}>📣 Challenge a friend</button>
                 <button onClick={() => setState("idle")} style={{ ...glossy, width: "100%", padding: 11, fontSize: fs(13), background: "rgba(20,83,45,.14)", color: G }}>Change my answers</button>
+              </div>
+            )}
+            {phase === "soon" && (
+              <div style={{ ...box, textAlign: "center" }}>
+                <div style={{ fontSize: fs(40) }} aria-hidden="true">⏰</div>
+                <div style={{ fontSize: fs(18), fontWeight: 900, color: INK }}>{startsWhen() === "Starts tomorrow" ? "Starts tomorrow, Monday 4 January" : "Starts on Monday 4 January"}</div>
+                <div style={{ ...small, fontSize: fs(13), margin: "8px 0 12px", textAlign: "left" }}>• 5 questions, and every answer is somewhere in the app<br />• 1 point each, plus 5 more if you get them all<br />• New questions every Monday in January<br />• Free to enter, for Jersey residents aged 18 or over<br />• {easy ? "There is a harder quiz in the normal view too. You can only enter one of them" : "There's an easier quiz in Easy view too, with its own prizes. You can only enter one of them"}</div>
+                <button onClick={share} style={{ ...glossy, width: "100%", padding: 13, fontSize: fs(14.5), color: "#fff", background: "linear-gradient(180deg,#22c55e,#14532d)" }}>📣 Tell a friend</button>
               </div>
             )}
             {phase === "live" && !week && <div style={{ ...box, ...small, fontSize: fs(13) }}>{week === null ? "Loading the quiz..." : "The next quiz opens on Monday."}</div>}

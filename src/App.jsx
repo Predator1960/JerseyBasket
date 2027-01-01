@@ -20100,7 +20100,7 @@ export default function JerseyGroceryApp() {
   const quizWk   = useQuiz(quizPh === "live");
   const quizWeek = quizFor(quizWk, "main"), quizEasy = quizFor(quizWk, "easy");
   const [showQuiz, setShowQuiz] = useState(QUIZ_LINK);
-  const quizShown = quizPh === "ended" || (quizPh === "live" && !!quizWeek);
+  const quizShown = quizPh === "ended" || quizPh === "soon" || (quizPh === "live" && !!quizWeek);
   const mealsPromo = compPh !== "soon" && compPh !== "live" && Date.now() < MEALS_PROMO_UNTIL;
   const [quizFindNo, setQuizFindNo] = useState(0);   // Easy view: each "Go and find it" starts with an empty search box
   const [quizHunting, setQuizHunting] = useState(false);   // closed the quiz to look for an answer: show the "Back to quiz" button
