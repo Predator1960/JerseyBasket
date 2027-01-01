@@ -20096,6 +20096,7 @@ export default function JerseyGroceryApp() {
   const [showCompetition, setShowCompetition] = useState(() => HUNT_LINK && compPhase() !== "off");
   const compPh   = compPhase();
   // January Quiz (src/Quiz.jsx)
+  const [, quizOpened] = useState(0);   // the countdown clock reached zero: redraw so the quiz opens
   const quizPh   = quizPhase();
   const quizWk   = useQuiz(quizPh === "live");
   const quizWeek = quizFor(quizWk, "main"), quizEasy = quizFor(quizWk, "easy");
@@ -20724,7 +20725,7 @@ export default function JerseyGroceryApp() {
             )}
 
             {/* ── JANUARY QUIZ: shares the My meals spot, half each, while both are on ── */}
-            {quizShown && mealsPromo && <QuizMealsRow week={quizWeek} found={quizFound(quizWeek)} phase={quizPh} onQuiz={()=>setShowQuiz(true)} onMeals={openMyMeals} />}
+            {quizShown && mealsPromo && <QuizMealsRow week={quizWeek} found={quizFound(quizWeek)} phase={quizPh} onQuiz={()=>setShowQuiz(true)} onMeals={openMyMeals} onStart={()=>quizOpened(n=>n+1)} />}
             {quizShown && !mealsPromo && <QuizBanner week={quizWeek} found={quizFound(quizWeek)} phase={quizPh} onOpen={()=>setShowQuiz(true)} />}
 
             {/* ── MY MEALS BANNER (3 Dec 2026): same bright yellow spot, shown when no competition is running ── */}
@@ -21758,7 +21759,7 @@ export default function JerseyGroceryApp() {
 
       {/* ── JANUARY QUIZ ── */}
       {quizHunting && !showQuiz && quizWeek && <QuizPill week={quizWeek} found={quizFound(quizWeek)} onOpen={()=>setShowQuiz(true)} />}
-      {showQuiz && quizPh !== "off" && <QuizModal key={quizWeek ? quizWeek.n : 0} week={quizWeek} phase={quizPh} onClose={()=>{ setShowQuiz(false); setQuizHunting(false); }} onFind={()=>{ setShowQuiz(false); setQuizHunting(true); }} onSwitch={quizEasy ? ()=>{ setEasy(true); setShowQuiz(true); } : undefined} />}
+      {showQuiz && quizPh !== "off" && <QuizModal key={quizWeek ? quizWeek.n : 0} week={quizWeek} phase={quizPh} onStart={()=>quizOpened(n=>n+1)} onClose={()=>{ setShowQuiz(false); setQuizHunting(false); }} onFind={()=>{ setShowQuiz(false); setQuizHunting(true); }} onSwitch={quizEasy ? ()=>{ setEasy(true); setShowQuiz(true); } : undefined} />}
 
       {/* ── NOVEMBER PRICE HUNT MODAL ── */}
       {showCompetition && compPh === "soon" && <CompSoonModal onClose={()=>setShowCompetition(false)} onPractise={()=>{ setShowCompetition(false); setShowSubmitPrice(true); }} />}

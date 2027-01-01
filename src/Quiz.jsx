@@ -124,6 +124,33 @@ const G = "#14532d", INK = "#0b1f12";
 const glossy = { border: "none", borderRadius: 12, fontWeight: 900, cursor: "pointer", fontFamily: "inherit" };
 const input = { width: "100%", padding: "11px 12px", borderRadius: 10, border: "1.5px solid rgba(20,83,45,.45)", background: "#fff", color: INK, fontSize: 16, boxSizing: "border-box", fontFamily: "inherit" };
 
+// Live countdown to QUIZ.start. Ticks on its own (the rest of the app is not redrawn), then tells the app to open the quiz.
+function QuizClock({ onStart, big = false }) {
+  const [left, setLeft] = useState(() => QUIZ.start - Date.now());
+  const done = useRef(onStart);
+  done.current = onStart;
+  useEffect(() => {
+    const t = setInterval(() => {
+      const l = QUIZ.start - Date.now();
+      setLeft(l);
+      if (l <= 0) { clearInterval(t); if (done.current) done.current(); }
+    }, 1000);
+    return () => clearInterval(t);
+  }, []);
+  const s = Math.max(0, Math.ceil(left / 1000)), two = (n) => String(n).padStart(2, "0");
+  const parts = [[Math.floor(s / 86400), "days"], [two(Math.floor(s / 3600) % 24), "hrs"], [two(Math.floor(s / 60) % 60), "min"], [two(s % 60), "sec"]];
+  return (
+    <span role="timer" aria-label="Time until the quiz starts" style={{ display: "flex", justifyContent: "center", gap: big ? 8 : 4, margin: big ? "10px 0 10px" : "5px 0 7px", fontFamily: "Arial, Helvetica, sans-serif" }}>
+      {parts.map(([n, l]) => (
+        <span key={l} style={{ width: big ? 58 : 31, padding: big ? "8px 0 6px" : "4px 0 3px", borderRadius: big ? 10 : 7, background: "linear-gradient(180deg,#1f7a44,#14532d)", color: "#fff", textAlign: "center", boxShadow: "inset 0 1px 0 rgba(255,255,255,.35), 0 2px 0 #0b2e18" }}>
+          <span style={{ display: "block", fontSize: big ? 26 : 15, fontWeight: 900, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>{n}</span>
+          <span style={{ display: "block", fontSize: big ? 11 : 8.5, fontWeight: 700, lineHeight: 1.2 }}>{l}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function QuizBanner({ week, found, phase, onOpen }) {
   if (phase === "live" && !week) return null;
   return (
@@ -139,7 +166,7 @@ export function QuizBanner({ week, found, phase, onOpen }) {
 }
 
 // Quiz (yellow) and My meals (purple) side by side, half the width each, while both are being promoted
-export function QuizMealsRow({ week, found, phase, onQuiz, onMeals }) {
+export function QuizMealsRow({ week, found, phase, onQuiz, onMeals, onStart }) {
   const sent = week && load(keyOf(SENT, week), []).includes(week.n);
   const tile = { ...glossy, minWidth: 0, padding: "13px 8px 12px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", borderRadius: 16 };
   const title = { fontSize: 16, lineHeight: 1.2, marginTop: 4 }, sub = { fontSize: 12, fontWeight: 700, lineHeight: 1.35, marginTop: 4 };
@@ -148,7 +175,7 @@ export function QuizMealsRow({ week, found, phase, onQuiz, onMeals }) {
       <button onClick={onQuiz} style={{ ...tile, background: "linear-gradient(180deg,#FFF27A 0%,#FFD60A 45%,#F5A700 100%)", boxShadow: "0 4px 0 #b45309, 0 8px 20px rgba(245,167,0,.3)", color: INK }}>
         <span style={{ fontSize: 30, lineHeight: 1.1 }} aria-hidden="true">🧠</span>
         <span style={title}>January Quiz</span>
-        <span style={{ ...sub, color: "#3f2a00" }}>{phase === "ended" ? "See the results" : phase === "soon" ? <>{startsWhen()}<br />Win a £25 voucher</> : sent ? "✅ Answers sent" : found ? `${found} of ${week.questions.length} done. Carry on` : "Win a £25 voucher"}</span>
+        <span style={{ ...sub, color: "#3f2a00" }}>{phase === "ended" ? "See the results" : phase === "soon" ? <>Starts in<QuizClock onStart={onStart} />Win a £25 voucher</> : sent ? "✅ Answers sent" : found ? `${found} of ${week.questions.length} done. Carry on` : "Win a £25 voucher"}</span>
       </button>
       <button onClick={onMeals} style={{ ...tile, background: "linear-gradient(180deg,#9333ea 0%,#7e22ce 50%,#581c87 100%)", boxShadow: "0 4px 0 #3b0764, 0 8px 20px rgba(126,34,206,.35), inset 0 1px 0 rgba(255,255,255,.35)", color: "#fff" }}>
         <span style={{ fontSize: 30, lineHeight: 1.1 }} aria-hidden="true">🍽️</span>
@@ -184,7 +211,7 @@ export function QuizPill({ week, found, onOpen, easy = false }) {
   );
 }
 
-export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false }) {
+export function QuizModal({ week, phase, onClose, onFind, onSwitch, onStart, easy = false }) {
   const fs = (n) => (easy ? Math.max(18, Math.round(n * 1.4)) : n);   // Easy view: nothing smaller than 18
   const scroller = useRef(null), qRefs = useRef([]);
   const spot = easy ? "easy" : "main";
@@ -317,6 +344,7 @@ export function QuizModal({ week, phase, onClose, onFind, onSwitch, easy = false
               <div style={{ ...box, textAlign: "center" }}>
                 <div style={{ fontSize: fs(40) }} aria-hidden="true">⏰</div>
                 <div style={{ fontSize: fs(18), fontWeight: 900, color: INK }}>{startsWhen() === "Starts tomorrow" ? "Starts tomorrow, Monday 4 January" : "Starts on Monday 4 January"}</div>
+                {!easy && <QuizClock big onStart={onStart} />}
                 <div style={{ ...small, fontSize: fs(13), margin: "8px 0 12px", textAlign: "left" }}>• 5 questions, and every answer is somewhere in the app<br />• 1 point each, plus 5 more if you get them all<br />• New questions every Monday in January<br />• Free to enter, for Jersey residents aged 18 or over<br />• {easy ? "There is a harder quiz in the normal view too. You can only enter one of them" : "There's an easier quiz in Easy view too, with its own prizes. You can only enter one of them"}</div>
                 <button onClick={share} style={{ ...glossy, width: "100%", padding: 13, fontSize: fs(14.5), color: "#fff", background: "linear-gradient(180deg,#22c55e,#14532d)" }}>📣 Tell a friend</button>
               </div>
