@@ -69,7 +69,7 @@ d.text((255, 140), "ADVERTISE WITH US", font=font("segoeuib.ttf", 22), fill=(60,
 # Headline
 d.text((70, 232), "Be seen by Jersey shoppers", font=font("georgiab.ttf", 58), fill="white", anchor="lm")
 d.text((70, 300), "while they decide what to buy", font=font("georgiab.ttf", 58), fill=(255, 214, 80), anchor="lm")
-d.text((70, 360), "Your banner in Jersey's grocery price comparison app, used by 2,800+ islanders.",
+d.text((70, 360), "Your banner in Jersey's grocery price comparison app, 4,000+ users since launch.",
        font=font("segoeui.ttf", 26), fill=(220, 235, 228), anchor="lm")
 
 # Banner mock-up (looks like the strip at the bottom of the app)
